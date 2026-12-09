@@ -27,7 +27,8 @@ for (const [file, weight] of [['Light', 300], ['Regular', 400], ['Medium', 500],
 }
 lines.push('', ':root {');
 for (const v of all) lines.push(`  ${cssName(v.name)}: ${value(v)};`);
-for (const e of data.effectStyles) lines.push(`  ${cssName(e.name)}: ${e.x}px ${e.y}px ${e.blur}px ${e.color};`);
+// Un estilo de efecto puede tener una sombra o varias capas (`layers`).
+for (const e of data.effectStyles) lines.push(`  ${cssName(e.name)}: ${(e.layers ?? [e]).map((s) => `${s.x}px ${s.y}px ${s.blur}px ${s.color}`).join(', ')};`);
 for (const p of data.paintStyles) lines.push(`  ${cssName(p.name)}: linear-gradient(90deg, ${p.stops.map(([c, s]) => `${c} ${s}%`).join(', ')});`);
 for (const g of data.gridStyles) lines.push(`  ${cssName(g.name)}-columns: ${g.columns};`, `  ${cssName(g.name)}-margin: ${g.margin}px;`, `  ${cssName(g.name)}-gutter: ${g.gutter}px;`);
 lines.push('}', '');
