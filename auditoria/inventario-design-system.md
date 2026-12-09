@@ -6,6 +6,8 @@ Los nombres se copian tal cual están en Figma, incluidos dobles espacios y erra
 
 > **Actualización tras la auditoría (Figma releído al implementar).** Aprobado trabajar con Figma actual: `Brand/Blue  SURA` pasó a `Brand/Blue SURA`; `Presed` → `Pressed`; `Rigth` → `Right`; `Press`/`Hover` de `Arrow icons` → `Pressed`/`Hovered`; `Tittle` → `Title`; `Property 1` → `Type` (`Modal`), `State` (`Card agenda`, `Numbers calendar`, `Arrow icons`), `Interaction` (`Checkbox + text`); `state` → `State` (`Checkbox`, `Icons state`); `Icons Sura` usa `Icon`; queda un solo `Paragraphs/P - 18` (145%), 12 estilos de texto. Las tablas de abajo conservan la lectura original.
 
+> **Actualización del 9 de diciembre de 2026.** Figma añadió 6 variables a `Semantic`, ya sincronizadas: `Select/list-gap`, `Select/list/radius` y `Select/scrollbar/width` (`Size/Size/8`), `Select/scrollbar/radius` (`Size/Size/12`), `Select/list/surface` (`Brand/Light gray/0`) y `Select/scrollbar/color` (`Brand/Light gray/500`). Total: 317 variables. También un estilo de efecto nuevo, `Shadow List` (0/4/8 y 0/1/3, `#00000040`), usado por `Select`; sincronizado.
+
 ## 0. Resumen y organización
 
 | Recurso | Cantidad | Ubicación |

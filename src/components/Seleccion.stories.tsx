@@ -14,7 +14,7 @@ const meta = preview.meta({
       '`List item` presenta opciones o acciones en listas desplegables. También aquí: `Checkbox` / `Checkbox + text`.',
       'Comparte apariencia en tres componentes, pero su semántica depende del contenedor:',
       '| Contenedor | Uso | Semántica |\n|---|---|---|\n| `Select` | Elegir uno o varios valores predefinidos: ciudad, sede, tipo de documento | `listbox` / `option` (o `<select>` nativo) |\n| `Combobox` | Filtrar escribiendo: profesionales, municipios, instituciones | `combobox` + `listbox` / `option` |\n| `Dropdown Menu` | Ejecutar acciones: editar, eliminar, descargar | `menu` / `menuitem` |',
-      'No usar `role="menu"` para elegir valores, ni roles de selección para acciones. En este Storybook está implementada la lista de selección (`listbox`).',
+      'No usar `role="menu"` para elegir valores, ni roles de selección para acciones. En este Storybook están implementadas la lista de selección (`listbox`) y el `Select` (ver **Formularios / Select**).',
     ].join('\n\n'),
     teclado: 'Lista: flechas arriba/abajo, `Home`, `End`, `Enter` o `Espacio`. Casilla: `Tab` y `Espacio`.',
     lector: 'Comunica rol, nombre y estado: `role="listbox"` y `role="option"` con `aria-selected`. Casilla nativa `<input type="checkbox">` (el dibujo lo pone el navegador, con colores del sistema).',

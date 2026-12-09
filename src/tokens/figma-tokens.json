@@ -1,6 +1,6 @@
 {
   "source": "https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/",
-  "readAt": "2026-12-07",
+  "readAt": "2026-12-09",
   "collections": {
     "Primitive": [
       {
@@ -1559,6 +1559,36 @@
         "name": "Arrow/press/icon",
         "type": "COLOR",
         "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "Select/list-gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "Select/list/surface",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "Select/list/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "Select/scrollbar/color",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/500"
+      },
+      {
+        "name": "Select/scrollbar/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "Select/scrollbar/width",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
       }
     ]
   },
@@ -1674,6 +1704,23 @@
       "y": 2,
       "blur": 6,
       "color": "#0000004d"
+    },
+    {
+      "name": "Shadow List",
+      "layers": [
+        {
+          "x": 0,
+          "y": 4,
+          "blur": 8,
+          "color": "#00000040"
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "blur": 3,
+          "color": "#00000040"
+        }
+      ]
     }
   ],
   "paintStyles": [

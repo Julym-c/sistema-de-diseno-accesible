@@ -1,6 +1,6 @@
 ---
 name: crear-componente-figma
-description: Receta para crear una componente nueva en la Librería de Figma del Design System (archivo 56LUi2QUIC0NhGhR6J2ZuZ) con su ficha de documentación completa (anatomía, estructura, guía de accesibilidad, variantes con tokens por estado y component set). Úsala cuando July pida crear, añadir o dibujar una componente nueva en Figma, una ficha de componente o una nueva familia en Librería. Es la única skill autorizada a escribir en Figma y siempre pide confirmación antes de hacerlo. No sirve para pasar componentes a código (eso es component-docs / write-stories).
+description: Receta para crear una componente nueva en la Librería de Figma del Design System (archivo 56LUi2QUIC0NhGhR6J2ZuZ) con su ficha de documentación completa (anatomía, estructura, guía de accesibilidad, variantes con tokens por estado y component set). Úsala cuando July pida crear, añadir o dibujar una componente nueva en Figma, una ficha de componente o una nueva familia en Librería. Es la única skill autorizada a escribir en Figma y siempre pide confirmación antes de hacerlo. No sirve para pasar componentes a código (eso es la skill componente-figma-a-codigo).
 ---
 
 # Crear una componente nueva en Figma
@@ -99,5 +99,5 @@ Usa nombres descriptivos en los frames nuevos (`Encabezado`, `Anatomía`, `Estru
 
 1. Añade la componente a `auditoria/inventario-design-system.md`, apartado 6, con el mismo formato que las demás (tipo, ubicación con enlace al nodo, propiedades, variantes, variables semánticas, primitivas aplicadas, estilos de texto). Si hay variables nuevas, añádelas en el apartado 3.
 2. Anota en `memory.md` (sección «Hecho») la componente creada y las decisiones tomadas; lo que quede abierto, en «Pendiente» o «Por decidir».
-3. Recuerda a July que pasarla a código es otro paso (`/component-docs`, `/write-stories`, `npm run tokens` para sincronizar las variables nuevas).
+3. Recuerda a July que pasarla a código es otro paso, con la skill `/componente-figma-a-codigo` (sincroniza las variables nuevas, implementa y documenta en Storybook).
 4. Da el enlace a la sección: `https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=<id con guion>`.
