@@ -2,10 +2,17 @@ import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import '../src/tokens/tokens.css';
+import './preview.css';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
+  // La vista de una story usa la misma columna centrada que las páginas Docs.
+  // Los componentes se centran además en alto; Fundamentos se lee de arriba abajo.
+  decorators: [(Story, { viewMode, title }) => (viewMode === 'story'
+    ? <div className={title.startsWith('Componentes/') ? 'sb-page sb-page--center' : 'sb-page'}><Story /></div>
+    : <Story />)],
   parameters: {
+    layout: 'fullscreen',
     a11y: { test: 'error' },
     options: { storySort: { order: ['Fundamentos', 'Componentes'] } },
     controls: {

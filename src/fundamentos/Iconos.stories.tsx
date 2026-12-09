@@ -2,6 +2,7 @@ import preview from '../../.storybook/preview';
 import { expect, waitFor } from 'storybook/test';
 import { Icon, Logo } from '../components';
 import { textClass } from '../tokens/names.js';
+import { Page } from './comunes';
 
 const UI = ['Arrow Up', 'Arrow down', 'Arrow right', 'Arrow left', 'Warning', 'Drop down', 'Drop up', 'Profile', 'Check', 'Visibility', 'Visibility_off', 'Calendar', 'Clock', 'Close', 'Add', 'arrow_right_alt', 'Checkbox blank', 'Checkbox fill'];
 const MODAL = ['cancel', 'check_circle'];
@@ -24,6 +25,8 @@ const meta = preview.meta({
   title: 'Fundamentos/Iconos y logo',
   component: Gallery,
   args: { names: UI },
+  // Mismo encabezado que las demás páginas de fundamentos.
+  decorators: [(Story, { name }) => <Page title={name} intro="Iconos y logo exportados de Figma."><Story /></Page>],
   parameters: {
     docs: { description: { component: '`Icons`, `Icons Sura` y `Logo Sura`, exportados de Figma. Los iconos son decorativos: el nombre accesible lo pone el control que los usa. Los de `Icons` toman el color del texto.' } },
   },

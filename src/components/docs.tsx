@@ -29,7 +29,7 @@ const STATES: State[] = [{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered
 
 export function States({ title, render, states = STATES }: { title: string; render: (s: State) => ReactNode; states?: State[] }) {
   return (
-    <section style={{ marginBottom: 'var(--size-size-24)' }}>
+    <section className="sb-states" style={{ marginBottom: 'var(--size-size-24)' }}>
       <h3 className={textClass('Headings/H - 18')}>{title}</h3>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--size-size-24)', alignItems: 'flex-start' }}>
         {states.map((s) => (

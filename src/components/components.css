@@ -195,6 +195,8 @@
 .ds-appointments { display: flex; flex-direction: column; gap: var(--size-size-16); }
 .ds-appointments__nav { display: flex; align-items: center; gap: var(--size-size-0); padding-top: var(--size-size-12); }
 .ds-appointments__days { flex: 1; min-width: var(--size-size-0); }
+/* Los días se reparten el ancho en una sola fila (como en el Brief); solo bajan de línea si no caben. */
+.ds-appointments__days > .ds-tab.ds-tab--subtab[role='tab'] { flex: 1 0 auto; padding-inline: var(--size-size-8); white-space: pre; }
 .ds-appointments__panel { display: flex; flex-direction: column; gap: var(--size-size-16); padding: var(--size-size-0) var(--size-size-24); }
 .ds-appointments__count, .ds-appointments__message { display: flex; gap: var(--size-size-4); margin: var(--size-size-0); color: var(--brand-dark-gray-500); }
 .ds-appointments__count span { color: var(--brand-blue-sura-600); }
