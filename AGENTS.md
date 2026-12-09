@@ -21,6 +21,7 @@ For every change to how the UI looks (you create, change, or delete a component,
 - Fuente de verdad (Figma, páginas `-> Brief`, `Fundamentos` y `Librería`): https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/
 - Inventario revisado y aprobado: `auditoria/inventario-design-system.md`
 - Para crear una componente nueva en Figma, usa la skill `/crear-componente-figma`: es la única excepción a «no modifiques Figma» y pide aprobación antes de escribir.
+- Para llevar una componente de Figma a código y Storybook, usa la skill `/componente-figma-a-codigo`: solo lee Figma, sincroniza los tokens y pide aprobación del plan antes de implementar.
 
 Con base en el inventario de Figma que ya revisamos y aprobamos, implementa Storybook para documentar mi Design System.
 

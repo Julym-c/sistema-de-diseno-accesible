@@ -23,8 +23,10 @@ Estado al 8 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Figma añadió `Tab/padding-down` (sincronizado). Documentación de campos de texto y pestañas, y `Modal` `Type=Filter`.
 - `Modal` ajustado a Figma (icono de estado, título y acciones centrados; `cancel.svg` y `check_circle.svg`).
 - Skill `crear-componente-figma` (`.claude/skills/` y copia en `.agents/skills/`), 9 de diciembre de 2026: receta para crear una componente nueva en `Librería` con su ficha (3 columnas: documentación, variantes, component sets). Solo Figma; copia el estilo actual de las fichas (Inter sin estilo, título como texto). Es la única excepción a «no modificar Figma» y pide aprobación antes de escribir. Scripts de preflight, lectura de fichas y verificación probados en solo lectura. `rejilla-propstar.js` reproduce la rejilla del plugin Propstar (columna 3), probado en `Select`.
+- Skill `componente-figma-a-codigo` (9 de diciembre de 2026): paso de Figma a código y Storybook (solo lee Figma). `leer-tokens.js` exporta variables y estilos de Figma en el formato de `figma-tokens.json` (probado: coincide exactamente y detecta las 6 `Select/*` y `Shadow List` como nuevas); `comparar-tokens.mjs` muestra la diferencia y con `--escribir` añade solo lo nuevo. Primera prueba prevista: `Select` (decidir `<select>` nativo o lista dibujada).
 - `Select` creado en Figma con la skill (9 de diciembre de 2026): sección `Select` (`2376:7933`), set `Select` (`2376:8233`, `State` × `Open`, 10 variantes) y `Select list` (`2376:7934`). Compuesto de `Input Complete` + `List item`; base: el ejemplo `Lista desplegada` (`2376:7882`). Brief: `auditoria/brief-select.md`.
-- Última verificación: 50 pruebas pasan (1 aviso conocido de contraste), 311 variables, tipos y builds correctos.
+- `Select` en código con la skill `componente-figma-a-codigo` (9 de diciembre de 2026): combobox de solo selección de la APG (elegido por July frente al `<select>` nativo, para que la lista abierta sea como Figma). Reutiliza el campo de `TextField` y las opciones de `ListBox`; tokens `Select/*` y `Shadow List` sincronizados (317 variables; el generador ya admite sombras de varias capas). Stories en `Componentes/Formularios/Select`: estados, abiertos, error, read-only, disabled y pruebas de teclado y ratón.
+- Última verificación (9 de diciembre de 2026): 60 pruebas pasan (1 aviso conocido de contraste), 317 variables, tipos y builds correctos.
 
 ## Decisiones tomadas
 - Subrayado según el lugar (Brief, «Servicios a un clic»): cabecera, menú y migas sin subrayado (`Link menu` `Enabled`); enlaces en el contenido con `Enabled-underline` (prop `underline`). `Link` se subraya al interactuar. Seguir Figma, no forzar subrayado.
@@ -35,11 +37,12 @@ Estado al 8 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Select: variables propias `Select/*` (alias de primitivas, ámbitos concretos), estilo de efecto `Shadow List`, contenido «Tipo de documento» (profesionales = Combobox), icono `Arrow Up` al abrir.
 
 ## Pendiente
-1. `Select`: creado en Figma; falta llevarlo a código (6 variables `Select/*` por sincronizar en `src/tokens/figma-tokens.json`, `npm run tokens`). `Combobox` / `Dropdown Menu`: documentados, sin crear (el campo de profesional del modal de filtro es texto simple).
+1. `Select`: hecho en Figma y en código. `Combobox` / `Dropdown Menu`: documentados, sin crear (el campo de profesional del modal de filtro es texto simple).
 2. Comparación visual con Figma hecha y diferencias corregidas; queda la casilla nativa (ver «Por decidir»).
 3. Pruebas manuales: lector de pantalla, teclado y zoom 200% / 400%.
 
 ## Por decidir
+- `Select` Hovered / Pressed: en Figma la etiqueta flota; en código sigue a `TextField`, que no la hace flotar hasta tener foco o valor.
 - La inicial de columna sin atención del calendario mensual (`Brand/Dark gray/400` sobre blanco) no llega a 4.5:1; la prueba automática no lo detecta.
 - Anotaciones de `Librería` que aún dicen `Tab/padding-y` 12px y padding-placeholder 2px (July confirmó 4; mandan las variables).
 - `LinkMenu/dark/text/press` da 4.32:1 sobre `Brand/Blue SURA/900` (fondo elegido para el ejemplo); la story está en modo aviso (`a11y: todo`).

@@ -168,6 +168,143 @@ export function ListBox({ options, label, defaultValue, onChange }: { options: O
   );
 }
 
+type SelectProps = {
+  label: string;
+  options: Option[];
+  /** Valor controlado; sin él, el Select guarda su propio valor */
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  helperText?: string;
+  errorText?: string;
+  required?: boolean;
+  disabled?: boolean;
+  readOnly?: boolean;
+  /** Nombre del campo al enviar un formulario */
+  name?: string;
+  id?: string;
+  /** Solo para documentación: abre la lista al montar (variantes `Open=True` de Figma) */
+  defaultOpen?: boolean;
+} & Forced;
+
+/**
+ * `Select` de Figma: combobox de solo selección (patrón APG «Select-Only Combobox»).
+ * El foco del DOM se queda en el campo; la opción activa se comunica con `aria-activedescendant`.
+ */
+export function Select({ label, options, value, defaultValue, onChange, helperText, errorText, required, disabled, readOnly, name, id, defaultOpen, 'data-state': dataState }: SelectProps) {
+  const auto = useId();
+  const base = id ?? auto;
+  const [own, setOwn] = useState(defaultValue);
+  const current = value ?? own;
+  const selectedIndex = options.findIndex((o) => o.value === current);
+  const firstEnabled = options.findIndex((o) => !o.disabled);
+  const [open, setOpen] = useState(!!defaultOpen && !disabled && !readOnly);
+  const [active, setActive] = useState(selectedIndex >= 0 ? selectedIndex : firstEnabled);
+  const typed = useRef({ text: '', time: 0 });
+  const enabled = options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
+  const locked = disabled || readOnly;
+
+  useEffect(() => {
+    if (open) document.getElementById(`${base}-option-${active}`)?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, active, base]);
+
+  const show = (to = selectedIndex >= 0 ? selectedIndex : firstEnabled) => { setActive(to); setOpen(true); };
+  const choose = (index: number) => {
+    const o = options[index];
+    if (!o || o.disabled) return;
+    setOwn(o.value);
+    if (o.value !== current) onChange?.(o.value);
+  };
+  /** Pasos dentro de las opciones habilitadas, sin dar la vuelta (APG). */
+  const move = (from: number, step: number) => {
+    const at = enabled.indexOf(from);
+    return enabled[Math.min(enabled.length - 1, Math.max(0, (at < 0 ? 0 : at) + step))];
+  };
+  /** Escribir letras lleva a la primera opción que empieza así; repetir una letra recorre las que empiezan por ella. */
+  const match = (key: string) => {
+    const now = Date.now();
+    const text = now - typed.current.time > 500 ? key : typed.current.text + key;
+    typed.current = { text, time: now };
+    const same = [...text].every((c) => c === text[0]);
+    const search = same ? text[0] : text;
+    const order = [...enabled.filter((i) => i > active), ...enabled.filter((i) => i <= active)];
+    const list = same && open ? order : enabled;
+    return list.find((i) => options[i].label.toLowerCase().startsWith(search.toLowerCase()));
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (locked) return;
+    const { key, altKey } = e;
+    if (key.length === 1 && key !== ' ' && !e.ctrlKey && !e.metaKey) {
+      const to = match(key);
+      if (to !== undefined) show(to);
+      else if (!open) show();
+      e.preventDefault();
+      return;
+    }
+    if (!open) {
+      const opens: Record<string, () => void> = {
+        ArrowDown: () => show(), Enter: () => show(), ' ': () => show(),
+        ArrowUp: () => show(enabled[0]), Home: () => show(enabled[0]), End: () => show(enabled[enabled.length - 1]),
+      };
+      if (opens[key]) { e.preventDefault(); opens[key](); }
+      return;
+    }
+    const close = (commit: boolean) => { if (commit) choose(active); setOpen(false); };
+    switch (key) {
+      case 'Enter': case ' ': e.preventDefault(); close(true); break;
+      // Tab: sin preventDefault; el foco sale y `onBlur` elige la opción activa (APG)
+      case 'Escape': e.preventDefault(); close(false); break;
+      case 'ArrowDown': e.preventDefault(); setActive(move(active, 1)); break;
+      case 'ArrowUp': e.preventDefault(); if (altKey) close(true); else setActive(move(active, -1)); break;
+      case 'Home': e.preventDefault(); setActive(enabled[0]); break;
+      case 'End': e.preventDefault(); setActive(enabled[enabled.length - 1]); break;
+      case 'PageDown': e.preventDefault(); setActive(move(active, 10)); break;
+      case 'PageUp': e.preventDefault(); setActive(move(active, -10)); break;
+    }
+  };
+
+  const describedBy = cx(helperText && `${base}-help`, errorText && `${base}-error`) || undefined;
+  return (
+    <div className="ds ds-field ds-select">
+      <div className="ds-select__anchor">
+        <div className="ds-field__box" data-state={dataState} onClick={() => {
+          if (disabled) return;
+          document.getElementById(base)?.focus();
+          if (!readOnly) { if (open) setOpen(false); else show(); }
+        }}>
+          <div role="combobox" id={base} tabIndex={disabled ? -1 : 0} className={cx('ds-select__control', p16)}
+            aria-labelledby={`${base}-label`} aria-controls={`${base}-listbox`} aria-expanded={open}
+            aria-activedescendant={open && active >= 0 ? `${base}-option-${active}` : undefined}
+            aria-describedby={describedBy} aria-invalid={errorText ? true : undefined} aria-required={required || undefined}
+            aria-disabled={disabled || undefined} aria-readonly={readOnly || undefined} data-filled={selectedIndex >= 0 || undefined}
+            onKeyDown={onKey} onBlur={() => { if (open) { choose(active); setOpen(false); } }}>
+            {options[selectedIndex]?.label ?? ''}
+          </div>
+          <span id={`${base}-label`} className={cx('ds-field__label', p16)}>
+            {label}
+            {required && <span className="ds-field__required" aria-hidden="true">*</span>}
+          </span>
+          <Icon name={open ? 'Arrow Up' : 'Arrow down'} />
+        </div>
+        <ul role="listbox" id={`${base}-listbox`} aria-labelledby={`${base}-label`} className="ds-select__list" hidden={!open}>
+          {options.map((o, index) => (
+            <li key={o.value} id={`${base}-option-${index}`} role="option" aria-selected={index === selectedIndex} aria-disabled={o.disabled || undefined}
+              data-active={open && index === active ? true : undefined} className={cx('ds-option', p16)}
+              onMouseDown={(e) => e.preventDefault()} onClick={() => { if (!o.disabled) { choose(index); setOpen(false); } }}>
+              {index === selectedIndex && <Icon name="Check" />}
+              {o.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {name && <input type="hidden" name={name} value={current ?? ''} />}
+      {helperText && <p id={`${base}-help`} className={cx('ds-field__message', p14)}>{helperText}</p>}
+      {errorText && <p id={`${base}-error`} className={cx('ds-field__message ds-field__message--error', p14)}><Icon name="Warning" />{errorText}</p>}
+    </div>
+  );
+}
+
 export function Checkbox({ label, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
   return (
     <label className="ds ds-checkbox">

@@ -120,6 +120,29 @@
 .ds-option[aria-disabled='true'] { background: var(--listitem-disabled-default); color: var(--listitem-text-disabled); }
 .ds .ds-option:focus-visible { outline-offset: calc(-1 * var(--stroke-focus)); }
 
+/* Select (combobox de solo selección): reutiliza el campo de Text fields y las opciones de List item */
+.ds-select__anchor { position: relative; }
+.ds-select .ds-field__box { cursor: pointer; }
+.ds-select__control { flex: 1; min-width: var(--size-size-0); min-height: var(--size-size-24); padding: var(--textfields-padding-placeholder) var(--size-size-0); color: var(--textfields-text-active); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; outline: none; }
+.ds .ds-select__control:focus-visible { outline: none; }
+.ds-select__control[data-filled] ~ .ds-field__label,
+.ds-select .ds-field__box[data-state='Focused'] .ds-field__label { top: var(--size-size-0); padding: var(--size-size-0) var(--textfields-padding-placeholder); background: var(--textfields-surface-default); color: var(--textfields-placeholder-active); font-size: var(--size-size-14); }
+.ds-select .ds-field__box:has(.ds-select__control[data-filled]) { border-color: var(--textfields-border-fill); color: var(--textfields-icon-active); }
+.ds-select .ds-field__box:is(:hover, [data-state='Hovered']) { border: var(--textfields-stroke-highlight) solid var(--textfields-border-hover); color: var(--textfields-icon-active); }
+.ds-select .ds-field__box:is(:active, [data-state='Pressed']) { border: var(--textfields-stroke-default) solid var(--textfields-border-press); color: var(--textfields-icon-active); }
+.ds-select .ds-field__box:is(:focus-within, [data-state='Focused']) { border: var(--textfields-stroke-highlight) solid var(--textfields-border-hover); outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-4); color: var(--textfields-icon-active); }
+.ds-select .ds-field__box:has([aria-invalid='true']) { border: var(--textfields-stroke-highlight) solid var(--textfields-border-error); color: var(--textfields-icon-error); }
+.ds-select .ds-field__box:has([aria-readonly='true']) { cursor: default; background: var(--textfields-surface-readonly); border: var(--textfields-stroke-default) solid var(--textfields-border-readonly); color: var(--textfields-icon-readonly); }
+.ds-select .ds-field__box:has([aria-readonly='true']) .ds-select__control { color: var(--textfields-text-readonly); }
+.ds-select .ds-field__box:has([aria-readonly='true']) .ds-field__label { color: var(--textfields-placeholder-readonly); }
+.ds-select .ds-field__box:has([aria-disabled='true']) { cursor: not-allowed; background: var(--textfields-surface-disabled); border: var(--textfields-stroke-default) solid var(--textfields-border-disabled); color: var(--textfields-icon-disabled); }
+.ds-select .ds-field__box:has([aria-disabled='true']) :is(.ds-select__control, .ds-field__label) { color: var(--textfields-text-disabled); }
+.ds-select__list { position: absolute; z-index: 1; top: 100%; left: var(--size-size-0); right: var(--size-size-0); max-height: calc(var(--size-size-40) * 6); margin: var(--select-list-gap) var(--size-size-0) var(--size-size-0); padding: var(--size-size-0); overflow-y: auto; list-style: none; background: var(--select-list-surface); border-radius: var(--select-list-radius); box-shadow: var(--shadow-list); scrollbar-color: var(--select-scrollbar-color) transparent; }
+.ds-select__list[hidden] { display: none; }
+.ds-select__list::-webkit-scrollbar { width: var(--select-scrollbar-width); }
+.ds-select__list::-webkit-scrollbar-thumb { background: var(--select-scrollbar-color); border-radius: var(--select-scrollbar-radius); }
+.ds-select .ds-option[data-active] { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--stroke-focus)); }
+
 /* Casilla */
 .ds-checkbox { display: inline-flex; align-items: center; gap: var(--size-size-8); color: var(--brand-dark-gray-700); font-size: var(--size-size-20); font-weight: var(--font-weight-medium); }
 .ds-checkbox input { width: var(--size-size-20); height: var(--size-size-20); margin: var(--size-size-2); accent-color: var(--brand-blue-sura-600); }

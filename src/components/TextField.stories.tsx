@@ -13,7 +13,7 @@ const meta = preview.meta({
     uso: [
       'Permiten ingresar, consultar o seleccionar información en un formulario, con etiqueta flotante, texto de ayuda, mensaje de error e icono final opcional. En Figma: `Text fields` e `Input Complete`.',
       '| Tipo de campo | Cuándo usarlo |\n|---|---|\n| Texto | Entrada directa: nombres, identificación, direcciones. Sin icono de despliegue |\n| Fecha | Con icono de calendario: ver **Calendario / Selector de fecha** |\n| `Select` | Elegir de una lista cerrada: ciudad, tipo de documento, sede. Icono `Arrow down` |\n| `Combobox` | Escribir para filtrar: profesionales, municipios, instituciones |',
-      '`Select` y `Combobox` aún no están implementados en este Storybook.',
+      '`Select` está en **Formularios / Select**; `Combobox` aún no está implementado.',
       '**Obligatorios:** asterisco junto a la etiqueta y atributo `required`; no depender solo del color. Explicar en el formulario «Los campos marcados con * son obligatorios» y avisar si se intenta continuar sin completarlos.',
       '**Errores:** decir qué pasó y cómo solucionarlo, mantener el mensaje visible y anunciar los errores dinámicos sin interrumpir.',
     ].join('\n\n'),

@@ -319,8 +319,15 @@
   --arrow-hover-icon: var(--brand-blue-sura-900);
   --arrow-press-surface: var(--brand-blue-sura-900);
   --arrow-press-icon: var(--brand-light-gray-0);
+  --select-list-gap: var(--size-size-8);
+  --select-list-surface: var(--brand-light-gray-0);
+  --select-list-radius: var(--size-size-8);
+  --select-scrollbar-color: var(--brand-light-gray-500);
+  --select-scrollbar-radius: var(--size-size-12);
+  --select-scrollbar-width: var(--size-size-8);
   --shadow: 2px 2px 4px #00000040;
   --shadow-number: 0px 2px 6px #0000004d;
+  --shadow-list: 0px 4px 8px #00000040, 0px 1px 3px #00000040;
   --linear: linear-gradient(90deg, #ed8225 0%, #ddd055 22%, #8980bb 59%, #77b073 100%);
   --desktop-columns: 12;
   --desktop-margin: 40px;
