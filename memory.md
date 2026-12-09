@@ -22,6 +22,8 @@ Estado al 8 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Hay dos calendarios: el de citas (`AppointmentCalendar`) y el mensual que abre un campo de texto (`Calendar` + `DateField`, `Calendario selector` en Figma).
 - Figma añadió `Tab/padding-down` (sincronizado). Documentación de campos de texto y pestañas, y `Modal` `Type=Filter`.
 - `Modal` ajustado a Figma (icono de estado, título y acciones centrados; `cancel.svg` y `check_circle.svg`).
+- Skill `crear-componente-figma` (`.claude/skills/` y copia en `.agents/skills/`), 9 de diciembre de 2026: receta para crear una componente nueva en `Librería` con su ficha (3 columnas: documentación, variantes, component sets). Solo Figma; copia el estilo actual de las fichas (Inter sin estilo, título como texto). Es la única excepción a «no modificar Figma» y pide aprobación antes de escribir. Scripts de preflight, lectura de fichas y verificación probados en solo lectura. `rejilla-propstar.js` reproduce la rejilla del plugin Propstar (columna 3), probado en `Select`.
+- `Select` creado en Figma con la skill (9 de diciembre de 2026): sección `Select` (`2376:7933`), set `Select` (`2376:8233`, `State` × `Open`, 10 variantes) y `Select list` (`2376:7934`). Compuesto de `Input Complete` + `List item`; base: el ejemplo `Lista desplegada` (`2376:7882`). Brief: `auditoria/brief-select.md`.
 - Última verificación: 50 pruebas pasan (1 aviso conocido de contraste), 311 variables, tipos y builds correctos.
 
 ## Decisiones tomadas
@@ -30,9 +32,10 @@ Estado al 8 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Foco según variables: 2px y 8.25:1 (el texto de Figma dice 1px y 14.74:1).
 - Un solo `Paragraphs/P - 18`, con interlineado 145%.
 - Capas enlazadas a variables borradas: usar `color-focus`, `stroke-focus`, `focus-radius` y `Button/stroke-press`.
+- Select: variables propias `Select/*` (alias de primitivas, ámbitos concretos), estilo de efecto `Shadow List`, contenido «Tipo de documento» (profesionales = Combobox), icono `Arrow Up` al abrir.
 
 ## Pendiente
-1. `Select` / `Combobox` / `Dropdown Menu`: documentados, sin implementar (el campo de profesional del modal de filtro es texto simple).
+1. `Select`: creado en Figma; falta llevarlo a código (6 variables `Select/*` por sincronizar en `src/tokens/figma-tokens.json`, `npm run tokens`). `Combobox` / `Dropdown Menu`: documentados, sin crear (el campo de profesional del modal de filtro es texto simple).
 2. Comparación visual con Figma hecha y diferencias corregidas; queda la casilla nativa (ver «Por decidir»).
 3. Pruebas manuales: lector de pantalla, teclado y zoom 200% / 400%.
 
@@ -45,4 +48,4 @@ Estado al 8 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Confirmar la licencia de FS Joey antes de publicar (el zip venía con un enlace a una web de descargas gratuitas).
 
 ## Acceso a Figma
-Usar Figma Console MCP (plugin Desktop Bridge abierto en Figma Desktop): lee sin gastar el cupo del asiento View (20 lecturas al mes del MCP oficial). Solo lectura.
+Usar Figma Console MCP (plugin Desktop Bridge abierto en Figma Desktop): lee sin gastar el cupo del asiento View (20 lecturas al mes del MCP oficial). Solo lectura, salvo con la skill `crear-componente-figma` y aprobación de July.

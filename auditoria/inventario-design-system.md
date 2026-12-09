@@ -450,6 +450,19 @@ No hay una colección aparte: las 187 variables de componente viven en `Semantic
 | `TextFields/text/helper` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 | `TextFields/text/readOnly` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 
+### Select (6) · añadidas el 9 de diciembre de 2026
+
+Creadas con la skill `crear-componente-figma`. Ámbitos concretos en lugar de `ALL_SCOPES`. Pendientes de sincronizar con `src/tokens/figma-tokens.json`.
+
+| Nombre | Tipo | Valor resuelto | Referencia a primitiva |
+|---|---|---|---|
+| `Select/list-gap` | FLOAT | `8` | `Size/Size/8` |
+| `Select/list/surface` | COLOR | `#ffffff` | `Brand/Light gray/0` |
+| `Select/list/radius` | FLOAT | `8` | `Size/Size/8` |
+| `Select/scrollbar/color` | COLOR | `#8292af` | `Brand/Light gray/500` |
+| `Select/scrollbar/radius` | FLOAT | `12` | `Size/Size/12` |
+| `Select/scrollbar/width` | FLOAT | `8` | `Size/Size/8` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -483,6 +496,7 @@ Familia, tamaño y peso están enlazados a variables (`Font/Family/Family`, `Siz
 | `Linear` | Estilo de color (degradado lineal) | #ed8225 0%, #ddd055 22%, #8980bb 59%, #77b073 100% | - |
 | `Shadow` | Estilo de efecto | DROP_SHADOW x2 y2 blur 4 #00000040 | - |
 | `Shadow Number` | Estilo de efecto | DROP_SHADOW x0 y2 blur 6 #0000004d | - |
+| `Shadow List` | Estilo de efecto (añadido el 9 de diciembre de 2026) | DROP_SHADOW x0 y4 blur 8 #00000040 + DROP_SHADOW x0 y1 blur 3 #00000040 | - |
 | `Desktop` | Estilo de rejilla | 12 columnas, margen 40, medianil 24 (oculta) | margen y medianil enlazados a variables |
 
 ## 6. Componentes, variantes, propiedades y estados
@@ -865,6 +879,27 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
   - `Descripción:TEXT · por defecto: Dice que se pulsa`
   - `Attributes:SLOT · por defecto: undefined`
   - `Show Attributes:BOOLEAN · por defecto: false`
+
+### `Select` · añadido el 9 de diciembre de 2026
+
+- **Tipo:** conjunto de variantes
+- **Ubicación:** Select · nodo [2376:8233](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2376-8233) · sección [2376:7933](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2376-7933)
+- **Propiedades:** 
+  - `State:VARIANT[Enabled,Hovered,Disabled,Pressed,Focused,Filled,Error,Read-only] · por defecto: Enabled`
+  - `Open:VARIANT[False,True] · por defecto: False`
+  - Instancia expuesta `Campo` (`Input Complete` › `Text fields`): `Label`, `Input`, `Show Required`, `Helper`, `Error`, `Error Text`
+- **Variantes (10):** las 8 de `State` con `Open=False` (452x58; `Error` 452x78), `State=Focused, Open=True` y `State=Filled, Open=True` (452x306)
+- **Composición:** `Input Complete` (icono `Arrow down`; `Arrow Up` con `Open=True`; `Input Hover` vacío) + `Select list` con `Open=True`
+- **Variables semánticas:** Select: list-gap · heredadas de `TextFields/*`, `ListItem/*` y foco global
+- **Primitivas aplicadas directamente:** ninguna
+
+### `Select list` · añadido el 9 de diciembre de 2026
+
+- **Tipo:** componente
+- **Ubicación:** Select · nodo [2376:7934](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2376-7934)
+- **Composición:** 6 `List item` (`State=Enabled, Interaction=Default`, tipos de documento) + barra de desplazamiento (absoluta). 452x240, recorta contenido.
+- **Variables semánticas:** Select/list: surface, radius · Select/scrollbar: color, radius, width
+- **Estilos de efecto:** `Shadow List`
 
 ## 7. Hallazgos que conviene revisar antes de implementar
 
