@@ -1,0 +1,44 @@
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->
+
+## Design System
+
+- Fuente de verdad (Figma, páginas `-> Brief`, `Fundamentos` y `Librería`): https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/
+- Inventario revisado y aprobado: `auditoria/inventario-design-system.md`
+
+Con base en el inventario de Figma que ya revisamos y aprobamos, implementa Storybook para documentar mi Design System.
+
+Instrucciones:
+
+* Utiliza Figma como fuente de verdad.
+* Reutiliza las variables primitivas, semánticas y de componentes existentes.
+* Respeta los nombres, valores y referencias originales.
+* Integra los estilos tipográficos locales, incluidos headings y párrafos.
+* No crees tokens duplicados ni utilices valores hardcoded.
+* Documenta los fundamentos: color, tipografía, espaciado, dimensiones y demás recursos existentes.
+* Documenta los componentes con sus variantes, propiedades, estados y comportamientos.
+* Incluye criterios de accesibilidad WCAG 2.2, contraste, foco, teclado y lectores de pantalla.
+* Mantén la documentación visualmente clara y coherente con Figma.
+
+Organiza Storybook por categorías y utiliza ejemplos visuales reales de los componentes.
+
+Antes de implementar, revisa la estructura actual del proyecto y reutiliza las herramientas y dependencias existentes. No reemplaces configuraciones sin necesidad.
+
+Importante: no modifiques Figma. Si encuentras diferencias entre el inventario aprobado, Figma y el código, detente y consúltame.
+
+Al finalizar, verifica que Storybook funcione, que los tokens estén correctamente vinculados y que la documentación corresponda al Design System original.
