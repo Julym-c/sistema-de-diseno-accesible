@@ -20,7 +20,8 @@
 .sb-page--center > * { max-width: 100%; }
 /* El calendario de citas necesita todo el ancho para sus siete días. */
 .sb-page--center > .ds-appointments { align-self: stretch; }
-.sb-page--center .sb-states { text-align: center; }
+.sb-page--center .sb-states > h3,
+.sb-page--center .sb-states > div > figure > figcaption { text-align: center; }
 .sb-page--center .sb-states > div { justify-content: center; }
 
 .sbdocs.sbdocs-wrapper { padding-inline: var(--desktop-margin); }
