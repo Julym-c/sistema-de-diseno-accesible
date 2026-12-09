@@ -46,7 +46,8 @@ const target = new URL('src/tokens/tokens.css', root);
 
 if (process.argv.includes('--check')) {
   const errors = [];
-  if (readFileSync(target, 'utf8') !== css) errors.push('tokens.css no coincide con figma-tokens.json');
+  // Git en Windows puede sacar el archivo con CRLF: se compara ignorando el tipo de salto de línea
+  if (readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== css) errors.push('tokens.css no coincide con figma-tokens.json');
   const defined = new Set([...css.matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
   if (new Set(all.map((v) => cssName(v.name))).size !== all.length) errors.push('Hay nombres CSS duplicados');
   const dir = new URL('src/components/', root);

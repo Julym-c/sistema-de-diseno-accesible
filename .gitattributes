@@ -1,0 +1,2 @@
+# El generador de tokens escribe LF; se mantiene igual en cualquier equipo.
+src/tokens/tokens.css text eol=lf
