@@ -8,6 +8,21 @@
   padding: var(--desktop-margin);
 }
 
+/* Componentes: al centro de la pantalla, a lo ancho y a lo alto.
+   `safe` evita que se corte la parte de arriba cuando no caben. */
+.sb-page--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 100vh;
+}
+.sb-page--center > * { max-width: 100%; }
+/* El calendario de citas necesita todo el ancho para sus siete días. */
+.sb-page--center > .ds-appointments { align-self: stretch; }
+.sb-page--center .sb-states { text-align: center; }
+.sb-page--center .sb-states > div { justify-content: center; }
+
 .sbdocs.sbdocs-wrapper { padding-inline: var(--desktop-margin); }
 .sbdocs.sbdocs-content { max-width: calc(var(--size-size-100) * 12); }
 

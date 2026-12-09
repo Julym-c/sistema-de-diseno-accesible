@@ -7,7 +7,10 @@ import './preview.css';
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   // La vista de una story usa la misma columna centrada que las páginas Docs.
-  decorators: [(Story, { viewMode }) => (viewMode === 'story' ? <div className="sb-page"><Story /></div> : <Story />)],
+  // Los componentes se centran además en alto; Fundamentos se lee de arriba abajo.
+  decorators: [(Story, { viewMode, title }) => (viewMode === 'story'
+    ? <div className={title.startsWith('Componentes/') ? 'sb-page sb-page--center' : 'sb-page'}><Story /></div>
+    : <Story />)],
   parameters: {
     layout: 'fullscreen',
     a11y: { test: 'error' },
