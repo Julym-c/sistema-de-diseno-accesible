@@ -1,0 +1,18 @@
+/* Tarjetas de color, como en la página Fundamentos de Figma. Solo variables del sistema. */
+.color-tokens p, .color-tokens h2, .color-tokens h3, .color-tokens h4 { margin: var(--size-size-0); }
+.color-tokens { display: flex; flex-direction: column; gap: var(--size-size-16); }
+.color-group { display: flex; flex-direction: column; gap: var(--size-size-12); padding-top: var(--size-size-32); border-top: var(--size-size-1) solid var(--brand-light-gray-200); }
+.color-subgroup { display: flex; flex-direction: column; gap: var(--size-size-12); padding-top: var(--size-size-12); }
+.color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size-size-100) * 2.4)), 1fr)); gap: var(--size-size-24); }
+
+.color-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--size-size-8); background: var(--brand-light-gray-0); box-shadow: var(--shadow); }
+.color-card__swatch { height: var(--size-size-80);border-bottom: var(--size-size-1) solid var(--brand-light-gray-200); }
+.color-card__body { display: flex; flex: 1; flex-direction: column; gap: var(--size-size-8); padding: var(--size-size-12); overflow-wrap: anywhere; }
+.color-tokens .color-card__name { color: var(--brand-blue-sura-800); }
+.color-card__use { display: flex; flex-direction: column; gap: var(--size-size-4); }
+.color-card__use summary { color: var(--brand-blue-sura-800); cursor: pointer; padding: var(--size-size-4) var(--size-size-0); }
+.color-card__use summary:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-2); }
+.color-card__use ul { margin: var(--size-size-0); padding-left: var(--size-size-16); }
+.color-card__data { display: grid; grid-template-columns: auto 1fr; gap: var(--size-size-4) var(--size-size-8); margin: var(--size-size-0); margin-top: auto; padding-top: var(--size-size-8); border-top: var(--size-size-1) solid var(--brand-light-gray-200); }
+.color-card__data dt { color: var(--brand-dark-gray-600); }
+.color-card__data dd { margin: var(--size-size-0); }
