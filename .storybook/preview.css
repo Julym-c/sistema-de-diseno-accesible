@@ -1,0 +1,43 @@
+/* Marco común de Storybook: columna centrada de 1280px con margen de 40px,
+   como la rejilla `Desktop` de las pantallas del Brief. */
+.sb-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--size-size-100) * 12 + var(--size-size-80));
+  margin-inline: auto;
+  padding: var(--desktop-margin);
+}
+
+.sbdocs.sbdocs-wrapper { padding-inline: var(--desktop-margin); }
+.sbdocs.sbdocs-content { max-width: calc(var(--size-size-100) * 12); }
+
+@media (max-width: 40rem) {
+  .sb-page { padding: var(--size-size-16); }
+  .sbdocs.sbdocs-wrapper { padding-inline: var(--size-size-16); }
+}
+
+/* Fundamentos con el mismo estilo de texto que las páginas Docs.
+   Las muestras de tipografía y los componentes conservan FS Joey. */
+.fx.fx,
+.color-tokens.color-tokens {
+  --sb-docs-font: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family: var(--sb-docs-font);
+  font-size: var(--size-size-14);
+  line-height: 1.7;
+  color: #2e3438;
+}
+
+.fx.fx :is(h2, h3, h4, .fx-name),
+.color-tokens.color-tokens :is(h2, h3, h4, .color-card__name) {
+  font-family: var(--sb-docs-font);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+.fx.fx > p { font-family: var(--sb-docs-font); font-size: var(--size-size-16); }
+.fx.fx h2, .color-tokens.color-tokens h2 { font-size: var(--size-size-32); }
+.fx.fx h3:not(.fx-name), .color-tokens.color-tokens h3 { padding-bottom: var(--size-size-4); border-bottom: var(--size-size-1) solid var(--brand-light-gray-200); font-size: var(--size-size-24); }
+.fx.fx h4:not(.fx-name), .color-tokens.color-tokens h4 { font-size: var(--size-size-20); }
+.fx.fx .fx-name, .color-tokens.color-tokens .color-card__name { font-size: var(--size-size-14); }
+.fx.fx .fx-section, .color-tokens.color-tokens .color-group { border-top: 0; }
