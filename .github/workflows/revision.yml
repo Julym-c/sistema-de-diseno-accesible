@@ -1,0 +1,29 @@
+name: Revisión
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  revision:
+    name: Reglas, tipos y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Reglas del Design System
+        run: npm run check
+      - name: Tipos
+        run: npx tsc -b
+      - name: Instalar el navegador de las pruebas
+        run: npx playwright install --with-deps chromium
+      # La fuente FS Joey no está en Git (licencia): aquí las pruebas usan la del sistema.
+      - name: Pruebas de las stories
+        run: npx vitest run --project=storybook
