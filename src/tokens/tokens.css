@@ -165,7 +165,7 @@
   --linkmenu-dark-text-default: var(--brand-light-gray-0);
   --linkmenu-dark-text-hover: var(--brand-blue-sura-200);
   --linkmenu-dark-text-disabled: var(--brand-light-gray-100);
-  --linkmenu-dark-text-press: var(--brand-blue-sura-400);
+  --linkmenu-dark-text-press: var(--brand-blue-sura-300);
   --linkmenu-light-text-default: var(--brand-dark-gray-700);
   --linkmenu-light-text-hover: var(--brand-blue-sura-600);
   --linkmenu-light-text-disabled: var(--brand-dark-gray-500);

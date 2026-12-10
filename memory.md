@@ -37,6 +37,7 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Última verificación (10 de diciembre de 2026): 72 pruebas pasan (1 aviso conocido de contraste), tipos y build de Storybook correctos.
 
 ## Decisiones tomadas
+- `Link menu` `Dark` va sobre `Brand/Dark gray/800` (barra «EPS» de «Servicios a un clic»). July cambió en Figma `LinkMenu/dark/text/press` a `Brand/Blue SURA/300` para que cumpla contraste; sincronizado el 10 de diciembre de 2026.
 - Subrayado según el lugar (Brief, «Servicios a un clic»): cabecera, menú y migas sin subrayado (`Link menu` `Enabled`); enlaces en el contenido con `Enabled-underline` (prop `underline`). `Link` se subraya al interactuar. Seguir Figma, no forzar subrayado.
 - Se trabaja con el Figma actual (nombres corregidos).
 - Foco según variables: 2px y 8.25:1 (el texto de Figma dice 1px y 14.74:1).
@@ -54,7 +55,6 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - `Select` Hovered / Pressed: en Figma la etiqueta flota; en código sigue a `TextField`, que no la hace flotar hasta tener foco o valor.
 - La inicial de columna sin atención del calendario mensual (`Brand/Dark gray/400` sobre blanco) no llega a 4.5:1; la prueba automática no lo detecta.
 - Anotaciones de `Librería` que aún dicen `Tab/padding-y` 12px y padding-placeholder 2px (July confirmó 4; mandan las variables).
-- `LinkMenu/dark/text/press` da 4.32:1 sobre `Brand/Blue SURA/900` (fondo elegido para el ejemplo); la story está en modo aviso (`a11y: todo`).
 - `Subtab` seleccionado se distingue sobre todo por color.
 - `Checkbox` usa el control nativo, no el dibujo de Figma (los iconos `Checkbox blank` / `fill` ya están).
 - `Checkbox`: el control se encoge si la etiqueta ocupa dos líneas (falta `flex: none` en `components.css`; corregido solo en la lista de verificación).

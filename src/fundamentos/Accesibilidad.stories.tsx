@@ -15,7 +15,8 @@ export const ContrasteStory = meta.story({
     await step('Cada combinación dice si cumple, con texto y no solo con color', async () => {
       await expect(canvas.getAllByRole('article')).toHaveLength(paresTexto.length + paresNoTexto.length);
       await expect(canvas.getByRole('article', { name: 'Botón principal' })).toHaveTextContent('Cumple');
-      await expect(canvas.getByRole('article', { name: 'Enlace de menú presionado en fondo oscuro' })).toHaveTextContent('Por revisar');
+      await expect(canvas.getByRole('article', { name: 'Enlace de menú presionado en fondo oscuro' })).toHaveTextContent('Cumple');
+      await expect(canvas.getByRole('article', { name: 'Inicial de un día sin atención (calendario mensual)' })).toHaveTextContent('Por revisar');
     });
     await step('El comprobador anuncia el contraste actual', async () => {
       await expect(result).toHaveTextContent('3.52:1');

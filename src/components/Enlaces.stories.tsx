@@ -22,7 +22,7 @@ const meta = preview.meta({
     teclado: '`Tab` para llegar; `Enter` para activar.',
     lector: '`<a href>` nativo, que conserva el comportamiento del navegador (abrir en otra pestaña). La etiqueta describe el destino: evitar «Haz clic aquí» o «Ver más» sin contexto, no usar `title` como sustituto y diferenciar por contexto los enlaces con el mismo texto. Iconos decorativos con `aria-hidden`; un enlace solo con icono necesita nombre accesible.',
     wcag: '1.1.1 (A) · 1.3.2 (A) · 2.4.3 (A) · 2.4.4 (A) · 2.5.3 (A) · 4.1.2 (A) · 2.4.7 (AA) · 2.4.11 (AA) · 2.5.8 (AA)',
-    extra: '**Atención:** `LinkMenu/dark/text/disabled` es casi igual a `LinkMenu/dark/text/default`.',
+    extra: '**Fondo del modo `Dark`:** `Brand/Dark gray/800`, como en la barra «EPS» de «Servicios a un clic» («Directorio médico PSB» y «PAC»). Todos sus estados activos superan 4.5:1 sobre él.\n\n**Atención:** `LinkMenu/dark/text/disabled` es casi igual a `LinkMenu/dark/text/default`.',
   }),
 });
 
@@ -91,12 +91,10 @@ export const EnContexto = meta.story({
 });
 export const Menu = meta.story({
   name: 'Link menu',
-  // Hallazgo abierto: LinkMenu/dark/text/press sobre Brand/Blue SURA/900 da 4.32:1 (pide 4.5:1). Se avisa sin fallar hasta decidirlo en Figma.
-  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <>
       {(['Light', 'Dark'] as const).map((mode) => (
-        <div key={mode} style={mode === 'Dark' ? { background: 'var(--brand-blue-sura-900)', color: 'var(--brand-light-gray-0)', padding: 'var(--size-size-16)' } : { padding: 'var(--size-size-16)' }}>
+        <div key={mode} data-mode={mode} style={mode === 'Dark' ? { background: 'var(--brand-dark-gray-800)', color: 'var(--brand-light-gray-0)', padding: 'var(--size-size-16)' } : { padding: 'var(--size-size-16)' }}>
           <States title={`Mode=${mode}`} states={[{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }, { name: 'Pressed', force: 'Pressed' }, { name: 'Disabled', disabled: true }]}
             render={(s) => <LinkMenu mode={mode} href="#inicio" data-state={s.force} disabled={s.disabled}>Inicio</LinkMenu>} />
           <LinkMenu mode={mode} href="#inicio" underline>Enabled-underline</LinkMenu>
@@ -104,8 +102,11 @@ export const Menu = meta.story({
       ))}
     </>
   ),
-  play: async ({ canvas, userEvent, step }) => {
+  play: async ({ canvas, canvasElement, userEvent, step }) => {
     const links = canvas.getAllByRole('link');
+    await step('El modo Dark va sobre Brand/Dark gray/800', async () => {
+      await expect(getComputedStyle(canvasElement.querySelector('[data-mode="Dark"]')!).backgroundColor).toBe('rgb(72, 73, 73)');
+    });
     const disabled = links.filter((l) => l.getAttribute('aria-disabled') === 'true');
     await step('En los dos modos, el deshabilitado se anuncia y no tiene destino', async () => {
       await expect(disabled).toHaveLength(2);
