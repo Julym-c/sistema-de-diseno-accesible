@@ -219,5 +219,6 @@ export const usosDirectos: Record<string, string> = {
   'Brand/Dark gray/500': 'borde de las tarjetas y contador de citas',
   'Brand/Dark gray/600': 'texto del modal',
   'Brand/Dark gray/700': 'texto de casillas, tarjetas, calendario y título del modal',
+  'Brand/Dark gray/800': 'fondo oscuro del enlace de menú en modo Dark',
   'Brand/Light gray/0': 'fondo del modal, las tarjetas y el calendario',
 };

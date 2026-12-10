@@ -12,8 +12,9 @@ export const paresTexto: Par[] = [
   { donde: 'Enlace', color: 'Link/text/default', fondo: 'Brand/Light gray/0' },
   { donde: 'Enlace visitado', color: 'Link/text/visited', fondo: 'Brand/Light gray/0' },
   { donde: 'Enlace de menú', color: 'LinkMenu/light/text/default', fondo: 'Brand/Light gray/0' },
-  { donde: 'Enlace de menú en fondo oscuro', color: 'LinkMenu/dark/text/default', fondo: 'Brand/Blue SURA/900' },
-  { donde: 'Enlace de menú presionado en fondo oscuro', color: 'LinkMenu/dark/text/press', fondo: 'Brand/Blue SURA/900', nota: 'El fondo azul es el elegido para los ejemplos; con otro fondo oscuro el resultado cambia.' },
+  { donde: 'Enlace de menú en fondo oscuro', color: 'LinkMenu/dark/text/default', fondo: 'Brand/Dark gray/800' },
+  { donde: 'Enlace de menú bajo el puntero en fondo oscuro', color: 'LinkMenu/dark/text/hover', fondo: 'Brand/Dark gray/800' },
+  { donde: 'Enlace de menú presionado en fondo oscuro', color: 'LinkMenu/dark/text/press', fondo: 'Brand/Dark gray/800' },
   { donde: 'Valor escrito en un campo', color: 'TextFields/text/active', fondo: 'TextFields/surface/default' },
   { donde: 'Etiqueta de un campo vacío', color: 'TextFields/placeholder/default', fondo: 'TextFields/surface/default' },
   { donde: 'Texto de ayuda', color: 'TextFields/text/helper', fondo: 'TextFields/surface/default' },
@@ -29,7 +30,7 @@ export const paresTexto: Par[] = [
 /** Bordes, iconos e indicadores: WCAG 1.4.11 pide 3:1. */
 export const paresNoTexto: Par[] = [
   { donde: 'Indicador de foco', color: 'color-focus', fondo: 'Brand/Light gray/0' },
-  { donde: 'Indicador de foco en fondo oscuro', color: 'color-focusDark', fondo: 'Brand/Blue SURA/900' },
+  { donde: 'Indicador de foco en fondo oscuro', color: 'color-focusDark', fondo: 'Brand/Dark gray/800' },
   { donde: 'Borde de un campo', color: 'TextFields/border/default', fondo: 'TextFields/surface/default' },
   { donde: 'Borde de un campo con error', color: 'TextFields/border/error', fondo: 'TextFields/surface/default' },
   { donde: 'Contorno del botón', color: 'Button/outline/border/default', fondo: 'Button/outline/background/default' },
