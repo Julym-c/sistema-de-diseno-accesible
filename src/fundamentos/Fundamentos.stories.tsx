@@ -20,71 +20,89 @@ const withoutUse = (cards: HTMLElement[], selector = '.color-card__use') => card
 export const ColorPrimitivo = meta.story({
   name: 'Color primitivo',
   args: { children: <ColorTokens collection="Primitive" /> },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, step }) => {
     const cards = canvas.getAllByRole('article');
-    await expect(cards).toHaveLength(colorCount(primitive));
-    await expect(withoutUse(cards)).toEqual([]);
-
     const card = canvas.getByRole('article', { name: 'Brand/Blue SURA/900' });
-    await expect(card).toHaveTextContent('#0033A0');
-    await expect(card).toHaveTextContent('--brand-blue-sura-900');
-    await expect(card).toHaveTextContent('AA texto');
-
     const details = card.querySelector('details')!;
-    await userEvent.click(details.querySelector('summary')!);
-    await expect(details).toHaveAttribute('open');
-    await expect(details).toHaveTextContent('Button/primary/background/default');
-    details.open = false;
+    await step('Están todos los colores de Figma, cada uno con su uso', async () => {
+      await expect(cards).toHaveLength(colorCount(primitive));
+      await expect(withoutUse(cards)).toEqual([]);
+    });
+    await step('Cada ficha muestra valor, variable CSS y contraste', async () => {
+      await expect(card).toHaveTextContent('#0033A0');
+      await expect(card).toHaveTextContent('--brand-blue-sura-900');
+      await expect(card).toHaveTextContent('AA texto');
+    });
+    await step('El detalle se abre y dice qué tokens usan el color', async () => {
+      await userEvent.click(details.querySelector('summary')!);
+      await expect(details).toHaveAttribute('open');
+      await expect(details).toHaveTextContent('Button/primary/background/default');
+      details.open = false;
+    });
   },
 });
 
 export const ColorSemantico = meta.story({
   name: 'Color semántico y de componente',
   args: { children: <ColorTokens collection="Semantic" /> },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, step }) => {
     const cards = canvas.getAllByRole('article');
-    await expect(cards).toHaveLength(colorCount(semantic));
-    await expect(withoutUse(cards)).toEqual([]);
-
-    const card = canvas.getByRole('article', { name: 'Button/primary/background/default' });
-    await expect(card).toHaveTextContent('Fondo del botón principal en reposo.');
-    await expect(card).toHaveTextContent('Brand/Blue SURA/900 → #0033A0');
-    await expect(card).toHaveTextContent('--button-primary-background-default');
+    await step('Están todos los tokens de color, cada uno con su uso', async () => {
+      await expect(cards).toHaveLength(colorCount(semantic));
+      await expect(withoutUse(cards)).toEqual([]);
+    });
+    await step('Cada token dice a qué primitivo apunta y su variable CSS', async () => {
+      const card = canvas.getByRole('article', { name: 'Button/primary/background/default' });
+      await expect(card).toHaveTextContent('Fondo del botón principal en reposo.');
+      await expect(card).toHaveTextContent('Brand/Blue SURA/900 → #0033A0');
+      await expect(card).toHaveTextContent('--button-primary-background-default');
+    });
   },
 });
 
 export const Tipografia = meta.story({
   name: 'Tipografía',
   args: { children: <TipografiaTokens /> },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, step }) => {
     const cards = canvas.getAllByRole('article');
-    await expect(cards).toHaveLength(data.textStyles.length);
-    await expect(withoutUse(cards, '.fx-use')).toEqual([]);
-    await expect(canvas.getByRole('article', { name: 'Paragraphs/P - 16' })).toHaveTextContent('.text-paragraphs-p-16');
+    await step('Están todos los estilos de texto, cada uno con su uso', async () => {
+      await expect(cards).toHaveLength(data.textStyles.length);
+      await expect(withoutUse(cards, '.fx-use')).toEqual([]);
+    });
+    await step('Cada estilo muestra su clase CSS', async () => {
+      await expect(canvas.getByRole('article', { name: 'Paragraphs/P - 16' })).toHaveTextContent('.text-paragraphs-p-16');
+    });
   },
 });
 
 export const Dimensiones = meta.story({
   name: 'Espaciado y dimensiones',
   args: { children: <DimensionTokens /> },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, step }) => {
     const cards = canvas.getAllByRole('article');
-    await expect(cards).toHaveLength(semantic.filter((v) => v.type === 'FLOAT').length);
-    await expect(withoutUse(cards, '.fx-use')).toEqual([]);
-
-    const card = canvas.getByRole('article', { name: 'Button/padding-x' });
-    await expect(card).toHaveTextContent('Size/Size/24 → 24px');
-    await expect(card).toHaveTextContent('--button-padding-x');
+    await step('Están todas las dimensiones, cada una con su uso', async () => {
+      await expect(cards).toHaveLength(semantic.filter((v) => v.type === 'FLOAT').length);
+      await expect(withoutUse(cards, '.fx-use')).toEqual([]);
+    });
+    await step('Cada token dice su valor y su variable CSS', async () => {
+      const card = canvas.getByRole('article', { name: 'Button/padding-x' });
+      await expect(card).toHaveTextContent('Size/Size/24 → 24px');
+      await expect(card).toHaveTextContent('--button-padding-x');
+    });
   },
 });
 
 export const Recursos = meta.story({
   name: 'Sombras, degradado y rejilla',
   args: { children: <RecursosTokens /> },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, step }) => {
     const cards = canvas.getAllByRole('article');
-    await expect(cards).toHaveLength(data.effectStyles.length + data.paintStyles.length + data.gridStyles.length);
-    await expect(withoutUse(cards, '.fx-use')).toEqual([]);
-    await expect(canvas.getByRole('article', { name: 'Shadow List' })).toHaveTextContent('--shadow-list');
+    await step('Están todas las sombras, degradados y rejillas, cada uno con su uso', async () => {
+      await expect(cards).toHaveLength(data.effectStyles.length + data.paintStyles.length + data.gridStyles.length);
+      await expect(withoutUse(cards, '.fx-use')).toEqual([]);
+    });
+    await step('Cada recurso muestra su variable CSS', async () => {
+      await expect(canvas.getByRole('article', { name: 'Shadow List' })).toHaveTextContent('--shadow-list');
+    });
   },
 });

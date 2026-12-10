@@ -43,5 +43,5 @@ Presentar las dos y que July elija. Si se elige el nativo, documentar en la stor
 
 ## Pruebas
 
-- Automáticas: addon de a11y en cada story; `play` para cada tecla de la guía (ver `stories.md`).
+- Automáticas: addon de a11y en cada story; `play` para cada comportamiento del patrón APG (ver `pruebas-apg.md`).
 - A mano, en cada componente nueva: solo teclado, zoom 200 % y 400 %, y lector de pantalla (NVDA en Windows). Anotar el resultado en `memory.md`.
