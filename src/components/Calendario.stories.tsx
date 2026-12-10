@@ -37,10 +37,10 @@ const meta = preview.meta({
       '- Los días van en orden cronológico. Los días sin disponibilidad siguen visibles, pero no se pueden seleccionar.\n- Las flechas laterales desplazan el rango por bloques y **no cambian la fecha seleccionada**. Se deshabilitan en el primer y último bloque, y permanecen visibles.\n- Al navegar con el teclado hasta un día fuera del rango visible, el calendario se desplaza solo.\n- Los horarios cambian únicamente al confirmar una fecha (`Enter`, `Espacio` o clic).',
       '| Estado del listado | Qué se ve |\n|---|---|\n| Disponible | Contador y tarjetas con su botón de agendamiento |\n| Actualización | Aviso de que los horarios se están actualizando |\n| Sin disponibilidad | Solo los días, sin listado |\n| Error | Mensaje y botón para intentar nuevamente |',
     ].join('\n\n'),
-    teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente. `Home` y `End` van al primer y último día habilitado del rango visible. `Enter` o `Espacio` seleccionan. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, botones «Agendar cita».',
+    teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente. `Home` y `End` van al primer y último día habilitado del rango visible. `Enter` o `Espacio` seleccionan. `↓` baja del día a la primera tarjeta; `↑` `↓` pasan entre tarjetas, `Home` y `End` van a la primera y la última, y `↑` en la primera vuelve a la fecha seleccionada. `Tab` también recorre las tarjetas. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, botones «Agendar cita».',
     lector: 'Pestañas con `aria-selected` y `aria-disabled="true"`. Flechas «Ver días anteriores» y «Ver días siguientes», con `disabled` nativo e icono oculto. Cada botón se llama «Agendar cita a las <hora> con <profesional>». Una región `role="status"` anuncia los cambios de horarios solo después de confirmar una fecha.',
     wcag: '1.1.1 (A) · 2.1.1 (A) · 2.1.2 (A) · 2.4.3 (A) · 4.1.2 (A) · 2.4.6 (AA) · 2.4.7 (AA) · 2.4.11 (AA) · 2.5.8 (AA)',
-    extra: '**Decisiones de implementación (no están escritas en Figma):** las flechas del teclado no dan la vuelta al llegar al primer o último día; los textos de actualización y error son propuestos; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
+    extra: '**Decisiones de implementación (no están escritas en Figma):** las flechas del teclado no dan la vuelta al llegar al primer o último día, ni en la primera o última tarjeta; la navegación con `↑` `↓` hacia y entre las tarjetas; los textos de actualización y error son propuestos; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
   }),
 });
 
@@ -129,6 +129,51 @@ export const TecladoPatron = meta.story({
       await expect(canvas.getByRole('button', { name: 'Ver días siguientes' })).toHaveFocus();
       await userEvent.tab();
       await expect(canvas.getAllByRole('button', { name: /^agendar cita/i })[0]).toHaveFocus();
+    });
+  },
+});
+export const TecladoTarjetas = meta.story({
+  name: 'Teclado · tarjetas de horarios',
+  play: async ({ canvas, userEvent, args, step }) => {
+    const tab = (name: RegExp) => canvas.getByRole('tab', { name });
+    const jueves = () => tab(/jueves\s+5/i);
+    const cards = () => canvas.getAllByRole('button', { name: /^agendar cita/i });
+
+    await step('Tab, flecha derecha y Enter eligen el jueves', async () => {
+      await userEvent.tab();
+      await userEvent.keyboard('{ArrowRight}{Enter}');
+      await expect(jueves()).toHaveAttribute('aria-selected', 'true');
+    });
+    await step('Flecha abajo entra a la primera tarjeta', async () => {
+      await userEvent.keyboard('{ArrowDown}');
+      await expect(cards()[0]).toHaveFocus();
+    });
+    await step('Flecha abajo y arriba recorren las tarjetas', async () => {
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+      await expect(cards()[2]).toHaveFocus();
+      await userEvent.keyboard('{ArrowUp}');
+      await expect(cards()[1]).toHaveFocus();
+    });
+    await step('Fin e Inicio van a la última y a la primera; en la última, flecha abajo se queda', async () => {
+      await userEvent.keyboard('{End}{ArrowDown}');
+      await expect(cards()[3]).toHaveFocus();
+      await userEvent.keyboard('{Home}');
+      await expect(cards()[0]).toHaveFocus();
+    });
+    await step('Enter agenda la cita enfocada', async () => {
+      await userEvent.keyboard('{Enter}');
+      await expect(args.onSchedule).toHaveBeenCalledTimes(1);
+    });
+    await step('Flecha arriba en la primera vuelve a la fecha seleccionada', async () => {
+      await userEvent.keyboard('{ArrowUp}');
+      await expect(jueves()).toHaveFocus();
+    });
+    await step('Tab también recorre las tarjetas', async () => {
+      await userEvent.tab();
+      await userEvent.tab();
+      await expect(cards()[0]).toHaveFocus();
+      await userEvent.tab();
+      await expect(cards()[1]).toHaveFocus();
     });
   },
 });

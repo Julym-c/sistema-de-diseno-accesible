@@ -389,6 +389,7 @@ export type Day = { id: string; label: string; slots: Slot[] };
 /**
  * Navegación de días + lista de agenda (patrón ARIA Tabs con activación manual).
  * Las flechas del teclado solo mueven el foco; `Enter`, `Espacio` o clic seleccionan la fecha.
+ * `↓` baja del día a los horarios y `↑` `↓` recorren las tarjetas.
  * Los días sin horarios quedan visibles pero deshabilitados.
  */
 export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSelectDay, onRetry, onSchedule }: {
@@ -403,6 +404,7 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
 }) {
   const base = useId();
   const tablist = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const firstEnabled = days.findIndex((d) => d.slots.length > 0);
   const [selected, setSelected] = useState(firstEnabled);
   const [focused, setFocused] = useState(firstEnabled);
@@ -419,6 +421,8 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
 
   const focusTab = (index: number) => (tablist.current?.children[index] as HTMLElement | undefined)?.focus();
 
+  const scheduleButtons = () => Array.from(panel.current?.querySelectorAll<HTMLElement>('.ds-agenda button') ?? []);
+
   const select = (index: number) => {
     if (days[index].slots.length === 0) return;
     setSelected(index);
@@ -428,6 +432,14 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
   };
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    /* Flecha abajo entra a los horarios; si no hay, la página se desplaza como siempre. */
+    if (e.key === 'ArrowDown') {
+      const [first] = scheduleButtons();
+      if (!first) return;
+      e.preventDefault();
+      first.focus();
+      return;
+    }
     const to = {
       ArrowRight: enabled.find((i) => i > index),
       ArrowLeft: [...enabled].reverse().find((i) => i < index),
@@ -440,6 +452,22 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
     /* Si el día está fuera del rango visible, primero se desplaza el bloque y luego se enfoca. */
     flushSync(() => { setPage(pageOf(to)); setFocused(to); });
     focusTab(to);
+  };
+
+  /* Entre tarjetas: flechas, Inicio y Fin. Desde la primera, flecha arriba vuelve a la fecha seleccionada. */
+  const onPanelKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const buttons = scheduleButtons();
+    const at = buttons.indexOf(e.target as HTMLElement);
+    if (at < 0 || !['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === 'ArrowUp' && at === 0) {
+      flushSync(() => { setPage(pageOf(selected)); setFocused(selected); });
+      focusTab(selected);
+      return;
+    }
+    const to = { ArrowUp: at - 1, ArrowDown: Math.min(at + 1, buttons.length - 1), Home: 0, End: buttons.length - 1 }[e.key as 'ArrowUp' | 'ArrowDown' | 'Home' | 'End'];
+    buttons[to].focus();
   };
 
   const move = (step: -1 | 1) => {
@@ -476,7 +504,7 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
         <ArrowButton direction="Right" label="Ver días siguientes" disabled={page === lastPage} onClick={() => move(1)} />
       </div>
 
-      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={day ? `${base}-${day.id}` : undefined} aria-busy={status === 'loading' || undefined} className="ds-appointments__panel">
+      <div ref={panel} onKeyDown={onPanelKey} role="tabpanel" id={`${base}-panel`} aria-labelledby={day ? `${base}-${day.id}` : undefined} aria-busy={status === 'loading' || undefined} className="ds-appointments__panel">
         {status === 'loading' && <p className={cx('ds-appointments__message', p16)}>Actualizando horarios…</p>}
         {status === 'error' && (
           <div className="ds-appointments__error">
