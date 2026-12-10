@@ -35,6 +35,7 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - En el panel de Storybook, si la ventana no tiene el foco, el navegador no dispara `blur` y pruebas como `Error de formato` pueden salir en rojo; al hacer clic en la vista y repetir, pasan.
 - Modales separados de las tarjetas (10 de diciembre de 2026): `Componentes/Contenedores/Modal` y `…/Tarjetas`. Las stories del modal arrancan cerradas (`Type=Filter` abierto de entrada bloqueaba la página *Docs*). Regla de foco pedida por July: al abrir, botón principal; con `destructive`, «Cancelar». El ejemplo `Acción destructiva` solo existe en código, no en Figma.
 - Última verificación (10 de diciembre de 2026): 72 pruebas pasan (1 aviso conocido de contraste), tipos y build de Storybook correctos.
+- Reglas deterministas de color (10 de diciembre de 2026): `npm run check` revisa `src/components/` y `src/fundamentos/` (colores a mano, variables inexistentes y, en componentes, primitivas nuevas; los usos que ya había están en `scripts/primitivas-permitidas.json`). Hook `PostToolUse` en `.claude/settings.json`. La story `Contraste` falla si un par baja de su mínimo, salvo la inicial de un día sin atención.
 
 ## Decisiones tomadas
 - `Link menu` `Dark` va sobre `Brand/Dark gray/800` (barra «EPS» de «Servicios a un clic»). July cambió en Figma `LinkMenu/dark/text/press` a `Brand/Blue SURA/300` para que cumpla contraste; sincronizado el 10 de diciembre de 2026.

@@ -52,15 +52,34 @@ if (process.argv.includes('--check')) {
   if (readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== css) errors.push('tokens.css no coincide con figma-tokens.json');
   const defined = new Set([...css.matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
   if (new Set(all.map((v) => cssName(v.name))).size !== all.length) errors.push('Hay nombres CSS duplicados');
-  const dir = new URL('src/components/', root);
-  for (const file of readdirSync(dir)) {
-    if (!/\.(css|tsx)$/.test(file)) continue;
-    const text = readFileSync(new URL(file, dir), 'utf8');
-    for (const m of text.matchAll(/var\((--[\w-]+)/g)) if (!defined.has(m[1]) && !m[1].startsWith('--_') && m[1] !== '--icon') errors.push(`${file}: variable inexistente ${m[1]}`);
-    if (file.endsWith('.css')) for (const m of text.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(|\b\d+px\b/g)) errors.push(`${file}: valor hardcoded ${m[0]}`);
+  // Reglas de color. Las stories pueden escribir valores: sus pruebas comparan el color pintado.
+  const literal = /(?<!href=["'{])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/g;
+  const named = /(?:color|background|border[\w-]*|outline[\w-]*|fill|stroke|shadow)\s*:\s*['"]?[^;'"{}\n]*?(?<![-\w/])(white|black|red|green|blue|yellow|orange|purple|pink|gray|grey)(?![-\w/])/gi;
+  const primitives = new Set(data.collections.Primitive.filter((v) => v.type === 'COLOR').map((v) => cssName(v.name)));
+  const allowed = JSON.parse(readFileSync(new URL('scripts/primitivas-permitidas.json', root), 'utf8'));
+  for (const folder of ['src/components/', 'src/fundamentos/']) {
+    const dir = new URL(folder, root);
+    for (const file of readdirSync(dir)) {
+      if (!/\.(css|tsx?)$/.test(file)) continue;
+      const path = `${folder}${file}`;
+      const text = readFileSync(new URL(file, dir), 'utf8');
+      const used = [...text.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]);
+      for (const name of used) if (!defined.has(name) && !name.startsWith('--_') && name !== '--icon') errors.push(`${path}: variable inexistente ${name}`);
+      if (/\.stories\.tsx$|^pruebas\.ts$/.test(file)) continue;
+      for (const m of text.matchAll(literal)) errors.push(`${path}: color escrito a mano ${m[0]} (usa una variable de tokens.css)`);
+      for (const m of text.matchAll(named)) errors.push(`${path}: color escrito a mano ${m[1]} (usa una variable de tokens.css)`);
+      if (folder !== 'src/components/') continue;
+      if (file.endsWith('.css')) for (const m of text.matchAll(/\b\d+px\b/g)) errors.push(`${path}: valor hardcoded ${m[0]}`);
+      // Colores primitivos: solo los que ya se usaban. Lo nuevo va con un token semántico.
+      for (const name of new Set(used.filter((n) => primitives.has(n)))) {
+        const count = used.filter((n) => n === name).length;
+        const max = allowed[path]?.[name] ?? 0;
+        if (count > max) errors.push(`${path}: ${name} es un color primitivo (${count} usos, permitidos ${max}). Usa un token semántico; si no existe, consulta antes.`);
+      }
+    }
   }
   if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exit(1); }
-  console.log(`OK: ${all.length} variables, ${data.textStyles.length} estilos de texto, sin referencias rotas ni valores hardcoded.`);
+  console.log(`OK: ${all.length} variables, ${data.textStyles.length} estilos de texto, sin referencias rotas, colores a mano ni primitivas nuevas.`);
 } else {
   writeFileSync(target, css);
   console.log(`tokens.css generado (${all.length} variables).`);

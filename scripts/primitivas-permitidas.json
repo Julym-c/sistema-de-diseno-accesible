@@ -1,0 +1,16 @@
+{
+  "src/components/components.css": {
+    "--alerts-error-600": 2,
+    "--alerts-success-600": 1,
+    "--brand-blue-sura-100": 1,
+    "--brand-blue-sura-600": 6,
+    "--brand-blue-sura-700": 1,
+    "--brand-blue-sura-800": 1,
+    "--brand-blue-sura-900": 1,
+    "--brand-dark-gray-400": 3,
+    "--brand-dark-gray-500": 2,
+    "--brand-dark-gray-600": 1,
+    "--brand-dark-gray-700": 5,
+    "--brand-light-gray-0": 5
+  }
+}
