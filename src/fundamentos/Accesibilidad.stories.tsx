@@ -1,7 +1,11 @@
 import { expect } from 'storybook/test';
 import preview from '../../.storybook/preview';
 import { Contraste, FocoTeclado, LectoresPantalla, Verificacion } from './Accesibilidad';
+import { byName, contrast, resolve } from './datos';
 import { lectores, paresNoTexto, paresTexto, verificacion } from './descripciones-accesibilidad';
+
+// Combinaciones que no cumplen y se aceptan porque vienen así de Figma. Añadir una es una decisión, no un arreglo.
+const excepcionesContraste = ['Inicial de un día sin atención (calendario mensual)'];
 
 const meta = preview.meta({ title: 'Fundamentos/Accesibilidad', component: Contraste, parameters: { controls: { disable: true } } });
 
@@ -17,6 +21,11 @@ export const ContrasteStory = meta.story({
       await expect(canvas.getByRole('article', { name: 'Botón principal' })).toHaveTextContent('Cumple');
       await expect(canvas.getByRole('article', { name: 'Enlace de menú presionado en fondo oscuro' })).toHaveTextContent('Cumple');
       await expect(canvas.getByRole('article', { name: 'Inicial de un día sin atención (calendario mensual)' })).toHaveTextContent('Por revisar');
+    });
+    await step('Ninguna combinación baja de su mínimo, salvo las excepciones conocidas', async () => {
+      const pares = [...paresTexto.map((p) => ({ ...p, min: 4.5 })), ...paresNoTexto.map((p) => ({ ...p, min: 3 }))];
+      const fallan = pares.filter((p) => contrast(resolve(byName.get(p.color)!), resolve(byName.get(p.fondo)!)) < p.min);
+      await expect(fallan.map((p) => p.donde)).toEqual(excepcionesContraste);
     });
     await step('El comprobador anuncia el contraste actual', async () => {
       await expect(result).toHaveTextContent('3.52:1');

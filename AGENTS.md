@@ -25,6 +25,7 @@ For every change to how the UI looks (you create, change, or delete a component,
 - Las pruebas de interacción (`play`) siguen la APG de la W3C: al crear o cambiar una componente interactiva, usa la tabla de su patrón en `.claude/skills/componente-figma-a-codigo/references/pruebas-apg.md`.
 - Foco en los modales: al abrir, el foco entra en el diálogo y queda en el botón principal. Si la acción es destructiva (`destructive`), queda en la menos destructiva («Cancelar»). Al cerrar, vuelve a quien lo abrió.
 - Las stories de un modal arrancan cerradas, con un botón que lo abre: uno abierto de entrada bloquea la página *Docs*.
+- Reglas de color, comprobadas por `npm run check` (se ejecuta solo tras cada edición con el hook de `.claude/settings.json`): ningún color escrito a mano, solo variables que existan y ningún color primitivo nuevo en componentes. El contraste mínimo lo comprueba la story `Contraste`. Si una regla falla, corrige el código; no amplíes `scripts/primitivas-permitidas.json` ni las excepciones de contraste sin consultarme.
 
 Con base en el inventario de Figma que ya revisamos y aprobamos, implementa Storybook para documentar mi Design System.
 
