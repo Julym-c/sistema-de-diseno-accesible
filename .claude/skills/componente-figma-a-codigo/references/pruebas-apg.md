@@ -93,7 +93,9 @@ https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 | Comportamiento | Comprobar |
 |---|---|
-| Al abrir, el foco entra al diálogo | `dialog.contains(document.activeElement)` |
+| Al abrir, el foco entra al diálogo y queda en el botón principal (regla del proyecto) | `toHaveFocus()` en el botón principal |
+| Acción destructiva (`destructive`): el foco queda en la menos destructiva, «Cancelar»; `Enter` no ejecuta la acción | `toHaveFocus()` en «Cancelar»; `onPrimary` sin llamar |
+| La story arranca cerrada, con un botón que abre | el diálogo no existe antes del clic |
 | Al cerrar, el foco vuelve a quien lo abrió | `toHaveFocus()` en el botón |
 | Nombre desde el título visible | `toHaveAccessibleName()` |
 | Botón visible para cerrar | `getByRole('button', { name: 'Cerrar' })` |

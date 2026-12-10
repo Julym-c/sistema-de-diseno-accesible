@@ -33,7 +33,8 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Selector de fecha como desplegable bajo el campo (`Calendario desplegado`, `2384:6308`), ya no es un modal (10 de diciembre de 2026): `<dialog>` no modal; `Escape`, clic fuera o salir con `Tab` lo cierran; dentro del modal de filtro sobresale (en pantallas bajas el modal se desplaza).
 - Todas las stories (componentes y Fundamentos) tienen `play` con `step()`; regla añadida a la skill. Pruebas compartidas en `src/components/pruebas.ts`.
 - En el panel de Storybook, si la ventana no tiene el foco, el navegador no dispara `blur` y pruebas como `Error de formato` pueden salir en rojo; al hacer clic en la vista y repetir, pasan.
-- Última verificación (10 de diciembre de 2026): 70 pruebas pasan (1 aviso conocido de contraste), 317 variables, tipos y build correctos.
+- Modales separados de las tarjetas (10 de diciembre de 2026): `Componentes/Contenedores/Modal` y `…/Tarjetas`. Las stories del modal arrancan cerradas (`Type=Filter` abierto de entrada bloqueaba la página *Docs*). Regla de foco pedida por July: al abrir, botón principal; con `destructive`, «Cancelar». El ejemplo `Acción destructiva` solo existe en código, no en Figma.
+- Última verificación (10 de diciembre de 2026): 72 pruebas pasan (1 aviso conocido de contraste), tipos y build de Storybook correctos.
 
 ## Decisiones tomadas
 - Subrayado según el lugar (Brief, «Servicios a un clic»): cabecera, menú y migas sin subrayado (`Link menu` `Enabled`); enlaces en el contenido con `Enabled-underline` (prop `underline`). `Link` se subraya al interactuar. Seguir Figma, no forzar subrayado.

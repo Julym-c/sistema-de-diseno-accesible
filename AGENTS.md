@@ -23,6 +23,8 @@ For every change to how the UI looks (you create, change, or delete a component,
 - Para crear una componente nueva en Figma, usa la skill `/crear-componente-figma`: es la única excepción a «no modifiques Figma» y pide aprobación antes de escribir.
 - Para llevar una componente de Figma a código y Storybook, usa la skill `/componente-figma-a-codigo`: solo lee Figma, sincroniza los tokens y pide aprobación del plan antes de implementar.
 - Las pruebas de interacción (`play`) siguen la APG de la W3C: al crear o cambiar una componente interactiva, usa la tabla de su patrón en `.claude/skills/componente-figma-a-codigo/references/pruebas-apg.md`.
+- Foco en los modales: al abrir, el foco entra en el diálogo y queda en el botón principal. Si la acción es destructiva (`destructive`), queda en la menos destructiva («Cancelar»). Al cerrar, vuelve a quien lo abrió.
+- Las stories de un modal arrancan cerradas, con un botón que lo abre: uno abierto de entrada bloquea la página *Docs*.
 
 Con base en el inventario de Figma que ya revisamos y aprobamos, implementa Storybook para documentar mi Design System.
 
