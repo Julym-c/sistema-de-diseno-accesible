@@ -49,7 +49,7 @@ export const teclado: { componente: string; teclas: [string[], string][] }[] = [
   { componente: 'Pestañas', teclas: [[['Tab'], 'Entra y sale del grupo.'], [['←', '→'], 'Cambian de pestaña y la activan.'], [['Home', 'End'], 'Van a la primera o a la última.']] },
   { componente: 'Calendario de citas', teclas: [[['Tab'], 'Entra al grupo de días por la fecha seleccionada.'], [['←', '→'], 'Mueven el foco entre días disponibles, sin seleccionar.'], [['Home', 'End'], 'Van al primer o último día visible.'], [['Enter', 'Espacio'], 'Seleccionan la fecha.'], [['↓'], 'Baja del día a la primera tarjeta de horarios.'], [['↑', '↓'], 'Pasan entre tarjetas; ↑ en la primera vuelve a la fecha.']] },
   { componente: 'Selector de fecha', teclas: [[['←', '→'], 'Cambian de día.'], [['↑', '↓'], 'Cambian de semana.'], [['Home', 'End'], 'Van al inicio o fin de la semana.'], [['RePág', 'AvPág'], 'Cambian de mes; con Shift, de año.'], [['Enter', 'Espacio'], 'Eligen el día.'], [['Escape'], 'Cierra y devuelve el foco.']] },
-  { componente: 'Modal', teclas: [[['Tab'], 'Recorre los controles sin salir del modal.'], [['Escape'], 'Cierra y vuelve al botón que lo abrió.']] },
+  { componente: 'Modal', teclas: [[['Enter', 'Espacio'], 'En el botón que lo abre: el foco entra en el botón principal; si la acción es destructiva, en «Cancelar».'], [['Tab'], 'Recorre los controles sin salir del modal.'], [['Escape'], 'Cierra y vuelve al botón que lo abrió.']] },
 ];
 
 /** Qué debe anunciar un lector de pantalla. `ejemplo` identifica la muestra en vivo. */

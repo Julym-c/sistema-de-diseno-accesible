@@ -314,13 +314,20 @@ export function Checkbox({ label, ...rest }: InputHTMLAttributes<HTMLInputElemen
   );
 }
 
-export function Modal({ open, status, title, description, primaryLabel, ghostLabel, onPrimary, onClose, children }: { open: boolean; /** Icono de estado sobre el título (`Type=No` es error, `Type=Yes` es éxito) */ status?: 'error' | 'success'; title: string; description: ReactNode; primaryLabel?: string; ghostLabel?: string; onPrimary?: () => void; onClose?: () => void; children?: ReactNode }) {
+/**
+ * Al abrir, el foco va al botón principal. Si la acción es destructiva (`destructive`),
+ * va a la menos destructiva: el botón `ghost` («Cancelar»).
+ */
+export function Modal({ open, status, title, description, primaryLabel, ghostLabel, destructive, onPrimary, onClose, children }: { open: boolean; /** Icono de estado sobre el título (`Type=No` es error, `Type=Yes` es éxito) */ status?: 'error' | 'success'; title: string; description: ReactNode; primaryLabel?: string; ghostLabel?: string; /** La acción principal borra o deshace algo: el foco inicial va al botón `ghost` */ destructive?: boolean; onPrimary?: () => void; onClose?: () => void; children?: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
@@ -335,8 +342,8 @@ export function Modal({ open, status, title, description, primaryLabel, ghostLab
       </div>
       {children && <div className="ds-modal__fields">{children}</div>}
       <div className="ds-modal__actions">
-        {ghostLabel && <Button variant="ghost" onClick={onClose}>{ghostLabel}</Button>}
-        {primaryLabel && <Button onClick={onPrimary}>{primaryLabel}</Button>}
+        {ghostLabel && <Button variant="ghost" data-autofocus={destructive || undefined} onClick={onClose}>{ghostLabel}</Button>}
+        {primaryLabel && <Button data-autofocus={!destructive || undefined} onClick={onPrimary}>{primaryLabel}</Button>}
       </div>
     </dialog>
   );

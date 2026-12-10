@@ -1,29 +1,28 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps } from 'react';
 import preview from '../../.storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
-import { Button, Card, CardAgenda, DateField, Modal, TextField } from '.';
-import { a11y, States } from './docs';
-import { recorrerConTab } from './pruebas';
+import { Button, DateField, Modal, TextField } from '.';
+import { a11y } from './docs';
 
-function Demo({ status, title, description, primaryLabel, ghostLabel }: { status?: 'error' | 'success'; title: string; description: ReactNode; primaryLabel: string; ghostLabel: string }) {
+/** La modal arranca cerrada: en *Docs* una modal abierta taparía toda la página. */
+function Demo({ onClose, onPrimary, ...props }: ComponentProps<typeof Modal>) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Abrir modal</Button>
-      <Modal open={open} status={status} title={title} description={description} primaryLabel={primaryLabel} ghostLabel={ghostLabel} onClose={() => setOpen(false)} onPrimary={() => setOpen(false)} />
+      <Modal {...props} open={open} onClose={() => { setOpen(false); onClose?.(); }} onPrimary={() => { setOpen(false); onPrimary?.(); }} />
     </>
   );
 }
 
-const onFilterClose = fn();
-const onCard = fn((event: { preventDefault: () => void }) => event.preventDefault());
-const onSchedule = fn();
-
 const meta = preview.meta({
-  title: 'Componentes/Contenedores/Modal y tarjetas',
-  component: Demo,
+  title: 'Componentes/Contenedores/Modal',
+  component: Modal,
   tags: ['autodocs'],
+  render: (args) => <Demo {...args} />,
+  argTypes: { open: { control: false } },
   args: {
+    open: false,
     status: 'error',
     title: 'No se encuentra disponibilidad',
     description: (
@@ -32,14 +31,18 @@ const meta = preview.meta({
         <p>Lo invitamos a consultar nuevamente o si prefiere comunicarse a la línea de atención gratuita nacional <strong>01 8000 519519</strong> de Lunes a Viernes de 7:00 am a 8:00pm y Sábados de 7:00 am a 12:00 pm.</p>
       </>
     ),
-    primaryLabel: 'Entendido', ghostLabel: 'Buscar disponibilidad' },
+    primaryLabel: 'Entendido',
+    ghostLabel: 'Buscar disponibilidad',
+    onClose: fn(),
+    onPrimary: fn(),
+  },
   parameters: a11y({
     figma: '2199-1919',
-    uso: '`Modal` (`Type`: `No`, `Filter`, `Yes`), `Card` y `Card agenda`. En el modal, `No` muestra el icono de error y `Yes` el de éxito; título y botones van centrados.',
-    teclado: 'Modal: el foco queda dentro; `Escape` cierra y vuelve al botón que lo abrió.',
+    uso: '`Modal` (`Type`: `No`, `Filter`, `Yes`). `No` muestra el icono de error y `Yes` el de éxito; título y botones van centrados.',
+    teclado: 'al abrir, el foco entra en el diálogo y queda en el botón principal. Si la acción es destructiva, queda en la menos destructiva («Cancelar»). El foco no sale del modal; `Escape` cierra y vuelve al botón que lo abrió.',
     lector: '`<dialog>` nativo con título y descripción enlazados. El icono de estado es decorativo: el título dice lo que pasó, sin depender del color.',
-    wcag: '2.1.2 Sin trampas para el foco (A) · 2.4.3 Orden del foco (A) · 4.1.2 (A) · 2.4.11 (AA)',
-    extra: '**Prueba manual:** `Escape` cierra el modal y `Tab` / `Shift+Tab` no salen de él. Los hace el navegador (`<dialog>` nativo) y la prueba automática no puede simularlos.',
+    wcag: '2.1.2 Sin trampas para el foco (A) · 2.4.3 Orden del foco (A) · 3.3.4 Prevención de errores (AA) · 4.1.2 (A) · 2.4.11 (AA)',
+    extra: '**Regla de foco:** en una acción que borra o deshace algo usa `destructive`, para que un `Enter` por reflejo no la ejecute.\n\n**Prueba manual:** `Escape` cierra el modal y `Tab` / `Shift+Tab` no salen de él. Los hace el navegador (`<dialog>` nativo) y la prueba automática no puede simularlos.',
   }),
 });
 
@@ -48,7 +51,10 @@ export const ModalNo = meta.story({
   play: async ({ canvas, userEvent, step }) => {
     await step('El botón abre el modal y el título le da nombre', async () => {
       await userEvent.click(canvas.getByRole('button', { name: 'Abrir modal' }));
-      await expect(canvas.getByRole('dialog')).toHaveAccessibleName('No se encuentra disponibilidad');
+      await expect(await canvas.findByRole('dialog')).toHaveAccessibleName('No se encuentra disponibilidad');
+    });
+    await step('El foco entra en el botón principal', async () => {
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Entendido' })).toHaveFocus());
     });
     await step('«Entendido» cierra el modal', async () => {
       const dialog = canvas.getByRole('dialog');
@@ -71,12 +77,12 @@ export const Teclado = meta.story({
       await expect(opener).toHaveFocus();
     });
 
-    await step('Enter abre el modal y el foco entra en él', async () => {
+    await step('Enter abre el modal y el foco entra en el botón principal', async () => {
       await userEvent.tab();
       await expect(opener).toHaveFocus();
       await userEvent.keyboard('{Enter}');
-      const dialog = await canvas.findByRole('dialog', { name: 'No se encuentra disponibilidad' });
-      await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+      await canvas.findByRole('dialog', { name: 'No se encuentra disponibilidad' });
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Entendido' })).toHaveFocus());
     });
     await step('El botón «Cerrar» cierra y el foco vuelve al botón que abrió', async () => {
       const dialog = canvas.getByRole('dialog');
@@ -93,6 +99,7 @@ export const Teclado = meta.story({
     });
   },
 });
+
 export const ModalYes = meta.story({
   name: 'Modal Type=Yes',
   args: {
@@ -114,11 +121,11 @@ export const ModalYes = meta.story({
     ghostLabel: 'Nueva cita para otro servicio',
   },
   play: async ({ canvas, userEvent, step }) => {
-    await step('Enter abre el modal y el foco entra en él', async () => {
+    await step('Enter abre el modal y el foco entra en el botón principal', async () => {
       await userEvent.tab();
       await userEvent.keyboard('{Enter}');
-      const dialog = await canvas.findByRole('dialog');
-      await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
+      await canvas.findByRole('dialog');
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Verificar valor' })).toHaveFocus());
     });
     await step('El lector anuncia el título y los detalles de la cita', async () => {
       await expect(canvas.getByRole('dialog')).toHaveAccessibleName('¡Asignación de cita exitosa!');
@@ -129,69 +136,84 @@ export const ModalYes = meta.story({
     });
   },
 });
+
 export const ModalFilter = meta.story({
   name: 'Modal Type=Filter',
-  render: () => (
-    <Modal open title="Búsqueda avanzada" description="Filtra tus citas por profesional o por fecha de atención, según tu necesidad." primaryLabel="Buscar citas" ghostLabel="Cancelar" onClose={onFilterClose}>
+  args: {
+    status: undefined,
+    title: 'Búsqueda avanzada',
+    description: 'Filtra tus citas por profesional o por fecha de atención, según tu necesidad.',
+    primaryLabel: 'Buscar citas',
+    ghostLabel: 'Cancelar',
+  },
+  render: (args) => (
+    <Demo {...args}>
       <TextField label="¿Con qué profesional deseas tomar la cita?" />
       <DateField label="¿En que fecha deseas tener tu cita?" today={new Date(2026, 10, 4)} min={new Date(2026, 10, 4)} />
-    </Modal>
+    </Demo>
   ),
-  play: async ({ canvas, userEvent, step }) => {
-    onFilterClose.mockClear();
-    const opener = canvas.getByRole('button', { name: 'Elegir fecha' });
+  play: async ({ canvas, userEvent, step, args }) => {
+    const abrir = canvas.getByRole('button', { name: 'Abrir modal' });
+    await step('El botón abre el modal y el foco entra en el botón principal', async () => {
+      await userEvent.click(abrir);
+      await canvas.findByRole('dialog', { name: 'Búsqueda avanzada' });
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Buscar citas' })).toHaveFocus());
+    });
     const modal = canvas.getByRole('dialog', { name: 'Búsqueda avanzada' });
+    const calendario = canvas.getByRole('button', { name: 'Elegir fecha' });
     await step('Escape cierra solo el calendario; el modal sigue abierto', async () => {
-      await userEvent.click(opener);
+      await userEvent.click(calendario);
       await expect(canvas.getByRole('dialog', { name: 'Elegir fecha' })).toBeVisible();
       await userEvent.keyboard('{Escape}');
       await expect(canvas.queryByRole('dialog', { name: 'Elegir fecha' })).toBeNull();
-      await expect(opener).toHaveFocus();
+      await expect(calendario).toHaveFocus();
       await expect(modal).toBeVisible();
     });
     await step('Elegir una fecha cierra el calendario y la escribe en el campo', async () => {
-      await userEvent.click(opener);
+      await userEvent.click(calendario);
       await userEvent.click(canvas.getByRole('button', { name: /viernes, 13 de noviembre/i }));
       await expect(canvas.getByRole('textbox', { name: /fecha/i })).toHaveValue('13/11/2026');
       await expect(modal).toBeVisible();
-      await expect(onFilterClose).not.toHaveBeenCalled();
+      await expect(args.onClose).not.toHaveBeenCalled();
+    });
+    await step('«Cancelar» cierra el modal y el foco vuelve al botón que abrió', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Cancelar' }));
+      await waitFor(async () => {
+        await expect(modal).not.toHaveAttribute('open');
+        await expect(abrir).toHaveFocus();
+      });
     });
   },
 });
-export const Cards = meta.story({
-  name: 'Card',
-  render: () => <States title="Card" states={[{ name: 'Default' }, { name: 'Hover', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }]} render={(s) => <Card href="#citas" onClick={onCard} data-state={s.force} text="Solicitud y cancelación citas médico general" />} />,
-  play: async ({ canvas, userEvent, step }) => {
-    onCard.mockClear();
-    const cards = canvas.getAllByRole('link', { name: 'Solicitud y cancelación citas médico general' });
-    await step('Cada tarjeta es un enlace con destino; el icono es decorativo', async () => {
-      for (const card of cards) await expect(card).toHaveAttribute('href', '#citas');
-    });
-    await step('Tab las recorre', async () => {
-      await recorrerConTab(userEvent, cards);
-    });
-    await step('Enter activa la tarjeta', async () => {
-      await userEvent.keyboard('{Enter}');
-      await expect(onCard).toHaveBeenCalledTimes(1);
-    });
+
+/** Si la acción principal borra algo, el foco entra en «Cancelar», la opción menos destructiva. */
+export const Destructiva = meta.story({
+  name: 'Acción destructiva',
+  args: {
+    destructive: true,
+    status: undefined,
+    title: '¿Eliminar tu cita?',
+    description: 'Perderás el horario de las 6:20 a. m. con Leidy Marcela Buitrago Pérez. Esta acción no se puede deshacer.',
+    primaryLabel: 'Eliminar cita',
+    ghostLabel: 'Cancelar',
   },
-});
-export const Agenda = meta.story({
-  name: 'Card agenda',
-  render: () => <CardAgenda hora="6:20 am" acceso="Acceso directo Dermatólogo" profesional="Leidy Marcela Buitrago Perez" sede="Ips Sura los Molinos" onSchedule={onSchedule} />,
-  play: async ({ canvas, userEvent, step }) => {
-    onSchedule.mockClear();
-    await step('La tarjeta tiene encabezado con el tipo de atención', async () => {
-      await expect(canvas.getByRole('heading', { name: 'Acceso directo Dermatólogo' })).toBeVisible();
-    });
-    await step('Tab llega a «Agendar cita», que dice hora y profesional', async () => {
+  play: async ({ canvas, userEvent, step, args }) => {
+    const abrir = canvas.getByRole('button', { name: 'Abrir modal' });
+    await step('Al abrir, el foco queda en «Cancelar», no en «Eliminar cita»', async () => {
       await userEvent.tab();
-      await expect(canvas.getByRole('button', { name: 'Agendar cita a las 6:20 am con Leidy Marcela Buitrago Perez' })).toHaveFocus();
-    });
-    await step('Enter y Espacio agendan', async () => {
       await userEvent.keyboard('{Enter}');
-      await userEvent.keyboard(' ');
-      await expect(onSchedule).toHaveBeenCalledTimes(2);
+      await canvas.findByRole('dialog', { name: '¿Eliminar tu cita?' });
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus());
+    });
+    await step('Enter por reflejo cierra sin eliminar', async () => {
+      await userEvent.keyboard('{Enter}');
+      await waitFor(() => expect(abrir).toHaveFocus());
+      await expect(args.onPrimary).not.toHaveBeenCalled();
+    });
+    await step('Eliminar exige elegirlo a propósito', async () => {
+      await userEvent.keyboard('{Enter}');
+      await userEvent.click(await canvas.findByRole('button', { name: 'Eliminar cita' }));
+      await expect(args.onPrimary).toHaveBeenCalledTimes(1);
     });
   },
 });
