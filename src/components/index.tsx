@@ -629,7 +629,7 @@ function parseDate(text: string) {
   return date.getDate() === Number(m[1]) && date.getMonth() === Number(m[2]) - 1 ? date : undefined;
 }
 
-/** Campo de texto con calendario: la fecha se escribe (día/mes/año) o se elige en `Calendar`. */
+/** Campo de texto con calendario: la fecha se escribe (día/mes/año) o se elige en `Calendar`, que se despliega debajo del campo. */
 export function DateField({ label, helperText = 'Día, mes y año con barras. Por ejemplo, 14/03/2027', defaultValue, required, disabled, today, min, isDisabled, onChange }: Omit<CalendarProps, 'value' | 'onSelect'> & {
   label: string;
   helperText?: string;
@@ -638,7 +638,9 @@ export function DateField({ label, helperText = 'Día, mes y año con barras. Po
   disabled?: boolean;
   onChange?: (date: Date | undefined) => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const popup = useRef<HTMLDialogElement>(null);
+  const popupId = useId();
   const [text, setText] = useState(defaultValue ? formatDate(defaultValue) : '');
   const [error, setError] = useState<string>();
   const [open, setOpen] = useState(false);
@@ -650,31 +652,51 @@ export function DateField({ label, helperText = 'Día, mes y año con barras. Po
     const early = !!min && value < min && dateKey(value) !== dateKey(min);
     setError(early || isDisabled?.(value) ? 'Esa fecha no está disponible. Elige otra' : undefined);
   };
+  const opener = () => root.current?.querySelector<HTMLElement>('[aria-haspopup="dialog"]');
+  /** El calendario y su botón: salir de ellos cierra el desplegable. */
+  const belongs = (node: Node) => !!popup.current?.contains(node) || !!opener()?.contains(node);
   const show = () => {
     flushSync(() => setOpen(true));
-    dialog.current?.showModal();
-    dialog.current?.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.focus();
+    popup.current?.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.focus();
+  };
+  const close = () => {
+    setOpen(false);
+    opener()?.focus();
   };
 
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => { if (!belongs(e.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  });
+
   return (
-    <>
+    <div ref={root} className="ds-datefield"
+      onKeyDown={(e) => {
+        if (!open || e.key !== 'Escape') return;
+        // Dentro de un modal, Escape cierra solo el calendario.
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }}
+      onBlur={(e) => { if (open && e.relatedTarget && !belongs(e.relatedTarget)) setOpen(false); }}>
       <TextField label={label} helperText={helperText} errorText={error} required={required} disabled={disabled} inputMode="numeric" value={text}
         onChange={(e) => { setText(e.target.value); setError(undefined); onChange?.(parseDate(e.target.value)); }} onBlur={validate}
-        trailingAction={<IconButton label={value ? `Cambiar fecha, ${longDate(value)}` : 'Elegir fecha'} icon="Calendar" aria-haspopup="dialog" disabled={disabled} onClick={show} />} />
-      <dialog ref={dialog} className="ds ds-datepicker" aria-label="Elegir fecha" onClose={(e) => { e.stopPropagation(); setOpen(false); }}
-        onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+        trailingAction={<IconButton label={value ? `Cambiar fecha, ${longDate(value)}` : 'Elegir fecha'} icon="Calendar" aria-haspopup="dialog" aria-expanded={open} aria-controls={popupId} disabled={disabled} onClick={() => (open ? close() : show())} />} />
+      <dialog ref={popup} id={popupId} open={open} tabIndex={-1} className="ds ds-datepicker" aria-label="Elegir fecha">
         {open && (
           <>
             <Calendar value={value} today={today} min={min} isDisabled={isDisabled} onSelect={(date) => {
               setText(formatDate(date));
               setError(undefined);
               onChange?.(date);
-              dialog.current?.close();
+              close();
             }} />
-            <button type="button" className={cx('ds ds-datepicker__close', p14)} onClick={() => dialog.current?.close()}>Cerrar calendario</button>
+            <button type="button" className={cx('ds ds-datepicker__close', p14)} onClick={close}>Cerrar calendario</button>
           </>
         )}
       </dialog>
-    </>
+    </div>
   );
 }

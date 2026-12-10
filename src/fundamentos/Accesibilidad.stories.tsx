@@ -9,51 +9,68 @@ export const ContrasteStory = meta.story({
   name: 'Contraste',
   // Las muestras enseñan también las combinaciones que no cumplen: se excluyen solo ellas.
   parameters: { a11y: { context: { exclude: ['.fx-sample'] } } },
-  play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getAllByRole('article')).toHaveLength(paresTexto.length + paresNoTexto.length);
-    await expect(canvas.getByRole('article', { name: 'Botón principal' })).toHaveTextContent('Cumple');
-    await expect(canvas.getByRole('article', { name: 'Enlace de menú presionado en fondo oscuro' })).toHaveTextContent('Por revisar');
-
+  play: async ({ canvas, userEvent, step }) => {
     const result = canvas.getByRole('status');
-    await expect(result).toHaveTextContent('3.52:1');
-    await expect(result).toHaveTextContent('No sirve Texto normal (AA, 4.5:1)');
-
     const color = canvas.getByLabelText('Color del texto o borde');
-    await userEvent.selectOptions(color, 'Brand/Blue SURA/900');
-    await expect(result).toHaveTextContent('10.60:1');
-    await expect(result).toHaveTextContent('Sirve Texto normal (AA, 4.5:1)');
-
-    await userEvent.selectOptions(color, 'Brand/Dark gray/400');
+    await step('Cada combinación dice si cumple, con texto y no solo con color', async () => {
+      await expect(canvas.getAllByRole('article')).toHaveLength(paresTexto.length + paresNoTexto.length);
+      await expect(canvas.getByRole('article', { name: 'Botón principal' })).toHaveTextContent('Cumple');
+      await expect(canvas.getByRole('article', { name: 'Enlace de menú presionado en fondo oscuro' })).toHaveTextContent('Por revisar');
+    });
+    await step('El comprobador anuncia el contraste actual', async () => {
+      await expect(result).toHaveTextContent('3.52:1');
+      await expect(result).toHaveTextContent('No sirve Texto normal (AA, 4.5:1)');
+    });
+    await step('Al elegir otro color, el resultado se actualiza', async () => {
+      await userEvent.selectOptions(color, 'Brand/Blue SURA/900');
+      await expect(result).toHaveTextContent('10.60:1');
+      await expect(result).toHaveTextContent('Sirve Texto normal (AA, 4.5:1)');
+      await userEvent.selectOptions(color, 'Brand/Dark gray/400');
+    });
   },
 });
 
 export const FocoYTeclado = meta.story({
   name: 'Foco y teclado',
   render: () => <FocoTeclado />,
-  play: async ({ canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: 'Agendar cita' });
-    button.focus();
-    await userEvent.tab();
-    await expect(canvas.getByRole('link', { name: '¿Has olvidado tu contraseña?' })).toHaveFocus();
-    await userEvent.tab();
-    await expect(canvas.getByRole('checkbox', { name: 'Acepto' })).toHaveFocus();
-    await expect(canvas.getByRole('table', { name: 'Teclas de Modal' })).toHaveTextContent('Escape');
-    await expect(canvas.getByRole('table', { name: 'Teclas de Select' })).toHaveTextContent('Cierra sin cambiar el valor');
+  play: async ({ canvas, userEvent, step }) => {
+    await step('Tab recorre los ejemplos en orden', async () => {
+      canvas.getByRole('button', { name: 'Agendar cita' }).focus();
+      await userEvent.tab();
+      await expect(canvas.getByRole('link', { name: '¿Has olvidado tu contraseña?' })).toHaveFocus();
+      await userEvent.tab();
+      await expect(canvas.getByRole('checkbox', { name: 'Acepto' })).toHaveFocus();
+    });
+    await step('Espacio marca la casilla', async () => {
+      await userEvent.keyboard(' ');
+      await expect(canvas.getByRole('checkbox', { name: 'Acepto' })).toBeChecked();
+      await userEvent.keyboard(' ');
+    });
+    await step('Las tablas explican las teclas de cada componente', async () => {
+      await expect(canvas.getByRole('table', { name: 'Teclas de Modal' })).toHaveTextContent('Escape');
+      await expect(canvas.getByRole('table', { name: 'Teclas de Select' })).toHaveTextContent('Cierra sin cambiar el valor');
+    });
   },
 });
 
 export const Lectores = meta.story({
   name: 'Lectores de pantalla',
   render: () => <LectoresPantalla />,
-  play: async ({ canvas, userEvent }) => {
-    for (const l of lectores) await expect(canvas.getByRole('article', { name: l.componente })).toHaveTextContent(l.anuncia);
-    const select = canvas.getByRole('combobox', { name: 'Tipo de documento' });
-    await userEvent.click(select);
-    await expect(canvas.getByRole('option', { name: 'Cédula de extranjería' })).toBeVisible();
-    await userEvent.keyboard('{Escape}');
-    await expect(select).toHaveAttribute('aria-expanded', 'false');
-    await expect(canvas.getByRole('button', { name: 'Agendar cita a las 6:20 am con Sara Restrepo' })).toBeVisible();
-    await expect(canvas.getByRole('textbox', { name: 'Número de documento' })).toHaveAccessibleDescription('Ingresa solo números');
+  play: async ({ canvas, userEvent, step }) => {
+    await step('Cada ficha dice lo que anuncia el lector', async () => {
+      for (const l of lectores) await expect(canvas.getByRole('article', { name: l.componente })).toHaveTextContent(l.anuncia);
+    });
+    await step('El Select de ejemplo se abre y Escape lo cierra', async () => {
+      const select = canvas.getByRole('combobox', { name: 'Tipo de documento' });
+      await userEvent.click(select);
+      await expect(canvas.getByRole('option', { name: 'Cédula de extranjería' })).toBeVisible();
+      await userEvent.keyboard('{Escape}');
+      await expect(select).toHaveAttribute('aria-expanded', 'false');
+    });
+    await step('Los ejemplos tienen nombre y descripción accesibles', async () => {
+      await expect(canvas.getByRole('button', { name: 'Agendar cita a las 6:20 am con Sara Restrepo' })).toBeVisible();
+      await expect(canvas.getByRole('textbox', { name: 'Número de documento' })).toHaveAccessibleDescription('Ingresa solo números');
+    });
   },
 });
 
@@ -62,12 +79,20 @@ const total = verificacion.reduce((n, t) => n + t.puntos.length, 0);
 export const ListaDeVerificacion = meta.story({
   name: 'Lista de verificación',
   render: () => <Verificacion />,
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, step }) => {
     const progress = canvas.getByRole('status');
-    await expect(progress).toHaveTextContent(`0 de ${total} revisados`);
-    await userEvent.click(canvas.getByRole('checkbox', { name: 'El texto tiene al menos 4.5:1' }));
-    await expect(progress).toHaveTextContent(`1 de ${total} revisados`);
-    await userEvent.click(canvas.getByRole('button', { name: 'Empezar de nuevo' }));
-    await expect(progress).toHaveTextContent(`0 de ${total} revisados`);
+    const punto = canvas.getByRole('checkbox', { name: 'El texto tiene al menos 4.5:1' });
+    await step('Empieza sin nada revisado', async () => {
+      await expect(progress).toHaveTextContent(`0 de ${total} revisados`);
+    });
+    await step('Espacio marca un punto y el avance se anuncia', async () => {
+      punto.focus();
+      await userEvent.keyboard(' ');
+      await expect(progress).toHaveTextContent(`1 de ${total} revisados`);
+    });
+    await step('«Empezar de nuevo» borra las marcas', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Empezar de nuevo' }));
+      await expect(progress).toHaveTextContent(`0 de ${total} revisados`);
+    });
   },
 });

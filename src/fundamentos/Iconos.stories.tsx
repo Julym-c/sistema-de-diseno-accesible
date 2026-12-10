@@ -33,20 +33,48 @@ const meta = preview.meta({
 });
 
 export const Icons = meta.story({
-  play: async ({ canvasElement }) => { await expect(canvasElement.querySelectorAll('.ds-icon--missing')).toHaveLength(0); },
+  play: async ({ canvasElement, step }) => {
+    await step('Todos los iconos están exportados', async () => {
+      await expect(canvasElement.querySelectorAll('.ds-icon--missing')).toHaveLength(0);
+    });
+    await step('Son decorativos: el lector de pantalla no los anuncia', async () => {
+      for (const icon of canvasElement.querySelectorAll('span.ds-icon')) await expect(icon).toHaveAttribute('aria-hidden', 'true');
+    });
+  },
 });
 export const IconsModal = meta.story({
   name: 'Iconos de estado del modal',
   args: { names: MODAL },
-  play: async ({ canvasElement }) => { await expect(canvasElement.querySelectorAll('.ds-icon--missing')).toHaveLength(0); },
+  play: async ({ canvasElement, step }) => {
+    await step('Los dos iconos de estado están exportados', async () => {
+      await expect(canvasElement.querySelectorAll('.ds-icon--missing')).toHaveLength(0);
+    });
+    await step('Son decorativos: el título del modal dice lo que pasó', async () => {
+      for (const icon of canvasElement.querySelectorAll('span.ds-icon')) await expect(icon).toHaveAttribute('aria-hidden', 'true');
+    });
+  },
 });
 export const IconsSura = meta.story({
   name: 'Icons Sura',
   args: { names: SURA, prefix: 'Sura-' },
-  play: async ({ canvasElement }) => { await expect(canvasElement.querySelectorAll('img.ds-icon')).toHaveLength(SURA.length); },
+  play: async ({ canvasElement, step }) => {
+    await step('Están todos los iconos de Icons Sura', async () => {
+      await expect(canvasElement.querySelectorAll('img.ds-icon')).toHaveLength(SURA.length);
+    });
+    await step('Tienen texto alternativo vacío porque son decorativos', async () => {
+      for (const icon of canvasElement.querySelectorAll('img.ds-icon')) await expect(icon).toHaveAttribute('alt', '');
+    });
+  },
 });
 export const LogoSura = meta.story({
   name: 'Logo Sura',
   render: () => <Logo />,
-  play: async ({ canvas }) => { await waitFor(() => expect((canvas.getByRole('img', { name: 'SURA' }) as HTMLImageElement).naturalWidth).toBeGreaterThan(0)); },
+  play: async ({ canvas, step }) => {
+    await step('El logo se anuncia como «SURA»', async () => {
+      await expect(canvas.getByRole('img', { name: 'SURA' })).toBeVisible();
+    });
+    await step('La imagen carga', async () => {
+      await waitFor(() => expect((canvas.getByRole('img', { name: 'SURA' }) as HTMLImageElement).naturalWidth).toBeGreaterThan(0));
+    });
+  },
 });

@@ -215,7 +215,11 @@
 .ds-calendar__grid th[data-selected] { border-bottom: var(--size-size-2) solid var(--brand-blue-sura-600); color: var(--brand-blue-sura-700); }
 .ds-calendar__grid td { padding: var(--size-size-4) var(--size-size-0); }
 .ds-calendar__grid tbody tr:first-child td { padding-top: var(--size-size-16); }
-.ds-datepicker { max-width: 100%; padding: var(--size-size-0); border: 0; border-radius: var(--size-size-12); background: var(--brand-light-gray-0); box-shadow: var(--shadow); }
+/* Desplegable bajo el campo (`Calendario desplegado` en Figma): mismo ancho y montado sobre el texto de ayuda */
+.ds-datefield { position: relative; width: calc(var(--size-size-100) * 4 + var(--size-size-52)); max-width: 100%; }
+.ds-datepicker { position: absolute; z-index: 1; top: 100%; left: var(--size-size-0); right: auto; width: 100%; margin: calc(-1 * var(--size-size-8)) var(--size-size-0) var(--size-size-0); padding: var(--size-size-0); border: 0; border-radius: var(--size-size-12); background: var(--brand-light-gray-0); box-shadow: var(--shadow); }
+/* En un modal el calendario sobresale. Con poca altura (o mucho zoom) no: el modal se desplaza para no cortarlo. */
+@media (min-height: 44em) { .ds-modal:has(.ds-datepicker[open]) { overflow: visible; } }
 .ds-datepicker .ds-calendar { box-shadow: none; }
 .ds-datepicker__close { display: block; width: 100%; padding: var(--size-size-8); border: 0; background: transparent; color: var(--button-ghost-text-default); }
 .ds-datepicker__close:not(:focus-visible) { position: absolute; bottom: var(--size-size-0); width: var(--size-size-1); height: var(--size-size-1); padding: var(--size-size-0); overflow: hidden; clip-path: inset(50%); }

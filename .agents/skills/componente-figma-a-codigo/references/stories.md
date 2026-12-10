@@ -13,8 +13,10 @@ Antes de escribir: `npx storybook skills write-stories` (reglas de esta versión
 1. **Por defecto**: la componente con `args` reales del proyecto (contenido de la ficha, p. ej. «Tipo de documento»), con controles.
 2. **Una por variante** de Figma (`Type`, `Mode`, `Open`…), con el nombre de Figma en `name`.
 3. **Estados**: una story con `States` (`docs.tsx`) que muestra todos los estados de la ficha en fila, forzados con `data-state` o con su atributo real (`disabled`, `aria-invalid`). Los nombres de estado, iguales a Figma.
-4. **Interacción** con `play`: una por cada comportamiento de teclado de la guía (abrir, moverse, elegir, cerrar, volver el foco), comprobando rol, `aria-*` y valor con `expect`.
+4. **Interacción** con `play`: todos los comportamientos del patrón APG de la componente (`pruebas-apg.md`), cada uno en un `step()`, comprobando foco, rol, `aria-*` y valor con `expect`.
 5. **Uso real**: la componente dentro de su contexto del proyecto (formulario de cita, modal de filtro), si aporta.
+
+Todas llevan `play` con `step()`, para que el panel *Interactions* nunca salga vacío.
 
 No duplicar stories que solo cambian un texto.
 

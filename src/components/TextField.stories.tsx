@@ -1,5 +1,5 @@
 import preview from '../../.storybook/preview';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { TextField } from '.';
 import { a11y } from './docs';
 
@@ -25,32 +25,85 @@ const meta = preview.meta({
 
 export const Enabled = meta.story({
   args: { helperText: 'Texto de ayuda' },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, step }) => {
     const input = canvas.getByRole('textbox', { name: /número de documento/i });
-    await userEvent.type(input, '123');
-    await expect(input).toHaveValue('123');
-    await expect(input).toHaveAccessibleDescription('Texto de ayuda');
-    // Un campo editable no usa el fondo de solo lectura.
-    await expect(getComputedStyle(input.parentElement!).backgroundColor).toBe('rgb(255, 255, 255)');
+    await step('Tab llega al campo; se anuncian la etiqueta y la ayuda', async () => {
+      await userEvent.tab();
+      await expect(input).toHaveFocus();
+      await expect(input).toHaveAccessibleDescription('Texto de ayuda');
+      await expect(input).toBeRequired();
+    });
+    await step('Se puede escribir', async () => {
+      await userEvent.keyboard('123');
+      await expect(input).toHaveValue('123');
+    });
+    await step('Un campo editable no usa el fondo de solo lectura', async () => {
+      await expect(getComputedStyle(input.parentElement!).backgroundColor).toBe('rgb(255, 255, 255)');
+    });
   },
 });
-export const Filled = meta.story({ args: { defaultValue: 'Texto prueba', trailingIcon: 'Drop down' } });
+export const Filled = meta.story({
+  args: { defaultValue: 'Texto prueba', trailingIcon: 'Drop down' },
+  play: async ({ canvas, userEvent, step }) => {
+    const input = canvas.getByRole('textbox', { name: /número de documento/i });
+    await step('El valor escrito se conserva y la etiqueta sigue nombrando el campo', async () => {
+      await expect(input).toHaveValue('Texto prueba');
+    });
+    await step('Tab llega al campo y se puede editar', async () => {
+      await userEvent.tab();
+      await expect(input).toHaveFocus();
+      await userEvent.clear(input);
+      await userEvent.type(input, 'Otro texto');
+      await expect(input).toHaveValue('Otro texto');
+    });
+  },
+});
 export const ErrorState = meta.story({
   name: 'Error',
   args: { defaultValue: 'abc', errorText: 'Ingresa solo números' },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, userEvent, step }) => {
     const input = canvas.getByRole('textbox');
-    await expect(input).toHaveAttribute('aria-invalid', 'true');
-    // TextFields/border/error también con texto escrito.
-    await expect(getComputedStyle(input.parentElement!).borderTopColor).toBe('rgb(221, 50, 37)');
+    await step('El error se anuncia junto al campo', async () => {
+      await expect(input).toHaveAttribute('aria-invalid', 'true');
+      await expect(input).toHaveAccessibleDescription('Ingresa solo números');
+    });
+    await step('El borde de error se mantiene con texto escrito', async () => {
+      await expect(getComputedStyle(input.parentElement!).borderTopColor).toBe('rgb(221, 50, 37)');
+    });
+    await step('Tab llega al campo para corregirlo', async () => {
+      await userEvent.tab();
+      await expect(input).toHaveFocus();
+    });
   },
 });
 export const ReadOnly = meta.story({
   name: 'Read-only',
   args: { defaultValue: 'Texto prueba', readOnly: true },
-  play: async ({ canvas }) => { await expect(getComputedStyle(canvas.getByRole('textbox').parentElement!).borderTopColor).toBe('rgb(135, 137, 137)'); },
+  play: async ({ canvas, userEvent, step }) => {
+    const input = canvas.getByRole('textbox');
+    await step('Tab llega al campo de solo lectura, para poder leerlo', async () => {
+      await userEvent.tab();
+      await expect(input).toHaveFocus();
+      await expect(input).toHaveAttribute('readonly');
+    });
+    await step('Escribir no cambia el valor', async () => {
+      await userEvent.keyboard('123');
+      await expect(input).toHaveValue('Texto prueba');
+    });
+    await step('Usa el borde de solo lectura', async () => {
+      input.blur();
+      await waitFor(() => expect(getComputedStyle(input.parentElement!).borderTopColor).toBe('rgb(135, 137, 137)'));
+    });
+  },
 });
 export const Disabled = meta.story({
   args: { disabled: true },
-  play: async ({ canvas }) => { await expect(canvas.getByRole('textbox')).toBeDisabled(); },
+  play: async ({ canvas, userEvent, step }) => {
+    const input = canvas.getByRole('textbox');
+    await step('Deshabilitado: Tab no llega y no se puede escribir', async () => {
+      await expect(input).toBeDisabled();
+      await userEvent.tab();
+      await expect(input).not.toHaveFocus();
+    });
+  },
 });

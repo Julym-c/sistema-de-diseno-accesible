@@ -24,10 +24,52 @@ const meta = preview.meta({
 
 export const ListItem = meta.story({
   name: 'List item',
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab();
-    await userEvent.keyboard('{ArrowDown}{Enter}');
-    await expect(canvas.getByRole('option', { name: 'Sede centro' })).toHaveAttribute('aria-selected', 'true');
+  play: async ({ canvas, userEvent, step }) => {
+    await step('Flecha abajo y Enter eligen la segunda opción', async () => {
+      await userEvent.tab();
+      await userEvent.keyboard('{ArrowDown}{Enter}');
+      await expect(canvas.getByRole('option', { name: 'Sede centro' })).toHaveAttribute('aria-selected', 'true');
+    });
+  },
+});
+
+/** Patrón APG «Listbox» de selección única. */
+export const Teclado = meta.story({
+  name: 'Teclado · patrón Listbox',
+  play: async ({ canvas, userEvent, step }) => {
+    const molinos = canvas.getByRole('option', { name: 'Ips Sura los Molinos' });
+    const centro = canvas.getByRole('option', { name: 'Sede centro' });
+
+    await step('La lista tiene nombre y Tab entra por la primera opción', async () => {
+      await expect(canvas.getByRole('listbox', { name: 'Sede' })).toBeVisible();
+      await userEvent.tab();
+      await expect(molinos).toHaveFocus();
+    });
+    await step('Flecha abajo mueve el foco sin elegir', async () => {
+      await userEvent.keyboard('{ArrowDown}');
+      await expect(centro).toHaveFocus();
+      await expect(centro).toHaveAttribute('aria-selected', 'false');
+    });
+    await step('Espacio elige la opción', async () => {
+      await userEvent.keyboard(' ');
+      await expect(centro).toHaveAttribute('aria-selected', 'true');
+    });
+    await step('Flecha arriba y Enter cambian la elección: solo queda una', async () => {
+      await userEvent.keyboard('{ArrowUp}{Enter}');
+      await expect(molinos).toHaveAttribute('aria-selected', 'true');
+      await expect(centro).toHaveAttribute('aria-selected', 'false');
+    });
+    await step('Fin va a la última habilitada e Inicio a la primera', async () => {
+      await userEvent.keyboard('{End}');
+      await expect(centro).toHaveFocus();
+      await userEvent.keyboard('{Home}');
+      await expect(molinos).toHaveFocus();
+    });
+    await step('La opción deshabilitada se omite', async () => {
+      await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+      await expect(molinos).toHaveFocus();
+      await expect(canvas.getByRole('option', { name: 'Sede norte' })).toHaveAttribute('aria-disabled', 'true');
+    });
   },
 });
 export const CheckboxStory = meta.story({
@@ -36,9 +78,23 @@ export const CheckboxStory = meta.story({
     <States title="Checkbox + text" states={[{ name: 'Unchecked' }, { name: 'Checked' }, { name: 'Disabled', disabled: true }]}
       render={(s) => <Checkbox label="Acepto" defaultChecked={s.name === 'Checked'} disabled={s.disabled} />} />
   ),
-  play: async ({ canvas, userEvent }) => {
-    const [first] = canvas.getAllByRole('checkbox');
-    await userEvent.click(first);
-    await expect(first).toBeChecked();
+  play: async ({ canvas, userEvent, step }) => {
+    const [unchecked, checked, disabled] = canvas.getAllByRole('checkbox', { name: 'Acepto' });
+    await step('Tab llega a la casilla', async () => {
+      await userEvent.tab();
+      await expect(unchecked).toHaveFocus();
+    });
+    await step('Espacio marca y desmarca', async () => {
+      await userEvent.keyboard(' ');
+      await expect(unchecked).toBeChecked();
+      await userEvent.keyboard(' ');
+      await expect(unchecked).not.toBeChecked();
+    });
+    await step('Tab sigue a la siguiente y no se detiene en la deshabilitada', async () => {
+      await userEvent.tab();
+      await expect(checked).toHaveFocus();
+      await userEvent.tab();
+      await expect(disabled).not.toHaveFocus();
+    });
   },
 });

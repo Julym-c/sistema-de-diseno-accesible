@@ -1,7 +1,9 @@
 import preview from '../../.storybook/preview';
-import { expect } from 'storybook/test';
+import type { MouseEvent } from 'react';
+import { expect, fn } from 'storybook/test';
 import { Link, LinkMenu } from '.';
 import { a11y, States } from './docs';
+import { recorrerConTab } from './pruebas';
 import { textClass } from '../tokens/names.js';
 
 const meta = preview.meta({
@@ -25,13 +27,44 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
-  play: async ({ canvas }) => { await expect(canvas.getByRole('link')).toHaveAttribute('href', '#recuperar'); },
+  // preventDefault: la prueba comprueba la activación sin salir de la story.
+  args: { onClick: fn((event: MouseEvent) => event.preventDefault()) },
+  play: async ({ canvas, userEvent, args, step }) => {
+    const link = canvas.getByRole('link', { name: '¿Has olvidado tu contraseña?' });
+    await step('Es un enlace con destino', async () => {
+      await expect(link).toHaveAttribute('href', '#recuperar');
+    });
+    await step('Tab llega al enlace', async () => {
+      await userEvent.tab();
+      await expect(link).toHaveFocus();
+    });
+    await step('Enter activa el enlace', async () => {
+      await userEvent.keyboard('{Enter}');
+      await expect(args.onClick).toHaveBeenCalledTimes(1);
+    });
+  },
 });
 export const Estados = meta.story({
   render: () => (
     <States title="Link" states={[{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }, { name: 'Pressed', force: 'Pressed' }, { name: 'Visited', force: 'Visited' }, { name: 'Disabled', disabled: true }]}
       render={(s) => <Link href="#destino" data-state={s.force} disabled={s.disabled}>Recuperar contraseña</Link>} />
   ),
+  play: async ({ canvas, userEvent, step }) => {
+    const links = canvas.getAllByRole('link', { name: 'Recuperar contraseña' });
+    const disabled = links[links.length - 1];
+    await step('El enlace deshabilitado se anuncia como tal y no tiene destino', async () => {
+      await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+      await expect(disabled).not.toHaveAttribute('href');
+    });
+    await step('Tab recorre los cinco habilitados y no se detiene en el deshabilitado', async () => {
+      for (const link of links.slice(0, -1)) {
+        await userEvent.tab();
+        await expect(link).toHaveFocus();
+      }
+      await userEvent.tab();
+      await expect(disabled).not.toHaveFocus();
+    });
+  },
 });
 export const EnContexto = meta.story({
   name: 'Navegación y contenido',
@@ -41,9 +74,19 @@ export const EnContexto = meta.story({
       <p className={textClass('Paragraphs/P - 14')} style={{ fontFamily: 'var(--font-family-family)', color: 'var(--brand-dark-gray-600)' }}>Correo: <LinkMenu href="#correo" underline>sara.restrepo@sanmartinmedellin.edu.co</LinkMenu></p>
     </>
   ),
-  play: async ({ canvas }) => {
-    await expect(getComputedStyle(canvas.getByRole('link', { name: 'Inicio' })).textDecorationLine).toBe('none');
-    await expect(getComputedStyle(canvas.getByRole('link', { name: /sara/ })).textDecorationLine).toBe('underline');
+  play: async ({ canvas, userEvent, step }) => {
+    const inicio = canvas.getByRole('link', { name: 'Inicio' });
+    const correo = canvas.getByRole('link', { name: /sara/ });
+    await step('El menú va sin subrayado y el enlace del contenido, subrayado', async () => {
+      await expect(getComputedStyle(inicio).textDecorationLine).toBe('none');
+      await expect(getComputedStyle(correo).textDecorationLine).toBe('underline');
+    });
+    await step('Tab los recorre en el orden en que se leen', async () => {
+      await userEvent.tab();
+      await expect(inicio).toHaveFocus();
+      await userEvent.tab();
+      await expect(correo).toHaveFocus();
+    });
   },
 });
 export const Menu = meta.story({
@@ -61,4 +104,15 @@ export const Menu = meta.story({
       ))}
     </>
   ),
+  play: async ({ canvas, userEvent, step }) => {
+    const links = canvas.getAllByRole('link');
+    const disabled = links.filter((l) => l.getAttribute('aria-disabled') === 'true');
+    await step('En los dos modos, el deshabilitado se anuncia y no tiene destino', async () => {
+      await expect(disabled).toHaveLength(2);
+      for (const link of disabled) await expect(link).not.toHaveAttribute('href');
+    });
+    await step('Tab recorre todos los habilitados en orden', async () => {
+      await recorrerConTab(userEvent, links.filter((l) => !disabled.includes(l)));
+    });
+  },
 });

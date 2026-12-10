@@ -67,11 +67,13 @@ No se escribe código hasta que July apruebe.
 
 ### 4 · Stories y documentación
 
-Con `/write-stories` (ejecuta `npx storybook skills write-stories` antes) y `references/stories.md`: una story por variante y estado de la ficha, `play` para el teclado, y la documentación con `a11y()` y `States`.
+Con `/write-stories` (ejecuta `npx storybook skills write-stories` antes) y `references/stories.md`: una story por variante y estado de la ficha, y la documentación con `a11y()` y `States`.
+
+Las pruebas de interacción siguen `references/pruebas-apg.md`: todas las filas de la tabla del patrón, un `step()` por comportamiento. Si la componente no cumple alguna, parar y consultar.
 
 ### 5 · Verificar
 
-1. `npx storybook tools test run --changed` (incluye el addon de a11y).
+1. `npx storybook tools test run --changed` (incluye el addon de a11y). Repasar la tabla de `references/pruebas-apg.md`: cada fila tiene su paso o está anotada como prueba manual.
 2. `npm run tokens -- --check`, `npm run build` y tipos.
 3. Comparación visual: captura de la story (preview de Storybook, `.claude/launch.json` → `storybook`) junto a la ficha de Figma (`figma_capture_screenshot`). Corregir diferencias o consultarlas.
 
