@@ -1,6 +1,7 @@
 import preview from '../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { AppointmentCalendar, ArrowButton, CalendarDay } from '.';
+import { cerrarAsignacion, ConAsignacion } from './asignacion';
 import { a11y, States } from './docs';
 import { recorrerConTab } from './pruebas';
 
@@ -27,6 +28,11 @@ const meta = preview.meta({
   component: AppointmentCalendar,
   tags: ['autodocs'],
   args: { days, onSchedule: fn(), onSelectDay: fn(), onRetry: fn() },
+  render: (args) => (
+    <ConAsignacion>
+      {(agendar) => <AppointmentCalendar {...args} onSchedule={(cita) => { args.onSchedule?.(cita); agendar(cita); }} />}
+    </ConAsignacion>
+  ),
   argTypes: { status: { control: 'inline-radio', options: ['ready', 'loading', 'error'] } },
   parameters: a11y({
     figma: '2320-5021',
@@ -37,8 +43,8 @@ const meta = preview.meta({
       '- Los días van en orden cronológico. Los días sin disponibilidad siguen visibles, pero no se pueden seleccionar.\n- Las flechas laterales desplazan el rango por bloques y **no cambian la fecha seleccionada**. Se deshabilitan en el primer y último bloque, y permanecen visibles.\n- Al navegar con el teclado hasta un día fuera del rango visible, el calendario se desplaza solo.\n- Los horarios cambian únicamente al confirmar una fecha (`Enter`, `Espacio` o clic).',
       '| Estado del listado | Qué se ve |\n|---|---|\n| Disponible | Contador y tarjetas con su botón de agendamiento |\n| Actualización | Aviso de que los horarios se están actualizando |\n| Sin disponibilidad | Solo los días, sin listado |\n| Error | Mensaje y botón para intentar nuevamente |',
     ].join('\n\n'),
-    teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente. `Home` y `End` van al primer y último día habilitado del rango visible. `Enter` o `Espacio` seleccionan. `↓` baja del día a la primera tarjeta; `↑` `↓` pasan entre tarjetas, `Home` y `End` van a la primera y la última, y `↑` en la primera vuelve a la fecha seleccionada. `Tab` también recorre las tarjetas. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, botones «Agendar cita».',
-    lector: 'Pestañas con `aria-selected` y `aria-disabled="true"`. Flechas «Ver días anteriores» y «Ver días siguientes», con `disabled` nativo e icono oculto. Cada botón se llama «Agendar cita a las <hora> con <profesional>». Una región `role="status"` anuncia los cambios de horarios solo después de confirmar una fecha.',
+    teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente. `Home` y `End` van al primer y último día habilitado del rango visible. `Enter` o `Espacio` seleccionan. `↓` baja del día a la primera tarjeta; `↑` `↓` pasan entre tarjetas, `Home` y `End` van a la primera y la última, y `↑` en la primera vuelve a la fecha seleccionada. `Tab` también recorre las tarjetas. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, botones «Agendar cita». `Enter` o `Espacio` en «Agendar cita» abren `Modal` `Type=Yes`; al cerrarlo, el foco vuelve al botón.',
+    lector: 'Pestañas con `aria-selected` y `aria-disabled="true"`. Flechas «Ver días anteriores» y «Ver días siguientes», con `disabled` nativo e icono oculto. Cada «Agendar cita» tiene aspecto de enlace, pero es un botón (abre un diálogo, `aria-haspopup="dialog"`) y se llama «Agendar cita a las <hora> con <profesional>». Una región `role="status"` anuncia los cambios de horarios solo después de confirmar una fecha.',
     wcag: '1.1.1 (A) · 2.1.1 (A) · 2.1.2 (A) · 2.4.3 (A) · 4.1.2 (A) · 2.4.6 (AA) · 2.4.7 (AA) · 2.4.11 (AA) · 2.5.8 (AA)',
     extra: '**Decisiones de implementación (no están escritas en Figma):** las flechas del teclado no dan la vuelta al llegar al primer o último día, ni en la primera o última tarjeta; la navegación con `↑` `↓` hacia y entre las tarjetas; los textos de actualización y error son propuestos; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
   }),
@@ -64,8 +70,10 @@ export const Completo = meta.story({
       await expect(canvas.getByRole('status')).toHaveTextContent('Se actualizaron los horarios disponibles para el jueves 5 de noviembre');
     });
     await step('«Agendar cita» dice hora y profesional', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Agendar cita a las 6:40 am con Alejandra María Cárdenas López' }));
+      const boton = canvas.getByRole('button', { name: 'Agendar cita a las 6:40 am con Alejandra María Cárdenas López' });
+      await userEvent.click(boton);
       await expect(args.onSchedule).toHaveBeenCalled();
+      await cerrarAsignacion(canvas, userEvent, boton);
     });
   },
 });
@@ -160,9 +168,10 @@ export const TecladoTarjetas = meta.story({
       await userEvent.keyboard('{Home}');
       await expect(cards()[0]).toHaveFocus();
     });
-    await step('Enter agenda la cita enfocada', async () => {
+    await step('Enter agenda la cita enfocada, abre el modal y al cerrar el foco vuelve', async () => {
       await userEvent.keyboard('{Enter}');
       await expect(args.onSchedule).toHaveBeenCalledTimes(1);
+      await cerrarAsignacion(canvas, userEvent, cards()[0]);
     });
     await step('Flecha arriba en la primera vuelve a la fecha seleccionada', async () => {
       await userEvent.keyboard('{ArrowUp}');

@@ -1,6 +1,7 @@
 import preview from '../../.storybook/preview';
 import { expect, fn } from 'storybook/test';
 import { Card, CardAgenda } from '.';
+import { cerrarAsignacion, ConAsignacion } from './asignacion';
 import { a11y, States } from './docs';
 import { recorrerConTab } from './pruebas';
 
@@ -14,9 +15,9 @@ const meta = preview.meta({
   args: { text: 'Solicitud y cancelación citas médico general' },
   parameters: a11y({
     figma: '2199-1919',
-    uso: '`Card` es un enlace con icono; `Card agenda` muestra un horario disponible y el botón para agendarlo.',
-    teclado: '`Tab` llega a cada tarjeta; `Enter` abre el enlace. En `Card agenda`, `Enter` o `Espacio` agendan.',
-    lector: 'El icono es decorativo. `Card agenda` tiene encabezado y su botón se llama «Agendar cita a las <hora> con <profesional>».',
+    uso: '`Card` es un enlace con icono; `Card agenda` muestra un horario disponible y el botón para agendarlo: «Agendar cita» tiene aspecto de enlace, pero es un botón porque abre `Modal` `Type=Yes`.',
+    teclado: '`Tab` llega a cada tarjeta; `Enter` abre el enlace. En `Card agenda`, `Enter` o `Espacio` agendan y abren el modal; al cerrarlo, el foco vuelve a «Agendar cita».',
+    lector: 'El icono es decorativo. `Card agenda` tiene encabezado y su botón se llama «Agendar cita a las <hora> con <profesional>» y avisa que abre un diálogo (`aria-haspopup="dialog"`).',
     wcag: '2.4.4 Propósito de los enlaces (A) · 2.4.7 Foco visible (AA) · 4.1.2 (A)',
   }),
 });
@@ -42,7 +43,14 @@ export const Cards = meta.story({
 
 export const Agenda = meta.story({
   name: 'Card agenda',
-  render: () => <CardAgenda hora="6:20 am" acceso="Acceso directo Dermatólogo" profesional="Leidy Marcela Buitrago Perez" sede="Ips Sura los Molinos" onSchedule={onSchedule} />,
+  render: () => (
+    <ConAsignacion>
+      {(agendar) => {
+        const cita = { hora: '6:20 am', acceso: 'Acceso directo Dermatólogo', profesional: 'Leidy Marcela Buitrago Perez', sede: 'Ips Sura los Molinos' };
+        return <CardAgenda {...cita} onSchedule={() => { onSchedule(); agendar(cita); }} />;
+      }}
+    </ConAsignacion>
+  ),
   play: async ({ canvas, userEvent, step }) => {
     onSchedule.mockClear();
     await step('La tarjeta tiene encabezado con el tipo de atención', async () => {
@@ -52,9 +60,18 @@ export const Agenda = meta.story({
       await userEvent.tab();
       await expect(canvas.getByRole('button', { name: 'Agendar cita a las 6:20 am con Leidy Marcela Buitrago Perez' })).toHaveFocus();
     });
-    await step('Enter y Espacio agendan', async () => {
+    const agendarCita = canvas.getByRole('button', { name: /^agendar cita/i });
+    await step('Es un botón que abre un diálogo, no un enlace', async () => {
+      await expect(agendarCita).toHaveAttribute('aria-haspopup', 'dialog');
+      await expect(canvas.queryByRole('link')).toBeNull();
+    });
+    await step('Enter abre el modal de éxito; al cerrar, el foco vuelve', async () => {
       await userEvent.keyboard('{Enter}');
+      await cerrarAsignacion(canvas, userEvent, agendarCita);
+    });
+    await step('Espacio también abre el modal', async () => {
       await userEvent.keyboard(' ');
+      await cerrarAsignacion(canvas, userEvent, agendarCita);
       await expect(onSchedule).toHaveBeenCalledTimes(2);
     });
   },

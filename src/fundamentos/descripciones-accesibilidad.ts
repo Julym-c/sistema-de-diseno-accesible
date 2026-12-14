@@ -63,7 +63,7 @@ export const lectores: { componente: string; ejemplo: 'boton' | 'icono' | 'enlac
   { componente: 'Pestañas', ejemplo: 'pestanas', codigo: 'role="tablist" · role="tab" · aria-selected', anuncia: '«Asignación de cita, pestaña, seleccionada, 1 de 2»', regla: 'Cada pestaña controla su panel y tiene una etiqueta descriptiva.' },
   { componente: 'Lista de opciones', ejemplo: 'lista', codigo: 'role="listbox" · role="option" · aria-selected', anuncia: '«Sede centro, no seleccionada, 2 de 2»', regla: 'La elegida lleva check además del color de fondo.' },
   { componente: 'Select', ejemplo: 'select', codigo: 'role="combobox" · aria-expanded · role="listbox"', anuncia: '«Tipo de documento, cuadro combinado, contraído, obligatorio»', regla: 'El foco se queda en el campo; al abrir la lista se anuncia la opción activa.' },
-  { componente: 'Tarjeta de agenda', ejemplo: 'agenda', codigo: '<button aria-label="Agendar cita a las … con …">', anuncia: '«Agendar cita a las 6:20 am con Sara Restrepo, botón»', regla: 'Cada botón repetido dice a qué cita corresponde.' },
+  { componente: 'Tarjeta de agenda', ejemplo: 'agenda', codigo: '<button aria-haspopup="dialog" aria-label="Agendar cita a las … con …">', anuncia: '«Agendar cita a las 6:20 am con Sara Restrepo, botón»', regla: 'Cada botón repetido dice a qué cita corresponde. Parece enlace, pero es botón porque abre un modal.' },
 ];
 
 /** Revisión antes de publicar una pantalla. */

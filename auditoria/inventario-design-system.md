@@ -483,6 +483,18 @@ Creadas al tokenizar el set `Modal` con la skill `crear-componente-figma`. Ámbi
 | `Modal/actions-gap` | FLOAT | `16` | `Size/Size/16` |
 | `Modal/fields-gap` | FLOAT | `16` | `Size/Size/16` |
 
+### CalendarCard (5) · añadidas el 14 de diciembre de 2026
+
+Creadas al tokenizar el set `Card agenda`. Ámbito `GAP`. Pendientes de sincronizar con `src/tokens/figma-tokens.json`.
+
+| Nombre | Tipo | Valor resuelto | Referencia a primitiva |
+|---|---|---|---|
+| `CalendarCard/gap/content` | FLOAT | `60` | `Size/Size/60` |
+| `CalendarCard/padding-content` | FLOAT | `8` | `Size/Size/8` |
+| `CalendarCard/padding-detail` | FLOAT | `24` | `Size/Size/24` |
+| `CalendarCard/gap/text` | FLOAT | `4` | `Size/Size/4` |
+| `CalendarCard/gap/label` | FLOAT | `2` | `Size/Size/2` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -760,6 +772,8 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
   - `Sede:TEXT · por defecto: Ips Sura los Molinos`
   - `Property 1:VARIANT[Default,Hover] · por defecto: Default`
 - **Variantes (2):** `Property 1=Default (908x136)`, `Property 1=Hover (908x138)`
+- **Tokenizado (14 de diciembre de 2026):** medidas y grosores enlazados a `CalendarCard/*`, sin cambios visuales. El set está en la columna `Documentation` de la ficha `Card agenda` ([2409:10001](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2409-10001)).
+- **«Agendar cita»:** instancia de `Link` solo en el aspecto; funcionalmente es un botón que abre `Modal` `Type=Yes`.
 - **Variables semánticas:** CalendarCard: icon, surface · CalendarCard/stroke: color, color-decorative · CalendarCard/text: default, description · Link: gap, padding-x, padding-y · Link/icon: default · Link/text: default
 - **Primitivas aplicadas directamente:** `Size/Size/16`, `Size/Size/12`, `Size/Size/60`, `Size/Size/8`, `Size/Size/20`, `Font/Weight/Bold`, `Font/Family/Family`, `Size/Size/4`, `Size/Size/24`, `Size/Size/2`, `Font/Weight/Medium`
 - **Estilos de texto:** `Headings/H - 20 Bold`, `Paragraphs/P - 16 Bold`, `Paragraphs/P - 16`

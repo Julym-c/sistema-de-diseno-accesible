@@ -369,7 +369,7 @@ export function CardAgenda({ hora, acceso, profesional, sede, onSchedule }: { ho
           <p className={p16}><span className={p16b}>Sede:</span> {sede}</p>
         </div>
       </div>
-      <button type="button" className={cx('ds ds-link ds-link--action', p16b)} aria-label={`Agendar cita a las ${hora} con ${profesional}`} onClick={onSchedule}><Icon name="Calendar" />Agendar cita</button>
+      <button type="button" aria-haspopup="dialog" className={cx('ds ds-link ds-link--action', p16b)} aria-label={`Agendar cita a las ${hora} con ${profesional}`} onClick={onSchedule}><Icon name="Calendar" />Agendar cita</button>
     </article>
   );
 }

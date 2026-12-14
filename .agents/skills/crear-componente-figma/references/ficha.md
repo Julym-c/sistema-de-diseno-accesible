@@ -71,15 +71,22 @@ Frame V gap 16: `Title` «Guía de Accesibilidad» + tabla `Área | Requisito | 
 Mismo frame que la columna 1 (1500, blanco, radius 40, padding 64). Dentro, un frame V gap 16:
 
 1. `Title` «Variantes de <componente>» + texto.
-2. **Medidas** (`Frame 13`): relleno `var:Brand/Light gray/50`, stroke 1 enlazado, radius 16, padding 40/16. Dentro, un grupo con la instancia `Focused` y las cotas:
-   - rectángulos `fill-pad-top|bottom|left|right` (`#0d99ff`, stroke discontinuo 2,1) y `fill-element` (`#6196fa`) para padding y contenido;
-   - `element-border`, arcos `radius-arc-TL|TR|BR|BL` y líneas;
-   - etiquetas `Note` (relleno `#9747ff`, radius 4, padding 4/8, texto blanco Inter 20) con el formato **`<valor>px - <variable>`** (`24px - Button/radius`, `12px - Button/padding-y`, `8px - Button/icon-gap`, `4px - focus-radius`);
-   - etiquetas `bubble` (relleno `#ed2e2e`) para comportamiento de tamaño: `Hug`, `Fill`, `26px` (caja de icono).
+2. **Medidas** (`Frame 13`): relleno `var:Brand/Light gray/50`, stroke 1 enlazado, radius 16, padding 40/16. Dentro, **una sola instancia** (la del estado inicial, o `Focused` si la componente lo tiene) con las zonas pintadas encima. Nunca una segunda copia para repartir cotas. El color dice de qué tipo es cada token:
+
+   | Tipo | Color | Zona sobre la componente | Etiqueta |
+   |---|---|---|---|
+   | Padding | azul `#0d99ff` | rectángulo del área exacta, relleno 20 %, stroke discontinuo 2,1 (`fill-pad-*`) | azul |
+   | Gap | naranja `#ff8a00` | rectángulo del hueco exacto, relleno 30 %, mismo stroke (`gap-*`) | naranja |
+   | Radio | morado `#9747ff` | arco grueso (3) en cada esquina y cuadro discontinuo del tamaño del radio | morado |
+   | Tamaño (`24px`, `Hug`, `Fill`) | rojo `#ed2e2e` | `element-border` discontinuo alrededor del elemento | `bubble` roja |
+
+   Además, `fill-element` (`#6196fa` al 8 %) sobre toda la componente. Cada zona se señala con una línea de 1px de su color que **termina en un punto** dentro de la zona; un padding a dos lados lleva las dos líneas a la misma etiqueta. Etiquetas `Note` clonadas de Buttons (radius 4, padding 4/8, texto blanco Inter 20), con el fondo del color del tipo y el formato **`<valor>px - <Componente/>`** en negrita y el resto del token en normal. Las etiquetas no se tocan entre sí ni tapan la componente. El grosor de borde va en la tabla (`stroke`), no en las cotas. Los marcos que envuelven ejemplos van con `clipsContent = false`: si no, se cortan la etiqueta flotante, el foco y la sombra.
 3. Frame `Buttons` (V gap 40, padding 16/0) con una **tarjeta por variante** (`Component`: blanco `var:Brand/Light gray/0`, stroke 1, radius 8, padding 24, gap 24):
    - `Frame 11` (V gap 16): `Title` «❖ <Variante>» (Inter Bold 24) + texto «Se utiliza para…» y, en negrita, **Uso:** ejemplos.
    - **Fila de estados** (`Frame 13`: blanco, stroke 1, radius 16, H gap 40, padding 40/16): por estado un frame V con la instancia y debajo `Frame 20` = línea discontinua vertical (stroke 2, 4,4) + pastilla (`Frame 14`: stroke 1, radius 20, padding 8/16) con el nombre del estado.
    - **Tabla de tokens por estado** (`Frame 3`): `Estado | Background | Text | Border | Icon | stroke` (120 + 5 × 240). Una fila por estado. Celdas de token con `Property = true` y `Var = <variable>`; valores numéricos con `Show number = true`, `Number = <n>px`; lo que no aplica, `N/A`. En `Focused` el borde es `color-focus` y el trazo `stroke-focus` (2px). Las columnas se adaptan a lo que tenga la componente (Text fields: Surface, Border, Placeholder, Text, Icon).
+
+**Los estados no se separan.** Una tarjeta es un tipo o uso distinto (`Primary` / `Secondary`, `Link` / `Link menu`), nunca un valor de `State`. Si la componente solo cambia de estado, aunque sean dos (`Default`, `Hover`), hay **una sola** tarjeta: todos los estados en el mismo recuadro de ejemplo (apilados si no caben en fila) y una sola tabla con una fila por estado. Las medidas van en las cotas del bloque de medidas, no en la tabla.
 
 En componentes de un solo tipo (Text fields, List items) el título es «Variantes de …» o «Usos de …» y hay una tarjeta por uso.
 

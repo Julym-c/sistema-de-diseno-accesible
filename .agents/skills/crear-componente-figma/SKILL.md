@@ -82,7 +82,7 @@ Sigue `references/ficha.md` en este orden:
 1. Sección nueva (`figma.createSection`) con el nombre de la familia, en la fila de las fichas (`y = -6763`) y en espacio libre a la derecha de la última sección (preflight te da el borde derecho; deja 400 px).
 2. Frame `Specifications <familia>` dentro de la sección.
 3. Columna 1 `Anatomy`: Encabezado → Anatomía → Estructura del componente (o Cuándo usar / Versiones) → Guía de Accesibilidad + Doc largo.
-4. Columna 2 `Anatomy`: Variantes → bloque de medidas → una tarjeta por variante con estados y tabla de tokens.
+4. Columna 2 `Anatomy`: Variantes → bloque de medidas → una tarjeta por tipo o uso, con todos sus estados juntos y una tabla de tokens (nunca una tarjeta por estado).
 5. Columna 3 `Documentation`: título → un bloque `Component` por component set con su rejilla de propiedades, generada con `scripts/rejilla-propstar.js` (reproduce el plugin Propstar; no hace falta abrirlo).
 6. Si es compleja: columnas extra (ver `references/ficha.md`, «Componentes complejos»).
 
