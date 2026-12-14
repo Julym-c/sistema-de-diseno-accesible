@@ -188,9 +188,10 @@
 .ds-modal__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--modal-actions-gap); }
 
 /* Tarjetas */
-.ds-card { display: flex; align-items: center; gap: var(--size-size-12); width: calc(var(--size-size-100) * 3.1); max-width: 100%; padding: var(--size-size-16); border: var(--size-size-1) solid var(--brand-dark-gray-500); border-radius: var(--size-size-12); background: var(--brand-light-gray-0); color: var(--brand-dark-gray-700); text-decoration: none; }
-.ds-card:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { border-width: var(--size-size-2); box-shadow: var(--shadow); }
+.ds-card { display: flex; align-items: center; gap: var(--card-gap); width: calc(var(--size-size-100) * 3.1); max-width: 100%; padding: var(--card-padding); border: var(--card-stroke-default) solid var(--card-stroke-color); border-radius: var(--card-radius); background: var(--card-surface); color: var(--card-text-default); text-decoration: none; }
+.ds-card:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { border-width: var(--card-stroke-hover); box-shadow: var(--shadow); }
 .ds-card:is(:hover, :focus-visible, [data-state='Hovered'], [data-state='Focused']) { text-decoration: underline; }
+.ds-card:is(:focus-visible, [data-state='Focused']) { border-radius: var(--card-radius); }
 .ds-card .ds-icon { width: var(--size-size-40); height: var(--size-size-40); color: var(--brand-blue-sura-600); }
 .ds-agenda { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--calendarcard-gap-card); padding: var(--calendarcard-padding-y) var(--calendarcard-padding-x); border: var(--calendarcard-stroke-default) solid var(--calendarcard-stroke-color); border-radius: var(--calendarcard-radius); background: var(--calendarcard-surface); color: var(--calendarcard-text-default); }
 .ds-agenda:hover { border-width: var(--calendarcard-stroke-hover); box-shadow: var(--shadow); }

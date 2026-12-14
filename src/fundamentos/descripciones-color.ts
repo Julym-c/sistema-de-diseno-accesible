@@ -157,6 +157,9 @@ export const usos: Record<string, string> = {
   'ListItem/text/selected': 'Texto de la opción elegida.',
   'ListItem/text/disabled': 'Texto de una opción que no se puede elegir.',
 
+  'Card/surface': 'Fondo de la card de servicio.',
+  'Card/stroke/color': 'Borde de la card de servicio.',
+  'Card/text/default': 'Título de la card de servicio.',
   'Checkbox/unselected/icon/default': 'Casilla sin marcar.',
   'Checkbox/unselected/icon/hover': 'Casilla sin marcar bajo el puntero o con foco.',
   'Checkbox/unselected/icon/disabled': 'Borde de la casilla deshabilitada sin marcar.',
@@ -228,9 +231,9 @@ export const usosDirectos: Record<string, string> = {
   'Brand/Blue SURA/700': 'inicial de la columna seleccionada del calendario',
   'Brand/Blue SURA/900': 'fondo del día seleccionado en el calendario',
   'Brand/Dark gray/400': 'días sin atención y líneas del calendario mensual',
-  'Brand/Dark gray/500': 'borde de las tarjetas y contador de citas',
+  'Brand/Dark gray/500': 'contador de citas',
   'Brand/Dark gray/600': 'texto del modal',
-  'Brand/Dark gray/700': 'texto de tarjetas, calendario y título del modal',
+  'Brand/Dark gray/700': 'texto del calendario',
   'Brand/Dark gray/800': 'fondo oscuro del enlace de menú en modo Dark',
-  'Brand/Light gray/0': 'fondo del modal, las tarjetas y el calendario',
+  'Brand/Light gray/0': 'fondo del calendario y número del día seleccionado',
 };

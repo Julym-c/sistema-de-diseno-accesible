@@ -350,6 +350,14 @@
   --checkbox-selected-icon-disabled: var(--brand-dark-gray-400);
   --checkbox-text-default: var(--brand-dark-gray-700);
   --checkbox-gap: var(--size-size-8);
+  --card-surface: var(--brand-light-gray-0);
+  --card-stroke-color: var(--brand-dark-gray-500);
+  --card-stroke-default: var(--size-size-1);
+  --card-stroke-hover: var(--size-size-2);
+  --card-radius: var(--size-size-12);
+  --card-padding: var(--size-size-16);
+  --card-gap: var(--size-size-12);
+  --card-text-default: var(--brand-dark-gray-700);
   --shadow: 2px 2px 4px #00000040;
   --shadow-number: 0px 2px 6px #0000004d;
   --shadow-list: 0px 4px 8px #00000040, 0px 1px 3px #00000040;

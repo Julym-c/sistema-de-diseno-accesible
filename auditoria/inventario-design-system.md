@@ -511,6 +511,21 @@ Creadas al tokenizar `Checkbox` y `Checkbox + text`. Sincronizadas con `src/toke
 | `Checkbox/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
 | `Checkbox/gap` | FLOAT | `8` | `Size/Size/8` |
 
+### Card (8) · añadidas el 14 de diciembre de 2026
+
+Creadas al tokenizar `Card`. Sincronizadas con `src/tokens/figma-tokens.json`.
+
+| Nombre | Tipo | Valor resuelto | Referencia a primitiva |
+|---|---|---|---|
+| `Card/surface` | COLOR | `#ffffff` | `Brand/Light gray/0` |
+| `Card/stroke/color` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
+| `Card/stroke/default` | FLOAT | `1` | `Size/Size/1` |
+| `Card/stroke/hover` | FLOAT | `2` | `Size/Size/2` |
+| `Card/radius` | FLOAT | `12` | `Size/Size/12` |
+| `Card/padding` | FLOAT | `16` | `Size/Size/16` |
+| `Card/gap` | FLOAT | `12` | `Size/Size/12` |
+| `Card/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -772,12 +787,13 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Ubicación:** Suelto en la página · nodo [2114:3268](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2114-3268)
 - **Propiedades:** 
   - `Text:TEXT · por defecto: Solicitud y cancelación citas médico general`
-  - `Property 1:VARIANT[Default,Hover,Focused] · por defecto: Default`
-- **Variantes (3):** `Property 1=Default (310x82)`, `Property 1=Hover (310x84)`, `Property 1=Focused (310x84)`
+  - `State:VARIANT[Default,Hovered,Focused] · por defecto: Default`
+- **Variantes (3):** `State=Default (310x82)`, `State=Hovered (310x84)`, `State=Focused (310x84)`
 - **Variables semánticas:** (global): color-focus, focus-radius, stroke-focus
 - **Primitivas aplicadas directamente:** `Size/Size/16`, `Size/Size/12`, `Brand/Dark gray/500`, `Brand/Blue  SURA/600`, `Brand/Dark gray/700`, `Font/Weight/Bold`, `Font/Family/Family`
 - **Estilos de texto:** `Paragraphs/P - 16 Bold`, `Paragraphs/P - 16 B-Underline`
 - **Colores sin variable:** `#606164`, `#3f71a2`, `#53626b`, `#a35b28`, `#ffdf9a`, `#dc7923`, `#845951`, `#d6fafe`
+- **Tokenizado (14 de diciembre de 2026):** fondo, borde, radio, padding, separación y texto enlazados a `Card/*`. Ficha `Card` ([2415:12677](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2415-12677)), con el set en la columna `Documentation`.
 
 ### `Card agenda`
 
