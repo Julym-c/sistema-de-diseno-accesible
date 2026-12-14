@@ -336,6 +336,11 @@
   --modal-text-gap: var(--size-size-8);
   --modal-actions-gap: var(--size-size-16);
   --modal-fields-gap: var(--size-size-16);
+  --calendarcard-gap-content: var(--size-size-60);
+  --calendarcard-padding-content: var(--size-size-8);
+  --calendarcard-padding-detail: var(--size-size-24);
+  --calendarcard-gap-text: var(--size-size-4);
+  --calendarcard-gap-label: var(--size-size-2);
   --shadow: 2px 2px 4px #00000040;
   --shadow-number: 0px 2px 6px #0000004d;
   --shadow-list: 0px 4px 8px #00000040, 0px 1px 3px #00000040;

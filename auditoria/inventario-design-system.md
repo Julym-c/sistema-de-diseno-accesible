@@ -485,7 +485,7 @@ Creadas al tokenizar el set `Modal` con la skill `crear-componente-figma`. Ámbi
 
 ### CalendarCard (5) · añadidas el 14 de diciembre de 2026
 
-Creadas al tokenizar el set `Card agenda`. Ámbito `GAP`. Pendientes de sincronizar con `src/tokens/figma-tokens.json`.
+Creadas al tokenizar el set `Card agenda`. Ámbito `GAP`. Sincronizadas con `src/tokens/figma-tokens.json`.
 
 | Nombre | Tipo | Valor resuelto | Referencia a primitiva |
 |---|---|---|---|

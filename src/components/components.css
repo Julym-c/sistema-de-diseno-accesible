@@ -174,12 +174,12 @@
 .ds-card .ds-icon { width: var(--size-size-40); height: var(--size-size-40); color: var(--brand-blue-sura-600); }
 .ds-agenda { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--calendarcard-gap-card); padding: var(--calendarcard-padding-y) var(--calendarcard-padding-x); border: var(--calendarcard-stroke-default) solid var(--calendarcard-stroke-color); border-radius: var(--calendarcard-radius); background: var(--calendarcard-surface); color: var(--calendarcard-text-default); }
 .ds-agenda:hover { border-width: var(--calendarcard-stroke-hover); box-shadow: var(--shadow); }
-.ds-agenda__main { display: flex; flex-wrap: wrap; gap: var(--size-size-60); }
-.ds-agenda__time { display: flex; align-items: flex-start; gap: var(--calendarcard-gap-icon); padding: var(--size-size-8) var(--size-size-0); color: var(--calendarcard-text-default); }
+.ds-agenda__main { display: flex; flex-wrap: wrap; gap: var(--calendarcard-gap-content); }
+.ds-agenda__time { display: flex; align-items: flex-start; gap: var(--calendarcard-gap-icon); padding: var(--calendarcard-padding-content) var(--size-size-0); color: var(--calendarcard-text-default); }
 .ds-agenda__time .ds-icon { color: var(--calendarcard-icon); }
-.ds-agenda__info { border-left: var(--calendarcard-stroke-decorative) solid var(--calendarcard-stroke-color-decorative); padding: var(--size-size-8) var(--size-size-0) var(--size-size-8) var(--size-size-24); }
-.ds-agenda__info :is(h3, p) { margin: var(--size-size-0) var(--size-size-0) var(--size-size-4); }
-.ds-agenda__info p { color: var(--calendarcard-text-description); }
+.ds-agenda__info { border-left: var(--calendarcard-stroke-decorative) solid var(--calendarcard-stroke-color-decorative); padding: var(--calendarcard-padding-content) var(--size-size-0) var(--calendarcard-padding-content) var(--calendarcard-padding-detail); }
+.ds-agenda__info :is(h3, p) { margin: var(--size-size-0) var(--size-size-0) var(--calendarcard-gap-text); }
+.ds-agenda__info p { display: flex; align-items: baseline; gap: var(--calendarcard-gap-label); color: var(--calendarcard-text-description); }
 
 /* Calendario */
 .ds-arrow { display: inline-grid; place-items: center; width: var(--size-size-32); height: var(--size-size-32); padding: var(--size-size-0); border: var(--arrow-stroke) solid var(--arrow-default-icon); border-radius: var(--arrow-radius); background: var(--arrow-default-surface); color: var(--arrow-default-icon); }

@@ -1644,6 +1644,31 @@
         "name": "Modal/fields-gap",
         "type": "FLOAT",
         "alias": "Size/Size/16"
+      },
+      {
+        "name": "CalendarCard/gap/content",
+        "type": "FLOAT",
+        "alias": "Size/Size/60"
+      },
+      {
+        "name": "CalendarCard/padding-content",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "CalendarCard/padding-detail",
+        "type": "FLOAT",
+        "alias": "Size/Size/24"
+      },
+      {
+        "name": "CalendarCard/gap/text",
+        "type": "FLOAT",
+        "alias": "Size/Size/4"
+      },
+      {
+        "name": "CalendarCard/gap/label",
+        "type": "FLOAT",
+        "alias": "Size/Size/2"
       }
     ]
   },
