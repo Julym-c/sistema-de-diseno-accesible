@@ -1,6 +1,6 @@
 {
   "source": "https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/",
-  "readAt": "2026-12-09",
+  "readAt": "2026-12-14",
   "collections": {
     "Primitive": [
       {
@@ -1589,6 +1589,61 @@
         "name": "Select/scrollbar/width",
         "type": "FLOAT",
         "alias": "Size/Size/8"
+      },
+      {
+        "name": "Modal/surface",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "Modal/text/title",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/700"
+      },
+      {
+        "name": "Modal/text/description",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/600"
+      },
+      {
+        "name": "Modal/icon/error",
+        "type": "COLOR",
+        "alias": "Alerts/Error/600"
+      },
+      {
+        "name": "Modal/icon/success",
+        "type": "COLOR",
+        "alias": "Alerts/Success/600"
+      },
+      {
+        "name": "Modal/padding",
+        "type": "FLOAT",
+        "alias": "Size/Size/24"
+      },
+      {
+        "name": "Modal/gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/24"
+      },
+      {
+        "name": "Modal/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "Modal/text-gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "Modal/actions-gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/16"
+      },
+      {
+        "name": "Modal/fields-gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/16"
       }
     ]
   },

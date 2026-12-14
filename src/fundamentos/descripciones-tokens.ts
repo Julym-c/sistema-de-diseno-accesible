@@ -54,6 +54,12 @@ export const medidas: Record<string, string> = {
   'Select/list/radius': 'Esquinas redondeadas de la lista.',
   'Select/scrollbar/width': 'Ancho de la barra de desplazamiento.',
   'Select/scrollbar/radius': 'Esquinas redondeadas de la barra de desplazamiento.',
+  'Modal/padding': 'Relleno interior del modal.',
+  'Modal/gap': 'Separación entre los bloques del modal: cierre, texto, campos y acciones.',
+  'Modal/radius': 'Esquinas redondeadas del modal.',
+  'Modal/text-gap': 'Separación entre icono, título y descripción.',
+  'Modal/actions-gap': 'Separación entre los botones del modal.',
+  'Modal/fields-gap': 'Separación entre los campos del modal de filtro.',
 
   'Tab/padding-x': 'Espacio a los lados del texto de la pestaña.',
   'Tab/padding-y': 'Espacio arriba y abajo del texto de la pestaña.',

@@ -159,6 +159,11 @@ export const usos: Record<string, string> = {
 
   'Select/list/surface': 'Fondo de la lista desplegada bajo el campo.',
   'Select/scrollbar/color': 'Barra de desplazamiento, visible cuando hay más de 6 opciones.',
+  'Modal/surface': 'Fondo del modal.',
+  'Modal/text/title': 'Título del modal.',
+  'Modal/text/description': 'Texto descriptivo del modal.',
+  'Modal/icon/error': 'Icono de estado cuando no se pudo completar la tarea.',
+  'Modal/icon/success': 'Icono de estado cuando la tarea termina bien.',
 
   'Tab/base/selected/default': 'Fondo de la pestaña seleccionada.',
   'Tab/base/selected/hover': 'Fondo de la pestaña seleccionada al pasar el puntero o recibir foco.',

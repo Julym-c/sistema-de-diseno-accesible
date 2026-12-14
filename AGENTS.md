@@ -20,7 +20,7 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 - Fuente de verdad (Figma, páginas `-> Brief`, `Fundamentos` y `Librería`): https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/
 - Inventario revisado y aprobado: `auditoria/inventario-design-system.md`
-- Para crear una componente nueva en Figma, usa la skill `/crear-componente-figma`: es la única excepción a «no modifiques Figma» y pide aprobación antes de escribir.
+- Para crear una componente nueva en Figma, o tokenizar una que ya está dibujada sin tokens, usa la skill `/crear-componente-figma`: es la única excepción a «no modifiques Figma» y pide aprobación antes de escribir.
 - Para llevar una componente de Figma a código y Storybook, usa la skill `/componente-figma-a-codigo`: solo lee Figma, sincroniza los tokens y pide aprobación del plan antes de implementar.
 - Las pruebas de interacción (`play`) siguen la APG de la W3C: al crear o cambiar una componente interactiva, usa la tabla de su patrón en `.claude/skills/componente-figma-a-codigo/references/pruebas-apg.md`.
 - Foco en los modales: al abrir, el foco entra en el diálogo y queda en el botón principal. Si la acción es destructiva (`destructive`), queda en la menos destructiva («Cancelar»). Al cerrar, vuelve a quien lo abrió.
