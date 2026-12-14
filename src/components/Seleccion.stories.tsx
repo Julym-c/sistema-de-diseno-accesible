@@ -17,7 +17,7 @@ const meta = preview.meta({
       'No usar `role="menu"` para elegir valores, ni roles de selección para acciones. En este Storybook están implementadas la lista de selección (`listbox`) y el `Select` (ver **Formularios / Select**).',
     ].join('\n\n'),
     teclado: 'Lista: flechas arriba/abajo, `Home`, `End`, `Enter` o `Espacio`. Casilla: `Tab` y `Espacio`.',
-    lector: 'Comunica rol, nombre y estado: `role="listbox"` y `role="option"` con `aria-selected`. Casilla nativa `<input type="checkbox">` (el dibujo lo pone el navegador, con colores del sistema).',
+    lector: 'Comunica rol, nombre y estado: `role="listbox"` y `role="option"` con `aria-selected`. Casilla: `<input type="checkbox">` real con el dibujo de Figma encima; anuncia su etiqueta y si está marcada. El `Checkbox` solo (`hideLabel`) usa la etiqueta como nombre accesible.',
     wcag: '1.3.2 (A) · 1.4.1 (A) · 2.1.1 (A) · 2.4.3 (A) · 2.4.4 (A) · 2.5.3 (A) · 4.1.2 (A) · 2.4.7 (AA) · 2.4.11 (AA)',
   }),
 });
@@ -75,8 +75,15 @@ export const Teclado = meta.story({
 export const CheckboxStory = meta.story({
   name: 'Checkbox',
   render: () => (
-    <States title="Checkbox + text" states={[{ name: 'Unchecked' }, { name: 'Checked' }, { name: 'Disabled', disabled: true }]}
-      render={(s) => <Checkbox label="Acepto" defaultChecked={s.name === 'Checked'} disabled={s.disabled} />} />
+    <>
+      <States title="Checkbox + text" states={[{ name: 'Unchecked' }, { name: 'Checked' }, { name: 'Disabled', disabled: true }, { name: 'Disabled · Checked', disabled: true }]}
+        render={(s) => <Checkbox label="Acepto" defaultChecked={s.name.endsWith('Checked') && s.name !== 'Unchecked'} disabled={s.disabled} />} />
+      {[false, true].map((marcada) => (
+        <States key={String(marcada)} title={marcada ? 'Checkbox · Active' : 'Checkbox · Inactive'}
+          states={[{ name: 'Default' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Disabled', disabled: true }, { name: 'Focused', force: 'Focused' }]}
+          render={(s) => <Checkbox hideLabel label={`${marcada ? 'Marcada' : 'Sin marcar'} ${s.name}`} defaultChecked={marcada} disabled={s.disabled} data-state={s.force} />} />
+      ))}
+    </>
   ),
   play: async ({ canvas, userEvent, step }) => {
     const [unchecked, checked, disabled] = canvas.getAllByRole('checkbox', { name: 'Acepto' });
@@ -95,6 +102,17 @@ export const CheckboxStory = meta.story({
       await expect(checked).toHaveFocus();
       await userEvent.tab();
       await expect(disabled).not.toHaveFocus();
+    });
+    await step('Pulsar la etiqueta también marca', async () => {
+      await userEvent.click(canvas.getAllByText('Acepto')[0]);
+      await expect(unchecked).toBeChecked();
+      await userEvent.click(canvas.getAllByText('Acepto')[0]);
+      await expect(unchecked).not.toBeChecked();
+    });
+    await step('La casilla sola mide 24 × 24 y tiene nombre aunque no muestre texto', async () => {
+      const sola = canvas.getByRole('checkbox', { name: 'Sin marcar Default' });
+      await expect(sola.getBoundingClientRect().width).toBe(24);
+      await expect(sola.getBoundingClientRect().height).toBe(24);
     });
   },
 });

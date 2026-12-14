@@ -305,11 +305,16 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
   );
 }
 
-export function Checkbox({ label, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string }) {
+/** `Checkbox + text` de Figma; con `hideLabel`, el `Checkbox` solo (la etiqueta pasa a ser su nombre accesible). */
+export function Checkbox({ label, hideLabel, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string; hideLabel?: boolean }) {
   return (
-    <label className="ds ds-checkbox">
-      <input type="checkbox" {...rest} />
-      {label}
+    <label className={cx('ds ds-checkbox', textClass('Paragraphs/P - 20'))}>
+      <span className="ds-checkbox__box">
+        <input type="checkbox" aria-label={hideLabel ? label : undefined} {...rest} />
+        <span className="ds-checkbox__blank"><Icon name="Checkbox blank" /></span>
+        <span className="ds-checkbox__fill"><Icon name="Checkbox fill" /></span>
+      </span>
+      {!hideLabel && label}
     </label>
   );
 }

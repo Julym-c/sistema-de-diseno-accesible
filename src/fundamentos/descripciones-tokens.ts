@@ -55,6 +55,8 @@ export const medidas: Record<string, string> = {
   'ListItem/padding-y': 'Espacio arriba y abajo de cada opción.',
   'ListItem/icon-gap': 'Separación entre el check y el texto de la opción.',
 
+  'Checkbox/gap': 'Separación entre la casilla y su etiqueta.',
+
   'Select/list-gap': 'Separación entre el campo y la lista desplegada.',
   'Select/list/radius': 'Esquinas redondeadas de la lista.',
   'Select/scrollbar/width': 'Ancho de la barra de desplazamiento.',

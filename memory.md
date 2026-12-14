@@ -40,6 +40,7 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - Modo «tokenizar una componente existente» en `crear-componente-figma` (14 de diciembre de 2026): `references/tokenizar-existente.md`, `scripts/diagnosticar.js` (solo lectura) y `scripts/enlazar.js` (escribe los enlaces aprobados, sin cambiar el aspecto). `diagnosticar.js` probado en el set `Modal` (no entra en las instancias; ignora las máscaras). Antes de enlazar, guardar versión en Figma y comparar capturas.
 - Set `Modal` (`2199:1919`) tokenizado en Figma (14 de diciembre de 2026): 11 variables `Modal/*`, 47 enlaces, instancias intactas; versión previa guardada en el historial («Antes de tokenizar Modal»). Único cambio visual, aprobado por July: icono–título de `Type=Yes` de 4 a 8px. Primer uso real de los enlaces (con el código de `enlazar.js`): sin errores. Ficha creada en la sección `Modal` (`2405:5491`): el set original está en la columna `Documentation`, con la rejilla de `Show Ghost` × `Show Primary`. En código (mismo día): `.ds-modal` usa `Modal/*` (328 variables), con descripciones en Fundamentos; 72 pruebas, tipos y build correctos. La sombra del modal se conserva en código aunque el set de Figma no la tiene (decidido por July).
 - Set `Card agenda` (`2133:927`) tokenizado (14 de diciembre de 2026): 48 enlaces, 5 variables nuevas `CalendarCard/*`, sin cambios visuales; ficha en la sección `Card agenda` (`2409:10001`) con el set en la columna `Documentation`. Sincronizado con el código el mismo día (5 variables más, 333 en total; `gap/label` separa «Profesional:» y «Sede:» de su valor).
+- `Checkbox` (`2327:4714`) y `Checkbox + text` (`2328:4754`) tokenizados (14 de diciembre de 2026): 9 variables `Checkbox/*`, 13 enlaces; ficha en la sección `Checkbox` (`2411:11618`). Antes, July cambió el texto a `Paragraphs/P - 20`, sin tachado y con el mismo color marcado o sin marcar. En código (mismo día): casilla real con el dibujo de Figma, `hideLabel` para el `Checkbox` solo y contraste forzado cubierto; 342 variables. Pendiente: los demás iconos desaparecen en contraste forzado (`.ds-icon` es un fondo).
 
 ## Decisiones tomadas
 - «Agendar cita» (`Card agenda`) tiene aspecto de `Link` pero es un **botón**: abre `Modal` `Type=Yes` (July, 14 de diciembre de 2026). En código lleva `aria-haspopup="dialog"`; las stories usan `src/components/asignacion.tsx` para abrir el modal y devolver el foco.
@@ -53,7 +54,7 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 
 ## Pendiente
 1. `Select`: hecho en Figma y en código. `Combobox` / `Dropdown Menu`: documentados, sin crear (el campo de profesional del modal de filtro es texto simple).
-2. Comparación visual con Figma hecha y diferencias corregidas; queda la casilla nativa (ver «Por decidir»).
+2. Comparación visual con Figma hecha y diferencias corregidas.
 3. Pruebas manuales: lector de pantalla, teclado y zoom 200% / 400%.
 
 ## Por decidir
@@ -62,8 +63,6 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 - La inicial de columna sin atención del calendario mensual (`Brand/Dark gray/400` sobre blanco) no llega a 4.5:1; la prueba automática no lo detecta.
 - Anotaciones de `Librería` que aún dicen `Tab/padding-y` 12px y padding-placeholder 2px (July confirmó 4; mandan las variables).
 - `Subtab` seleccionado se distingue sobre todo por color.
-- `Checkbox` usa el control nativo, no el dibujo de Figma (los iconos `Checkbox blank` / `fill` ya están).
-- `Checkbox`: el control se encoge si la etiqueta ocupa dos líneas (falta `flex: none` en `components.css`; corregido solo en la lista de verificación).
 - Confirmar la licencia de FS Joey antes de publicar (el zip venía con un enlace a una web de descargas gratuitas).
 
 ## Acceso a Figma

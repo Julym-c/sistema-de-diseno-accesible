@@ -72,5 +72,4 @@
 .fx-checklist { display: flex; flex-direction: column; margin: var(--size-size-0); padding: var(--size-size-0); list-style: none; }
 .fx-checklist li { display: flex; flex-direction: column; gap: var(--size-size-4); padding: var(--size-size-12) var(--size-size-0); border-bottom: var(--size-size-1) solid var(--brand-light-gray-200); }
 .fx-checklist p { padding-left: var(--size-size-32); color: var(--brand-dark-gray-600); }
-.fx-checklist .ds-checkbox input { flex: none; }
 .fx-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-size-16); }

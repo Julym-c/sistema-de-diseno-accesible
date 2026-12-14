@@ -341,6 +341,15 @@
   --calendarcard-padding-detail: var(--size-size-24);
   --calendarcard-gap-text: var(--size-size-4);
   --calendarcard-gap-label: var(--size-size-2);
+  --checkbox-unselected-icon-default: var(--brand-dark-gray-400);
+  --checkbox-unselected-icon-hover: var(--brand-blue-sura-600);
+  --checkbox-unselected-icon-disabled: var(--brand-dark-gray-400);
+  --checkbox-unselected-surface-disabled: var(--brand-dark-gray-200);
+  --checkbox-selected-icon-default: var(--brand-blue-sura-600);
+  --checkbox-selected-icon-hover: var(--brand-blue-sura-800);
+  --checkbox-selected-icon-disabled: var(--brand-dark-gray-400);
+  --checkbox-text-default: var(--brand-dark-gray-700);
+  --checkbox-gap: var(--size-size-8);
   --shadow: 2px 2px 4px #00000040;
   --shadow-number: 0px 2px 6px #0000004d;
   --shadow-list: 0px 4px 8px #00000040, 0px 1px 3px #00000040;

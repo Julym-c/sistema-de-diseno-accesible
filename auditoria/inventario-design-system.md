@@ -495,6 +495,22 @@ Creadas al tokenizar el set `Card agenda`. Ámbito `GAP`. Sincronizadas con `src
 | `CalendarCard/gap/text` | FLOAT | `4` | `Size/Size/4` |
 | `CalendarCard/gap/label` | FLOAT | `2` | `Size/Size/2` |
 
+### Checkbox (9) · añadidas el 14 de diciembre de 2026
+
+Creadas al tokenizar `Checkbox` y `Checkbox + text`. Sincronizadas con `src/tokens/figma-tokens.json`.
+
+| Nombre | Tipo | Valor resuelto | Referencia a primitiva |
+|---|---|---|---|
+| `Checkbox/unselected/icon/default` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `Checkbox/unselected/icon/hover` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+| `Checkbox/unselected/icon/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `Checkbox/unselected/surface/disabled` | COLOR | `#d0d1d1` | `Brand/Dark gray/200` |
+| `Checkbox/selected/icon/default` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+| `Checkbox/selected/icon/hover` | COLOR | `#0038d7` | `Brand/Blue SURA/800` |
+| `Checkbox/selected/icon/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `Checkbox/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
+| `Checkbox/gap` | FLOAT | `8` | `Size/Size/8` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -719,6 +735,7 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Variantes (8):** `Selection=Inactive, state=Default (24x24)`, `Selection=Inactive, state=Hovered (24x24)`, `Selection=Inactive, state=Disabled (24x24)`, `Selection=Inactive, state=Focused (24x24)`, `Selection=Active, state=Default (24x24)`, `Selection=Active, state=Hovered (24x24)`, `Selection=Active, state=Disabled (24x24)`, `Selection=Active, state=Focused (24x24)`
 - **Variables semánticas:** (global): color-focus, focus-radius, stroke-focus
 - **Primitivas aplicadas directamente:** `Brand/Dark gray/400`, `Brand/Blue  SURA/600`, `Brand/Dark gray/200`, `Brand/Blue  SURA/800`
+- **Tokenizado (14 de diciembre de 2026):** colores y separación enlazados a `Checkbox/*`; texto con `Paragraphs/P - 20`, sin tachado. Ficha `Checkbox` ([2411:11618](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2411-11618)), con el set en la columna `Documentation`.
 
 ### `Checkbox + text`
 
@@ -730,6 +747,7 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Variantes (2):** `Property 1=Unchecked (101x30)`, `Property 1=Checked (101x30)`
 - **Primitivas aplicadas directamente:** `Size/Size/8`, `Brand/Dark gray/400`, `Brand/Dark gray/700`, `Size/Size/20`, `Font/Weight/Medium`, `Brand/Blue  SURA/600`, `Brand/Dark gray/500`
 - **Capas de texto sin estilo:** 2 (Inter Medium 20)
+- **Tokenizado (14 de diciembre de 2026):** colores y separación enlazados a `Checkbox/*`; texto con `Paragraphs/P - 20`, sin tachado. Ficha `Checkbox` ([2411:11618](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2411-11618)), con el set en la columna `Documentation`.
 
 ### `Modal`
 
