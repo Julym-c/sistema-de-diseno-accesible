@@ -7,9 +7,9 @@
     "--brand-blue-sura-700": 1,
     "--brand-blue-sura-900": 1,
     "--brand-dark-gray-400": 3,
-    "--brand-dark-gray-500": 2,
+    "--brand-dark-gray-500": 1,
     "--brand-dark-gray-600": 1,
-    "--brand-dark-gray-700": 4,
-    "--brand-light-gray-0": 5
+    "--brand-dark-gray-700": 2,
+    "--brand-light-gray-0": 3
   }
 }

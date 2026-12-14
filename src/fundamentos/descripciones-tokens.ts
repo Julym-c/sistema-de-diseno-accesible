@@ -55,6 +55,12 @@ export const medidas: Record<string, string> = {
   'ListItem/padding-y': 'Espacio arriba y abajo de cada opción.',
   'ListItem/icon-gap': 'Separación entre el check y el texto de la opción.',
 
+  'Card/stroke/default': 'Grosor del borde de la card.',
+  'Card/stroke/hover': 'Grosor del borde bajo el puntero o con foco.',
+  'Card/radius': 'Esquinas redondeadas de la card.',
+  'Card/padding': 'Espacio interior de la card.',
+  'Card/gap': 'Separación entre el icono y el título.',
+
   'Checkbox/gap': 'Separación entre la casilla y su etiqueta.',
 
   'Select/list-gap': 'Separación entre el campo y la lista desplegada.',

@@ -1714,6 +1714,46 @@
         "name": "Checkbox/gap",
         "type": "FLOAT",
         "alias": "Size/Size/8"
+      },
+      {
+        "name": "Card/surface",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "Card/stroke/color",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/500"
+      },
+      {
+        "name": "Card/stroke/default",
+        "type": "FLOAT",
+        "alias": "Size/Size/1"
+      },
+      {
+        "name": "Card/stroke/hover",
+        "type": "FLOAT",
+        "alias": "Size/Size/2"
+      },
+      {
+        "name": "Card/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "Card/padding",
+        "type": "FLOAT",
+        "alias": "Size/Size/16"
+      },
+      {
+        "name": "Card/gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "Card/text/default",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/700"
       }
     ]
   },
