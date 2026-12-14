@@ -144,9 +144,21 @@
 .ds-select .ds-option[data-active] { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: calc(-1 * var(--stroke-focus)); }
 
 /* Casilla */
-.ds-checkbox { display: inline-flex; align-items: center; gap: var(--size-size-8); color: var(--brand-dark-gray-700); font-size: var(--size-size-20); font-weight: var(--font-weight-medium); }
-.ds-checkbox input { width: var(--size-size-20); height: var(--size-size-20); margin: var(--size-size-2); accent-color: var(--brand-blue-sura-600); }
-.ds-checkbox input:hover { accent-color: var(--brand-blue-sura-800); }
+.ds-checkbox { display: inline-flex; align-items: center; gap: var(--checkbox-gap); color: var(--checkbox-text-default); cursor: pointer; }
+.ds-checkbox:has(input:disabled) { cursor: not-allowed; }
+.ds-checkbox__box { position: relative; flex: none; width: var(--size-size-24); height: var(--size-size-24); }
+.ds-checkbox input { appearance: none; position: absolute; inset: var(--size-size-0); width: 100%; height: 100%; margin: var(--size-size-0); cursor: inherit; }
+.ds-checkbox input:is(:focus-visible, [data-state='Focused']) { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-2); border-radius: var(--focus-radius); }
+.ds-checkbox__blank, .ds-checkbox__fill { position: absolute; inset: var(--size-size-0); display: flex; pointer-events: none; color: var(--checkbox-unselected-icon-default); }
+.ds-checkbox__fill { color: var(--checkbox-selected-icon-default); }
+.ds-checkbox input:not(:checked) ~ .ds-checkbox__fill, .ds-checkbox input:checked ~ .ds-checkbox__blank { display: none; }
+.ds-checkbox:hover input ~ .ds-checkbox__blank, .ds-checkbox input:is([data-state='Hovered'], :focus-visible, [data-state='Focused']) ~ .ds-checkbox__blank { color: var(--checkbox-unselected-icon-hover); }
+.ds-checkbox:hover input ~ .ds-checkbox__fill, .ds-checkbox input:is([data-state='Hovered'], :focus-visible, [data-state='Focused']) ~ .ds-checkbox__fill { color: var(--checkbox-selected-icon-hover); }
+.ds-checkbox input:disabled ~ .ds-checkbox__blank { color: var(--checkbox-unselected-icon-disabled); }
+.ds-checkbox input:disabled ~ .ds-checkbox__fill { color: var(--checkbox-selected-icon-disabled); }
+.ds-checkbox__box:has(input:disabled:not(:checked))::before { content: ''; position: absolute; inset: var(--size-size-4); background: var(--checkbox-unselected-surface-disabled); }
+/* En contraste forzado el sistema borra los fondos, y el dibujo del icono es un fondo. */
+@media (forced-colors: active) { .ds-checkbox__box .ds-icon { forced-color-adjust: none; background: CanvasText; } }
 
 /* Modal */
 .ds-modal { width: calc(var(--size-size-100) * 5); max-width: 100%; padding: var(--modal-padding); border: 0; border-radius: var(--modal-radius); background: var(--modal-surface); color: var(--modal-text-description); box-shadow: var(--shadow); }
