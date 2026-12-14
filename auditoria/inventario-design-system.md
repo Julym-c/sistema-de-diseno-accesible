@@ -465,6 +465,24 @@ Creadas con la skill `crear-componente-figma`. Ámbitos concretos en lugar de `A
 | `Select/scrollbar/radius` | FLOAT | `12` | `Size/Size/12` |
 | `Select/scrollbar/width` | FLOAT | `8` | `Size/Size/8` |
 
+### Modal (11) · añadidas el 14 de diciembre de 2026
+
+Creadas al tokenizar el set `Modal` con la skill `crear-componente-figma`. Ámbitos concretos. Pendientes de sincronizar con `src/tokens/figma-tokens.json`.
+
+| Nombre | Tipo | Valor resuelto | Referencia a primitiva |
+|---|---|---|---|
+| `Modal/surface` | COLOR | `#ffffff` | `Brand/Light gray/0` |
+| `Modal/text/title` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
+| `Modal/text/description` | COLOR | `#5c5e5e` | `Brand/Dark gray/600` |
+| `Modal/icon/error` | COLOR | `#dd3225` | `Alerts/Error/600` |
+| `Modal/icon/success` | COLOR | `#079453` | `Alerts/Success/600` |
+| `Modal/padding` | FLOAT | `24` | `Size/Size/24` |
+| `Modal/gap` | FLOAT | `24` | `Size/Size/24` |
+| `Modal/radius` | FLOAT | `12` | `Size/Size/12` |
+| `Modal/text-gap` | FLOAT | `8` | `Size/Size/8` |
+| `Modal/actions-gap` | FLOAT | `16` | `Size/Size/16` |
+| `Modal/fields-gap` | FLOAT | `16` | `Size/Size/16` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -704,7 +722,7 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 ### `Modal`
 
 - **Tipo:** conjunto de variantes
-- **Ubicación:** Suelto en la página · nodo [2199:1919](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2199-1919)
+- **Ubicación:** En su ficha, columna `Documentation` · nodo [2199:1919](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2199-1919) · ficha en la sección `Modal` ([2405:5491](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2405-5491))
 - **Propiedades:** 
   - `Tittle:TEXT · por defecto: No se encuentra disponibilidad`
   - `Description:TEXT · por defecto: En este momento no se encuentra atención disponible para Acceso directo con Dermatólogo en Medellín en la sede Ips Sura los Molinos. ↵  ↵ Lo invitamos a consultar nuevamente o si prefiere comunicarse a la línea de atención gratuita nacional 01 8000 519519 de Lunes a Viernes de 7:00 am a 8:00pm y Sábados de 7:00 am a 12:00 pm.`
@@ -712,6 +730,7 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
   - `Show Primary:BOOLEAN · por defecto: true`
   - `Property 1:VARIANT[Filter,No,Yes] · por defecto: No`
 - **Variantes (3):** `Property 1=No (500x424)`, `Property 1=Filter (500x433)`, `Property 1=Yes (500x444)`
+- **Tokenizado (14 de diciembre de 2026):** las capas propias usan `Modal/*` (ver apartado 3); en `Yes`, el espacio icono–título pasó de 4 a 8 y la variante mide 500x448. La propiedad de variante hoy se llama `Type` y la de título `Title`. Las listas de variables de abajo son de la auditoría original.
 - **Variables semánticas:** Button: icon-gap, padding-x, padding-y, radius · Button/ghost: text/default · Button/primary: background/default, text/default · TextFields: Placeholder-gap, icon-gap, input-radius, padding-placeholder, padding-x, padding-y · TextFields/Stroke: default · TextFields/surface: default · TextFields/border: fill · TextFields/placeholder: active · TextFields/text: active, helper · TextFields/icon: active
 - **Primitivas aplicadas directamente:** `Size/Size/24`, `Size/Size/12`, `Brand/Light gray/0`, `Brand/Blue  SURA/600`, `Size/Size/8`, `Alerts/Error/600`, `Brand/Dark gray/700`, `Size/Size/20`, `Font/Weight/Bold`, `Font/Family/Family`, `Brand/Dark gray/600`, `Size/Size/16`, `Font/Weight/Medium`, `Size/Size/18`, `Size/Size/0`, `Size/Size/14`, `Size/Size/4`, `Alerts/Success/600`
 - **Estilos de texto:** `Headings/H - 20 Bold`, `Paragraphs/P - 16`, `Paragraphs/P - 18`, `Paragraphs/P - 14`

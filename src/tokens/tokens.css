@@ -325,6 +325,17 @@
   --select-scrollbar-color: var(--brand-light-gray-500);
   --select-scrollbar-radius: var(--size-size-12);
   --select-scrollbar-width: var(--size-size-8);
+  --modal-surface: var(--brand-light-gray-0);
+  --modal-text-title: var(--brand-dark-gray-700);
+  --modal-text-description: var(--brand-dark-gray-600);
+  --modal-icon-error: var(--alerts-error-600);
+  --modal-icon-success: var(--alerts-success-600);
+  --modal-padding: var(--size-size-24);
+  --modal-gap: var(--size-size-24);
+  --modal-radius: var(--size-size-12);
+  --modal-text-gap: var(--size-size-8);
+  --modal-actions-gap: var(--size-size-16);
+  --modal-fields-gap: var(--size-size-16);
   --shadow: 2px 2px 4px #00000040;
   --shadow-number: 0px 2px 6px #0000004d;
   --shadow-list: 0px 4px 8px #00000040, 0px 1px 3px #00000040;

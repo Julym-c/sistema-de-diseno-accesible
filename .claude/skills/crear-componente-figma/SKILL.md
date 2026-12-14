@@ -1,6 +1,6 @@
 ---
 name: crear-componente-figma
-description: Receta para crear una componente nueva en la Librería de Figma del Design System (archivo 56LUi2QUIC0NhGhR6J2ZuZ) con su ficha de documentación completa (anatomía, estructura, guía de accesibilidad, variantes con tokens por estado y component set). Úsala cuando July pida crear, añadir o dibujar una componente nueva en Figma, una ficha de componente o una nueva familia en Librería. Es la única skill autorizada a escribir en Figma y siempre pide confirmación antes de hacerlo. No sirve para pasar componentes a código (eso es la skill componente-figma-a-codigo).
+description: Receta para crear una componente nueva en la Librería de Figma del Design System (archivo 56LUi2QUIC0NhGhR6J2ZuZ), o tokenizar una ya dibujada con colores, estilos o medidas sin token, con su ficha de documentación completa (anatomía, estructura, guía de accesibilidad, variantes con tokens por estado y component set). Úsala cuando July pida crear, añadir o dibujar una componente en Figma, tokenizar o pasar a variables una componente existente, hacer una ficha de componente o una nueva familia en Librería. Es la única skill autorizada a escribir en Figma y siempre pide confirmación antes de hacerlo. No sirve para pasar componentes a código (eso es la skill componente-figma-a-codigo).
 ---
 
 # Crear una componente nueva en Figma
@@ -14,7 +14,7 @@ Responde siempre en español. Los nombres de Figma (variables, estilos, propieda
 `AGENTS.md` dice «no modifiques Figma». Esta skill es la **única excepción** y solo cuando July lo pide en el chat. Aun así:
 
 - No escribas nada hasta que July apruebe el brief y el plan de tokens (fase 2).
-- Nunca modifiques componentes, variables ni fichas existentes. Solo añades: variables nuevas, un component set nuevo y su sección.
+- Nunca modifiques componentes, variables ni fichas existentes. Solo añades: variables nuevas, un component set nuevo y su sección. Única excepción: al **tokenizar** una componente que July nombre, y tras aprobar la tabla, puedes cambiar sus enlaces a variables y estilos, y nada más.
 - Si el inventario (`auditoria/inventario-design-system.md`), Figma y el código no coinciden, **para y pregunta**.
 
 ## Herramientas
@@ -39,6 +39,8 @@ Lee antes de construir:
 | `references/auxiliares.md` | Componentes de documentación (`Table`, `Info`, `Number`, `Attribute`) y piezas que se clonan |
 
 ## Flujo
+
+**Si la componente ya está dibujada** y hay que pasarla a tokens, sigue `references/tokenizar-existente.md` (usa `scripts/diagnosticar.js` y `scripts/enlazar.js`) en vez de las fases 1 a 3. Las fases de abajo son para una componente nueva.
 
 ### Fase 0 · Preflight (solo lectura)
 

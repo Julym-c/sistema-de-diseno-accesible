@@ -149,23 +149,23 @@
 .ds-checkbox input:hover { accent-color: var(--brand-blue-sura-800); }
 
 /* Modal */
-.ds-modal { width: calc(var(--size-size-100) * 5); max-width: 100%; padding: var(--size-size-24); border: 0; border-radius: var(--size-size-12); background: var(--brand-light-gray-0); color: var(--brand-dark-gray-600); box-shadow: var(--shadow); }
-.ds-modal[open] { display: flex; flex-direction: column; gap: var(--size-size-24); }
+.ds-modal { width: calc(var(--size-size-100) * 5); max-width: 100%; padding: var(--modal-padding); border: 0; border-radius: var(--modal-radius); background: var(--modal-surface); color: var(--modal-text-description); box-shadow: var(--shadow); }
+.ds-modal[open] { display: flex; flex-direction: column; gap: var(--modal-gap); }
 .ds-modal__close { display: flex; justify-content: flex-end; }
 .ds-modal__close .ds-icon-button { color: var(--brand-blue-sura-600); }
-.ds-modal__text, .ds-modal__heading { display: flex; flex-direction: column; gap: var(--size-size-8); }
+.ds-modal__text, .ds-modal__heading { display: flex; flex-direction: column; gap: var(--modal-text-gap); }
 .ds-modal__heading { align-items: center; text-align: center; }
 .ds-modal__status .ds-icon { display: block; width: var(--size-size-40); height: var(--size-size-40); }
-.ds-modal__status--error { color: var(--alerts-error-600); }
-.ds-modal__status--success { color: var(--alerts-success-600); }
-.ds-modal__title { color: var(--brand-dark-gray-700); margin: var(--size-size-0); }
+.ds-modal__status--error { color: var(--modal-icon-error); }
+.ds-modal__status--success { color: var(--modal-icon-success); }
+.ds-modal__title { color: var(--modal-text-title); margin: var(--size-size-0); }
 .ds-modal__body :is(p, ul) { margin: var(--size-size-0); }
 .ds-modal__body ul { padding-left: var(--size-size-24); }
 .ds-modal__body p + :is(p, ul), .ds-modal__body ul + p { margin-top: var(--size-size-24); }
 .ds-modal__body p:first-child + ul { margin-top: var(--size-size-0); }
 .ds-modal__body strong { font-weight: var(--font-weight-bold); }
-.ds-modal__fields { display: flex; flex-direction: column; gap: var(--size-size-16); }
-.ds-modal__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--size-size-16); }
+.ds-modal__fields { display: flex; flex-direction: column; gap: var(--modal-fields-gap); }
+.ds-modal__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--modal-actions-gap); }
 
 /* Tarjetas */
 .ds-card { display: flex; align-items: center; gap: var(--size-size-12); width: calc(var(--size-size-100) * 3.1); max-width: 100%; padding: var(--size-size-16); border: var(--size-size-1) solid var(--brand-dark-gray-500); border-radius: var(--size-size-12); background: var(--brand-light-gray-0); color: var(--brand-dark-gray-700); text-decoration: none; }

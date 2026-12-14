@@ -68,7 +68,7 @@ for (const v of set.children) {
   const recorrer = n => { nodos.push(n); if ('children' in n && (n === v || n.type !== 'INSTANCE')) n.children.forEach(recorrer); };
   recorrer(v);
   for (const n of nodos) {
-    if (n.type === 'INSTANCE') continue;
+    if (n.type === 'INSTANCE' || n.isMask) continue;
     const r = n === v ? v.name : v.name + ' > ' + ruta(n, v);
     if (n.effects && n.effects.some(e => e.visible !== false) && !n.effectStyleId) problemas.push(`${r}: efecto sin estilo`);
     if (Array.isArray(n.fills) && n.fills.some(f => f.type === 'SOLID' && f.visible !== false) && !bv(n, 'fills') && n.type !== 'COMPONENT_SET')
