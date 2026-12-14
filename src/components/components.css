@@ -17,6 +17,16 @@
 .ds-icon--missing { background: none; border: var(--size-size-1) dashed currentColor; }
 
 .ds-icon--original { background: none; }
+/* En contraste forzado el sistema borra los fondos, y el dibujo del icono es un fondo: se pinta con el color del texto que lo rodea. */
+@media (forced-colors: active) {
+  .ds-icon:not(.ds-icon--missing, .ds-icon--original) { forced-color-adjust: none; background: CanvasText; }
+  @supports (forced-color-adjust: preserve-parent-color) {
+    .ds-icon:not(.ds-icon--missing, .ds-icon--original) { forced-color-adjust: preserve-parent-color; background: currentColor; }
+  }
+  /* Por encima de los colores propios de un icono (cards): manda el del tema del sistema. */
+  :root .ds-icon:not(.ds-icon--original) { color: inherit; }
+  :disabled .ds-icon:not(.ds-icon--missing, .ds-icon--original), .ds-icon-button:disabled .ds-icon, .ds-checkbox input:disabled ~ span .ds-icon { forced-color-adjust: none; background: GrayText; }
+}
 .ds-logo { display: block; width: calc(var(--size-size-100) * 2); max-width: 100%; height: auto; }
 
 /* Botones */
@@ -157,8 +167,6 @@
 .ds-checkbox input:disabled ~ .ds-checkbox__blank { color: var(--checkbox-unselected-icon-disabled); }
 .ds-checkbox input:disabled ~ .ds-checkbox__fill { color: var(--checkbox-selected-icon-disabled); }
 .ds-checkbox__box:has(input:disabled:not(:checked))::before { content: ''; position: absolute; inset: var(--size-size-4); background: var(--checkbox-unselected-surface-disabled); }
-/* En contraste forzado el sistema borra los fondos, y el dibujo del icono es un fondo. */
-@media (forced-colors: active) { .ds-checkbox__box .ds-icon { forced-color-adjust: none; background: CanvasText; } }
 
 /* Modal */
 .ds-modal { width: calc(var(--size-size-100) * 5); max-width: 100%; padding: var(--modal-padding); border: 0; border-radius: var(--modal-radius); background: var(--modal-surface); color: var(--modal-text-description); box-shadow: var(--shadow); }
