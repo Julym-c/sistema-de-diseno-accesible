@@ -43,5 +43,5 @@ Presentar las dos y que July elija. Si se elige el nativo, documentar en la stor
 
 ## Pruebas
 
-- Automáticas: addon de a11y en cada story; `play` para cada comportamiento del patrón APG (ver `pruebas-apg.md`).
-- A mano, en cada componente nueva: solo teclado, zoom 200 % y 400 %, y lector de pantalla (NVDA en Windows). Anotar el resultado en `memory.md`.
+- Automáticas: addon de a11y en cada story; `play` para cada comportamiento del patrón APG (ver `pruebas-apg.md`); lector de pantalla simulado con `esperarFoco`, `esperarAviso` y `esperarLectura` (ver `pruebas-lector.md`).
+- A mano, en cada componente nueva: solo teclado, zoom 200 % y 400 %, y lector de pantalla real (NVDA en Windows; la simulación no lo sustituye). Anotar el resultado en `memory.md`.

@@ -9,7 +9,7 @@ Cada componente interactiva tiene pruebas `play` que recorren su patrón de la [
 - Cada paso termina comprobando algo con `expect`: foco, `aria-*`, texto visible o llamada a un `fn()`.
 - Se llega a la componente con `userEvent.tab()`, como una persona con teclado, no con `element.focus()`.
 - Las pruebas largas van en una story propia `Teclado · …`, para no ensuciar las de variantes y estados.
-- **Lector de pantalla (simulado):** el panel *Lector de pantalla* de Storybook (`.storybook/lector/`) apunta solo, en toda story, lo que se oiría: la frase de cada elemento al recibir el foco, los avisos de regiones en vivo y la lectura de arriba abajo. Para fijar lo que importa usa `esperarFoco`, `esperarAviso` y `esperarLectura` de `src/components/pruebas.ts`, dentro del `step()` donde ocurre. Es una simulación: no sustituye a NVDA, JAWS ni VoiceOver.
+- **Lector de pantalla (simulado):** el panel *Lector de pantalla* de Storybook (`.storybook/lector/`) apunta solo, en toda story, lo que se oiría: la frase de cada elemento al recibir el foco, los avisos de regiones en vivo y la lectura de arriba abajo. Para fijar lo que importa usa `esperarFoco`, `esperarAviso` y `esperarLectura` de `src/components/pruebas.ts`, dentro del `step()` donde ocurre. Es una simulación: no sustituye a NVDA, JAWS ni VoiceOver. Qué debe oírse en cada patrón y las buenas prácticas: `references/pruebas-lector.md`.
 
 ```tsx
 export const Teclado = meta.story({
