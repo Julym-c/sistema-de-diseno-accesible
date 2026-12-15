@@ -13,6 +13,30 @@ const ruta = new URL('../../../../src/tokens/figma-tokens.json', import.meta.url
 const actual = JSON.parse(readFileSync(ruta, 'utf8'));
 
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// Modo huella (leer-tokens.js con MODO = 'huella'): compara una huella por grupo, sin leer todo.
+if (figma.modo === 'huella') {
+  const huella = (items) => {
+    const s = JSON.stringify([...items].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)));
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(16).padStart(8, '0');
+  };
+  const enCodigo = { ...actual.collections };
+  for (const k of ['textStyles', 'effectStyles', 'paintStyles', 'gridStyles']) enCodigo[k] = actual[k] || [];
+  const distintos = [];
+  for (const g of new Set([...Object.keys(figma.huellas), ...Object.keys(enCodigo)])) {
+    const f = figma.huellas[g], c = enCodigo[g];
+    if (!f || !c) distintos.push(`${g}: ${f ? 'solo en Figma' : 'solo en código'}`);
+    else if (f.n !== c.length || f.h !== huella(c)) distintos.push(`${g}: Figma ${f.n} · código ${c.length}`);
+  }
+  if (figma.avisos?.length) { console.log('Avisos de la lectura:'); figma.avisos.forEach(a => console.log('  ' + a)); }
+  if (!distintos.length) { console.log(`Sin diferencias: ${Object.keys(figma.huellas).length} grupos idénticos a figma-tokens.json. Fase 1 terminada.`); process.exit(0); }
+  console.log('Grupos que difieren (lee solo estos con leer-tokens.js, MODO = \'completo\', SOLO = [...]):');
+  distintos.forEach(d => console.log('  ' + d));
+  process.exit(1);
+}
+
 const informe = { nuevas: [], cambiadas: [], soloEnCodigo: [] };
 const comparar = (etiqueta, enFigma, enCodigo) => {
   const mapa = new Map(enCodigo.map(x => [x.name, x]));
@@ -26,9 +50,11 @@ const comparar = (etiqueta, enFigma, enCodigo) => {
   }
   for (const c of enCodigo) if (!vistos.has(c.name)) informe.soloEnCodigo.push({ etiqueta, name: c.name });
 };
-for (const col of new Set([...Object.keys(figma.collections), ...Object.keys(actual.collections)]))
-  comparar(col, figma.collections[col] || [], actual.collections[col] || []);
-for (const k of ['textStyles', 'effectStyles', 'paintStyles', 'gridStyles']) comparar(k, figma[k] || [], actual[k] || []);
+// Lectura parcial (SOLO = [...]): solo se comparan los grupos leídos.
+const cols = figma.parcial ? Object.keys(figma.collections) : [...new Set([...Object.keys(figma.collections), ...Object.keys(actual.collections)])];
+for (const col of cols) comparar(col, figma.collections[col] || [], actual.collections[col] || []);
+for (const k of ['textStyles', 'effectStyles', 'paintStyles', 'gridStyles'])
+  if (!figma.parcial || figma.soloGrupos?.includes(k)) comparar(k, figma[k] || [], actual[k] || []);
 
 const linea = x => `  [${x.etiqueta}] ${x.name}`;
 console.log(`Nuevas en Figma (${informe.nuevas.length}):`); informe.nuevas.forEach(x => console.log(linea(x), JSON.stringify(x.alias ?? x.value ?? x.layers ?? '')));
