@@ -3,7 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { Select } from '.';
 import type { VisualState } from '.';
 import { a11y, States } from './docs';
-import { recorrerConTab } from './pruebas';
+import { esperarFoco, recorrerConTab } from './pruebas';
 
 const documentos = [
   { value: 'cc', label: 'Cédula de ciudadanía' },
@@ -226,6 +226,7 @@ export const TecladoLetras = meta.story({
     await step('Tab elige la opción activa y pasa al siguiente control', async () => {
       await userEvent.tab();
       await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus();
+      await esperarFoco('button, Continuar');
       await expect(campo).toHaveTextContent('Registro civil');
       await expect(args.onChange).toHaveBeenCalledTimes(1);
     });

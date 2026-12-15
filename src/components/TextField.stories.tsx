@@ -2,6 +2,7 @@ import preview from '../../.storybook/preview';
 import { expect, waitFor } from 'storybook/test';
 import { TextField } from '.';
 import { a11y } from './docs';
+import { esperarFoco } from './pruebas';
 
 const meta = preview.meta({
   title: 'Componentes/Formularios/Text fields',
@@ -73,6 +74,8 @@ export const ErrorState = meta.story({
     await step('Tab llega al campo para corregirlo', async () => {
       await userEvent.tab();
       await expect(input).toHaveFocus();
+      // Lector: nombre, valor, ayuda y estado inválido, como los oiría una persona.
+      await esperarFoco('textbox, abc, Ingresa solo números, invalid, required');
     });
   },
 });

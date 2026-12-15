@@ -9,7 +9,8 @@ export default defineMain({
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs"
+    "@storybook/addon-docs",
+    "./lector/preset.ts"
   ],
   "framework": "@storybook/react-vite"
 });
