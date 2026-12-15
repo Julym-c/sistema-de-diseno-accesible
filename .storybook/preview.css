@@ -24,6 +24,9 @@
 .sb-page--center .sb-states > div > figure > figcaption { text-align: center; }
 .sb-page--center .sb-states > div { justify-content: center; }
 
+/* Todos los ejemplos de las páginas Docs: aire alrededor (16px). */
+.sb-docs-frame { box-sizing: border-box; padding: var(--size-size-16); }
+
 .sbdocs.sbdocs-wrapper { padding-inline: var(--desktop-margin); }
 .sbdocs.sbdocs-content { max-width: calc(var(--size-size-100) * 12); }
 

@@ -34,15 +34,18 @@ Segundo paso después de `crear-componente-figma`: esa skill escribe en Figma y 
 
 1. `figma_get_status`: archivo `56LUi2QUIC0NhGhR6J2ZuZ` abierto.
    - En una carpeta de trabajo nueva (worktree): si `node_modules` está vacío, `npm ci`; la fuente FS Joey no está en Git, copia `src/assets/fonts/` de la carpeta principal para que la comparación visual sea real.
-2. Ejecutar `leer-ficha.js` sobre la sección de la componente y leer el brief si existe. Apuntar: propiedades y variantes, estados, anatomía, tokens por estado (tablas de la columna 2) y guía de accesibilidad.
+2. Ejecutar `.claude/skills/crear-componente-figma/scripts/leer-ficha.js` (con `figma_execute`, cambiando `SECCION` y `DETALLE`) sobre la sección de la componente y leer el brief si existe. Apuntar: propiedades y variantes, estados, anatomía, tokens por estado (tablas de la columna 2) y guía de accesibilidad.
 3. Invocar `/component-docs`: qué componentes ya hay y cuáles reutiliza la nueva (Select reutiliza el campo de `TextField` y las opciones de `ListBox`).
 
 ### 1 · Sincronizar tokens
 
-1. Ejecutar `scripts/leer-tokens.js` con `figma_execute` (timeout 60000). Guardar el `result` en un JSON del scratchpad.
-2. `node .claude/skills/componente-figma-a-codigo/scripts/comparar-tokens.mjs <lectura.json>`: lista nuevas, distintas y solo en código, más los avisos de la lectura.
-3. **Parada** si hay variables distintas o solo en código, o nuevas que no son de esta componente: mostrar la lista y consultar. Las de la componente (las del plan de tokens del brief) se añaden con `--escribir`, que solo añade, nunca cambia ni borra.
-4. `npm run tokens` y `npm run tokens -- --check`.
+Dos pasos cortos, sin copiar a mano decenas de KB:
+
+1. **Huella.** Ejecutar `scripts/leer-tokens.js` con `figma_execute` tal cual (`MODO = 'huella'`, timeout 60000): devuelve ~1 KB, una huella por colección y por tipo de estilo. Guardar el `result` en un JSON del scratchpad y ejecutar `node .claude/skills/componente-figma-a-codigo/scripts/comparar-tokens.mjs <huella.json>`.
+   - **«Sin diferencias»**: la fase 1 termina aquí. No hay que leer nada más.
+2. **Solo si difiere**: el script dice qué grupos. Ejecutar `leer-tokens.js` con `MODO = 'completo'` y `SOLO = ['<grupo>', …]` (solo los que difieren; `null` lee todo), guardar el `result` y volver a ejecutar `comparar-tokens.mjs <lectura.json>`: lista nuevas, distintas y solo en código, más los avisos de la lectura.
+   - **Parada** si hay variables distintas o solo en código, o nuevas que no son de esta componente: mostrar la lista y consultar. Las de la componente (las del plan de tokens del brief) se añaden con `--escribir`, que solo añade, nunca cambia ni borra.
+3. Tras añadir: `npm run tokens` y `npm run tokens -- --check`.
 
 Ver `references/mapeo.md` para formatos que el generador aún no admite (estilos con varias sombras).
 
@@ -87,5 +90,5 @@ Las pruebas de interacción siguen `references/pruebas-apg.md`: todas las filas 
 
 | Script | Dónde se ejecuta | Qué hace |
 |---|---|---|
-| `scripts/leer-tokens.js` | `figma_execute` (solo lectura) | Variables y estilos locales en el formato de `figma-tokens.json`, con avisos (modos, alias externos, nombres repetidos) |
-| `scripts/comparar-tokens.mjs` | Node, en la raíz del proyecto | Diferencia con `figma-tokens.json`; con `--escribir` añade solo lo nuevo |
+| `scripts/leer-tokens.js` | `figma_execute` (solo lectura) | `MODO = 'huella'`: una huella por grupo (~1 KB). `MODO = 'completo'`: variables y estilos en el formato de `figma-tokens.json` (con `SOLO`, solo los grupos que difieren), con avisos (modos, alias externos, nombres repetidos) |
+| `scripts/comparar-tokens.mjs` | Node, en la raíz del proyecto | Con una huella: dice si algo difiere y dónde. Con una lectura completa: diferencia con `figma-tokens.json`; con `--escribir` añade solo lo nuevo |
