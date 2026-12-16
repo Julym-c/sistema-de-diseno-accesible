@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { textClass } from '../tokens/names.js';
 import type { VisualState } from '.';
+import './docs.css';
 
 export const VARIANTS = ['primary', 'secondary', 'outline', 'ghost'] as const;
 
@@ -27,15 +28,16 @@ export function a11y(d: { figma: string; uso: string; teclado: string; lector: s
 type State = { name: string; force?: VisualState; disabled?: boolean };
 const STATES: State[] = [{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }, { name: 'Pressed', force: 'Pressed' }, { name: 'Disabled', disabled: true }];
 
-export function States({ title, render, states = STATES }: { title: string; render: (s: State) => ReactNode; states?: State[] }) {
+/** Un estado por tarjeta. `ancho` es el de la tarjeta, en múltiplos de `Size/100`. */
+export function States({ title, render, states = STATES, ancho = 1.6 }: { title: string; render: (s: State) => ReactNode; states?: State[]; ancho?: number }) {
   return (
-    <section className="sb-states" style={{ marginBottom: 'var(--size-size-24)' }}>
+    <section className="sb-states" style={{ '--_ancho': ancho } as React.CSSProperties}>
       <h3 className={textClass('Headings/H - 18')}>{title}</h3>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--size-size-24)', alignItems: 'flex-start' }}>
+      <div className="sb-states__grid">
         {states.map((s) => (
-          <figure key={s.name} style={{ margin: 0 }}>
-            {render(s)}
-            <figcaption className={textClass('Paragraphs/P - 14')} style={{ marginTop: 'var(--size-size-8)' }}>{s.name}</figcaption>
+          <figure key={s.name} className="sb-states__card">
+            <div className="sb-states__stage">{render(s)}</div>
+            <figcaption className={`sb-states__name ${textClass('Paragraphs/P - 14')}`}>{s.name}</figcaption>
           </figure>
         ))}
       </div>

@@ -46,7 +46,7 @@ export const Default = meta.story({
 });
 export const Estados = meta.story({
   render: () => (
-    <States title="Link" states={[{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }, { name: 'Pressed', force: 'Pressed' }, { name: 'Visited', force: 'Visited' }, { name: 'Disabled', disabled: true }]}
+    <States title="Link" ancho={2.4} states={[{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }, { name: 'Pressed', force: 'Pressed' }, { name: 'Visited', force: 'Visited' }, { name: 'Disabled', disabled: true }]}
       render={(s) => <Link href="#destino" data-state={s.force} disabled={s.disabled}>Recuperar contraseña</Link>} />
   ),
   play: async ({ canvas, userEvent, step }) => {

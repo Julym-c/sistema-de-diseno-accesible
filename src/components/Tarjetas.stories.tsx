@@ -24,7 +24,7 @@ const meta = preview.meta({
 
 export const Cards = meta.story({
   name: 'Card',
-  render: ({ text }) => <States title="Card" states={[{ name: 'Default' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }]} render={(s) => <Card href="#citas" onClick={onCard} data-state={s.force} text={text} />} />,
+  render: ({ text }) => <States title="Card" ancho={2.8} states={[{ name: 'Default' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }]} render={(s) => <Card href="#citas" onClick={onCard} data-state={s.force} text={text} />} />,
   play: async ({ canvas, userEvent, step }) => {
     onCard.mockClear();
     const cards = canvas.getAllByRole('link', { name: 'Solicitud y cancelación citas médico general' });
