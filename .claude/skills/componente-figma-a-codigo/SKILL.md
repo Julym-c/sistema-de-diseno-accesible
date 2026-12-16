@@ -91,7 +91,18 @@ Las pruebas de interacción siguen `references/pruebas-apg.md`: todas las filas 
 3. **Lector de pantalla.** Abrir cada story en el panel *Lector de pantalla* y revisar: ninguna frase dice «(sin frase…)»; el nombre sale de la etiqueta y no se repite; lo decorativo no aparece; los avisos llevan la prioridad prevista; el orden de lectura es el del diseño. Todas las filas de la tabla del plan tienen su aserción o están anotadas como manual.
 4. Comparación visual: captura de la story (preview de Storybook, `.claude/launch.json` → `storybook`) junto a la ficha de Figma (`figma_capture_screenshot`). Corregir diferencias o consultarlas.
 
-### 6 · Cerrar
+### 6 · Auditoría independiente
+
+Quien construye no decide que cumple. Cuando la fase 5 está en verde:
+
+1. Encender Storybook (`.claude/launch.json` → `storybook`, puerto 6006).
+2. Lanzar el subagente `auditor-accesibilidad` (`.claude/agents/`) como **agente nuevo, nunca `fork`**. El mensaje lleva **solo** el nombre de la componente, sus archivos y sus stories: ni resumen de lo hecho, ni decisiones, ni resultados de las pruebas, ni qué se espera que encuentre.
+3. Mostrar a July el informe **tal cual**, sin quitar ni suavizar hallazgos. July decide qué se corrige. El auditor no corrige nada.
+4. Si se corrige algo, repetir la fase 5 y auditar otra vez con **otro agente nuevo**, sin pasarle el informe anterior.
+
+La componente no se da por terminada con hallazgos bloqueantes abiertos. Si la herramienta en uso no tiene subagentes o no encuentra `auditor-accesibilidad`, decirle a July que la auditoría queda pendiente; no la hace el propio constructor.
+
+### 7 · Cerrar
 
 - `memory.md`: lo hecho, decisiones y avisos (`a11y: todo` si queda alguno, con motivo), y la prueba manual con NVDA como **pendiente** de la componente (lo que no cubre la simulación, según `references/pruebas-lector.md`).
 - Inventario solo si cambió algo de Figma.
