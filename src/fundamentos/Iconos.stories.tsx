@@ -2,79 +2,118 @@ import preview from '../../.storybook/preview';
 import { expect, waitFor } from 'storybook/test';
 import { Icon, Logo } from '../components';
 import { textClass } from '../tokens/names.js';
-import { Page } from './comunes';
+import { Page, Section } from './comunes';
+import { accesibilidad, ejemplo, familias, intro, logo, tamanos } from './descripciones-iconos';
 
-const UI = ['Arrow Up', 'Arrow down', 'Arrow right', 'Arrow left', 'Warning', 'Drop down', 'Drop up', 'Profile', 'Check', 'Visibility', 'Visibility_off', 'Calendar', 'Clock', 'Close', 'Add', 'arrow_right_alt', 'Checkbox blank', 'Checkbox fill'];
-const MODAL = ['cancel', 'check_circle'];
-const SURA = ['Medico', 'Profile', 'Maletin', 'IPS', 'Calendar', 'Calendar Check', 'Library', 'Credit', 'List'];
+const bold = textClass('Paragraphs/P - 16 Bold');
+const h20 = textClass('Headings/H - 20 Bold');
 
-function Gallery({ names, prefix = '' }: { names: string[]; prefix?: string }) {
+function IconosYLogo() {
   return (
-    <ul className={textClass('Paragraphs/P - 14')} style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--size-size-24)', listStyle: 'none', padding: 0, color: 'var(--brand-blue-sura-600)' }}>
-      {names.map((n) => (
-        <li key={n} style={{ width: 'var(--size-size-100)', textAlign: 'center' }}>
-          <Icon name={prefix + n} />
-          <div style={{ color: 'var(--brand-dark-gray-950)' }}>{n}</div>
-        </li>
-      ))}
-    </ul>
+    <Page title="Iconos y logo" intro={intro}>
+      {/* Puede desplazarse en horizontal con zoom: tiene que alcanzarse con el teclado. */}
+      <pre className="fx-code" tabIndex={0} role="group" aria-label="Ejemplo de código"><code>{ejemplo}</code></pre>
+      <ul className="fx-bullets">
+        <li><code>name</code> es el nombre de la variante en Figma. Los de Icons Sura llevan delante <code>Sura-</code>.</li>
+        <li>Toman el color del texto (<code>currentColor</code>), menos los de Icons Sura.</li>
+        <li>Son decorativos: el nombre accesible lo pone el botón o el enlace que los usa.</li>
+      </ul>
+
+      <Section title="Tamaños">
+        <ul className="fx-grid fx-list">
+          {tamanos.map(({ px, icono, uso }) => (
+            <li key={px} className="fx-card">
+              <div className={`fx-icon-stage fx-icon-stage--${px}`}><Icon name={icono} /></div>
+              <div className="fx-body">
+                <p className={`fx-name ${bold}`}>{px}px</p>
+                <p>{uso}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Catálogo">
+        {familias.map(({ titulo, figma, uso, prefijo, iconos }) => (
+          <div key={titulo} className="fx-icon-family">
+            <h4 className={h20}>{titulo} <span className="fx-tag">{iconos.length}</span></h4>
+            <p>{uso}</p>
+            <ul className="fx-icon-grid" aria-label={titulo} data-figma={figma}>
+              {iconos.map((nombre) => (
+                <li key={nombre} className="fx-icon-card">
+                  <Icon name={prefijo + nombre} />
+                  <span>{prefijo + nombre}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </Section>
+
+      <Section title="Logo" intro={logo.uso}>
+        <div className="fx-logo">
+          <Logo />
+          <code>{logo.codigo}</code>
+        </div>
+      </Section>
+
+      <Section title="Accesibilidad">
+        <ul className="fx-grid fx-list">
+          {accesibilidad.map(({ titulo, texto }) => (
+            <li key={titulo} className="fx-card">
+              <div className="fx-body">
+                <h4 className={`fx-name ${bold}`}>{titulo}</h4>
+                <p>{texto}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </Page>
   );
 }
 
 const meta = preview.meta({
   title: 'Fundamentos/Iconos y logo',
-  component: Gallery,
-  args: { names: UI },
-  // Mismo encabezado que las demás páginas de fundamentos.
-  decorators: [(Story, { name }) => <Page title={name} intro="Iconos y logo exportados de Figma."><Story /></Page>],
+  component: IconosYLogo,
   parameters: {
+    controls: { disable: true },
     docs: { description: { component: '`Icons`, `Icons Sura` y `Logo Sura`, exportados de Figma. Los iconos son decorativos: el nombre accesible lo pone el control que los usa. Los de `Icons` toman el color del texto.' } },
   },
 });
 
-export const Icons = meta.story({
-  play: async ({ canvasElement, step }) => {
-    await step('Todos los iconos están exportados', async () => {
+// Los archivos que hay en la carpeta: un SVG nuevo tiene que aparecer en el catálogo.
+const exportados = Object.keys(import.meta.glob('../assets/icons/*.svg'))
+  .map((ruta) => ruta.split('/').pop()!.replace('.svg', ''))
+  .filter((nombre) => nombre !== 'Logo Sura');
+
+export const Catalogo = meta.story({
+  name: 'Iconos y logo',
+  play: async ({ canvas, canvasElement, step }) => {
+    await step('El catálogo tiene todos los iconos exportados, cada uno con su nombre', async () => {
+      const enCatalogo = [...canvasElement.querySelectorAll('.fx-icon-card')].map((c) => c.textContent);
+      await expect([...enCatalogo].sort()).toEqual([...exportados].sort());
       await expect(canvasElement.querySelectorAll('.ds-icon--missing')).toHaveLength(0);
     });
-    await step('Son decorativos: el lector de pantalla no los anuncia', async () => {
+    await step('Los iconos son decorativos: el lector de pantalla no los anuncia', async () => {
       for (const icon of canvasElement.querySelectorAll('span.ds-icon')) await expect(icon).toHaveAttribute('aria-hidden', 'true');
-    });
-  },
-});
-export const IconsModal = meta.story({
-  name: 'Iconos de estado del modal',
-  args: { names: MODAL },
-  play: async ({ canvasElement, step }) => {
-    await step('Los dos iconos de estado están exportados', async () => {
-      await expect(canvasElement.querySelectorAll('.ds-icon--missing')).toHaveLength(0);
-    });
-    await step('Son decorativos: el título del modal dice lo que pasó', async () => {
-      for (const icon of canvasElement.querySelectorAll('span.ds-icon')) await expect(icon).toHaveAttribute('aria-hidden', 'true');
-    });
-  },
-});
-export const IconsSura = meta.story({
-  name: 'Icons Sura',
-  args: { names: SURA, prefix: 'Sura-' },
-  play: async ({ canvasElement, step }) => {
-    await step('Están todos los iconos de Icons Sura', async () => {
-      await expect(canvasElement.querySelectorAll('img.ds-icon')).toHaveLength(SURA.length);
-    });
-    await step('Tienen texto alternativo vacío porque son decorativos', async () => {
       for (const icon of canvasElement.querySelectorAll('img.ds-icon')) await expect(icon).toHaveAttribute('alt', '');
     });
-  },
-});
-export const LogoSura = meta.story({
-  name: 'Logo Sura',
-  render: () => <Logo />,
-  play: async ({ canvas, step }) => {
-    await step('El logo se anuncia como «SURA»', async () => {
-      await expect(canvas.getByRole('img', { name: 'SURA' })).toBeVisible();
+    await step('Cada familia es una lista con nombre', async () => {
+      for (const { titulo, iconos } of familias) {
+        await expect(canvas.getByRole('list', { name: titulo }).children).toHaveLength(iconos.length);
+      }
     });
-    await step('La imagen carga', async () => {
-      await waitFor(() => expect((canvas.getByRole('img', { name: 'SURA' }) as HTMLImageElement).naturalWidth).toBeGreaterThan(0));
+    await step('Los dos tamaños se dibujan a su medida', async () => {
+      for (const { px } of tamanos) {
+        const icon = canvasElement.querySelector(`.fx-icon-stage--${px} .ds-icon`)!;
+        await expect(getComputedStyle(icon).width).toBe(`${px}px`);
+      }
+    });
+    await step('El logo se anuncia como «SURA» y la imagen carga', async () => {
+      const img = canvas.getByRole('img', { name: 'SURA' }) as HTMLImageElement;
+      await expect(img).toBeVisible();
+      await waitFor(() => expect(img.naturalWidth).toBeGreaterThan(0));
     });
   },
 });
