@@ -54,6 +54,8 @@ Estado al 9 de diciembre de 2026. Las reglas permanentes están en `AGENTS.md`; 
 
 - `Tooltip` creado en Figma con la skill (16 de diciembre de 2026): sección `Tooltip` (`2444:12542`), set `2444:12552` (`Position` `Top` / `Bottom` / `Left` / `Right`, con punta hacia el campo), 8 variables `Tooltip/*` (356, sincronizadas). Para el valor largo del `Select`, que vuelve a una línea con puntos suspensivos (pedido por July). En código el mismo día: `Componentes/Contenedores/Tooltip`, conectado al `Select` (solo si el valor está cortado, `aria-hidden`, `Escape` lo cierra). Pendiente: probar a mano con NVDA, en celular y con zoom. En las tablas de tokens de una ficha, si todas las variantes usan los mismos tokens va una sola fila (pedido por July).
 
+- Subagente `verificador` (16 de diciembre de 2026): `.claude/agents/verificador.md` (Haiku; terminal y lectura). Corre `npm run check`, pruebas de stories, tipos y build y devuelve un resumen corto, para que los logs no llenen el contexto del agente principal. Es el paso 1 de la fase 5 de `componente-figma-a-codigo`; el auditor va después.
+
 ## Decisiones tomadas
 - «Agendar cita» (`Card agenda`) tiene aspecto de `Link` pero es un **botón**: abre `Modal` `Type=Yes` (July, 14 de diciembre de 2026). En código lleva `aria-haspopup="dialog"`; las stories usan `src/components/asignacion.tsx` para abrir el modal y devolver el foco.
 - `Link menu` `Dark` va sobre `Brand/Dark gray/800` (barra «EPS» de «Servicios a un clic»). July cambió en Figma `LinkMenu/dark/text/press` a `Brand/Blue SURA/300` para que cumpla contraste; sincronizado el 10 de diciembre de 2026.
