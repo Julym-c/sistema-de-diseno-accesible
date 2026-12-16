@@ -20,7 +20,7 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 - Fuente de verdad (Figma, páginas `-> Brief`, `Fundamentos` y `Librería`): https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/
 - Inventario revisado y aprobado: `auditoria/inventario-design-system.md`
-- Para crear una componente nueva en Figma, o tokenizar una que ya está dibujada sin tokens, usa la skill `/crear-componente-figma`: es la única excepción a «no modifiques Figma» y pide aprobación antes de escribir.
+- Para crear una componente nueva en Figma, tokenizar una que ya está dibujada sin tokens, o actualizar una ficha con algo que cambió en Storybook, usa la skill `/crear-componente-figma`: es la única excepción a «no modifiques Figma» y pide aprobación antes de escribir.
 - Para llevar una componente de Figma a código y Storybook, usa la skill `/componente-figma-a-codigo`: solo lee Figma, sincroniza los tokens y pide aprobación del plan antes de implementar.
 - Lector de pantalla simulado: el panel *Lector de pantalla* (`.storybook/lector/`, `@guidepup/virtual-screen-reader`) funciona solo en toda story con `play`; fija las frases clave con `esperarFoco`, `esperarAviso` y `esperarLectura` (`src/components/pruebas.ts`). No sustituye a NVDA, JAWS ni VoiceOver; `parameters.lectorPantalla: false` lo apaga.
 - Las pruebas de interacción (`play`) siguen la APG de la W3C: al crear o cambiar una componente interactiva, usa la tabla de su patrón en `.claude/skills/componente-figma-a-codigo/references/pruebas-apg.md`.

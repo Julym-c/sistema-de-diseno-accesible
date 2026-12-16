@@ -20,8 +20,23 @@
 .sb-page--center > * { max-width: 100%; }
 /* El calendario de citas necesita todo el ancho para sus siete días. */
 .sb-page--center > .ds-appointments { align-self: stretch; }
+/* Los estados ocupan el ancho disponible. */
+.sb-page--center > .sb-states,
+.sb-page--center > :has(> .sb-states) { align-self: stretch; }
 .sb-page--center .sb-states > h3 { text-align: center; }
-.sb-page--center .sb-states > div { justify-content: center; }
+
+/* El título de cada grupo de estados, con el mismo estilo que el título de Docs. */
+.sb-states.sb-states > h3 {
+  padding: var(--size-size-0);
+  border: 0;
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: var(--size-size-32);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.4;
+  color: #2e3438;
+}
+[data-mode='Dark'] .sb-states.sb-states > h3 { color: inherit; }
 
 /* Todos los ejemplos de las páginas Docs: aire alrededor (16px). */
 .sb-docs-frame { box-sizing: border-box; padding: var(--size-size-16); }
