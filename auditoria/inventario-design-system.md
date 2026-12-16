@@ -526,6 +526,19 @@ Creadas al tokenizar `Card`. Sincronizadas con `src/tokens/figma-tokens.json`.
 | `Card/gap` | FLOAT | `12` | `Size/Size/12` |
 | `Card/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
 
+### Tooltip (8) · añadidas el 16 de diciembre de 2026
+
+| Variable | Tipo | Valor | Alias |
+|---|---|---|---|
+| `Tooltip/surface` | COLOR | `#484949` | `Brand/Dark gray/800` |
+| `Tooltip/text` | COLOR | `#ffffff` | `Brand/Light gray/0` |
+| `Tooltip/radius` | FLOAT | `8` | `Size/Size/8` |
+| `Tooltip/padding-y` | FLOAT | `8` | `Size/Size/8` |
+| `Tooltip/padding-x` | FLOAT | `12` | `Size/Size/12` |
+| `Tooltip/gap` | FLOAT | `8` | `Size/Size/8` |
+| `Tooltip/arrow-width` | FLOAT | `12` | `Size/Size/12` |
+| `Tooltip/arrow-height` | FLOAT | `6` | `Size/Size/6` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -969,6 +982,16 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Composición:** 6 `List item` (`State=Enabled, Interaction=Default`, tipos de documento) + barra de desplazamiento (absoluta). 452x240, recorta contenido.
 - **Variables semánticas:** Select/list: surface, radius · Select/scrollbar: color, radius, width
 - **Estilos de efecto:** `Shadow List`
+
+### `Tooltip` · añadido el 16 de diciembre de 2026
+
+- **Tipo:** component set
+- **Ubicación:** Tooltip · nodo [2444:12552](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2444-12552) · sección [2444:12542](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2444-12542)
+- **Propiedades:** `Text:TEXT` · `Position:VARIANT[Top,Bottom,Left,Right] · por defecto: Top`
+- **Variantes (4):** `Position=Top (300x56)`, `Position=Bottom (300x56)`, `Position=Left (306x50)`, `Position=Right (306x50)`
+- **Composición:** `Container` con el texto + vector `Punta`. Sin estados: no es interactivo
+- **Variables semánticas:** Tooltip: surface, text, radius, padding-y, padding-x, gap, arrow-width, arrow-height
+- **Estilos de texto:** `Paragraphs/P - 14`
 
 ## 7. Hallazgos que conviene revisar antes de implementar
 

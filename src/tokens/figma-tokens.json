@@ -646,9 +646,14 @@
         "alias": "Brand/Blue SURA/600"
       },
       {
-        "name": "TextFields/border/error",
+        "name": "TextFields/error",
         "type": "COLOR",
-        "alias": "Alerts/Error/600"
+        "alias": "Alerts/Error/700"
+      },
+      {
+        "name": "TextFields/required",
+        "type": "COLOR",
+        "alias": "Alerts/Error/700"
       },
       {
         "name": "TextFields/icon/active",
@@ -671,11 +676,6 @@
         "alias": "Brand/Dark gray/500"
       },
       {
-        "name": "TextFields/icon/error",
-        "type": "COLOR",
-        "alias": "Alerts/Error/600"
-      },
-      {
         "name": "TextFields/placeholder/active",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/600"
@@ -696,11 +696,6 @@
         "alias": "Brand/Dark gray/500"
       },
       {
-        "name": "TextFields/placeholder/error",
-        "type": "COLOR",
-        "alias": "Alerts/Error/600"
-      },
-      {
         "name": "TextFields/text/active",
         "type": "COLOR",
         "alias": "Brand/Dark gray/950"
@@ -719,11 +714,6 @@
         "name": "TextFields/text/helper",
         "type": "COLOR",
         "alias": "Brand/Dark gray/500"
-      },
-      {
-        "name": "TextFields/text/error",
-        "type": "COLOR",
-        "alias": "Alerts/Error/600"
       },
       {
         "name": "Link/text/default",
@@ -1754,6 +1744,46 @@
         "name": "Card/text/default",
         "type": "COLOR",
         "alias": "Brand/Dark gray/700"
+      },
+      {
+        "name": "Tooltip/surface",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/800"
+      },
+      {
+        "name": "Tooltip/text",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "Tooltip/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "Tooltip/padding-y",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "Tooltip/padding-x",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "Tooltip/gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "Tooltip/arrow-width",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "Tooltip/arrow-height",
+        "type": "FLOAT",
+        "alias": "Size/Size/6"
       }
     ]
   },

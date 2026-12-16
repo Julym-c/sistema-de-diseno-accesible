@@ -69,7 +69,12 @@ export const ErrorState = meta.story({
       await expect(input).toHaveAccessibleDescription('Ingresa solo números');
     });
     await step('El borde de error se mantiene con texto escrito', async () => {
-      await expect(getComputedStyle(input.parentElement!).borderTopColor).toBe('rgb(221, 50, 37)');
+      // El color se lee del token, para no repetir aquí el valor de Figma
+      const muestra = document.body.appendChild(document.createElement('span'));
+      muestra.style.color = 'var(--textfields-error)';
+      const esperado = getComputedStyle(muestra).color;
+      muestra.remove();
+      await expect(getComputedStyle(input.parentElement!).borderTopColor).toBe(esperado);
     });
     await step('Tab llega al campo para corregirlo', async () => {
       await userEvent.tab();

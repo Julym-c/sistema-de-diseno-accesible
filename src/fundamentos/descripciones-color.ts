@@ -170,6 +170,8 @@ export const usos: Record<string, string> = {
   'Checkbox/text/default': 'Etiqueta de la casilla.',
   'Select/list/surface': 'Fondo de la lista desplegada bajo el campo.',
   'Select/scrollbar/color': 'Barra de desplazamiento, visible cuando hay más de 6 opciones.',
+  'Tooltip/surface': 'Fondo del tooltip y de su punta.',
+  'Tooltip/text': 'Texto del tooltip.',
   'Modal/surface': 'Fondo del modal.',
   'Modal/text/title': 'Título del modal.',
   'Modal/text/description': 'Texto descriptivo del modal.',
@@ -196,17 +198,14 @@ export const usos: Record<string, string> = {
   'TextFields/border/hover': 'Borde al pasar el puntero o enfocar el campo.',
   'TextFields/border/press': 'Borde mientras se presiona el campo.',
   'TextFields/border/fill': 'Borde de un campo que ya tiene un valor.',
-  'TextFields/border/error': 'Borde de un campo con error. Siempre con mensaje escrito.',
   'TextFields/border/readOnly': 'Borde de un campo de solo lectura.',
   'TextFields/border/disabled': 'Borde de un campo deshabilitado.',
   'TextFields/icon/default': 'Icono del campo en reposo.',
   'TextFields/icon/active': 'Icono mientras el campo está en uso.',
-  'TextFields/icon/error': 'Icono de un campo con error.',
   'TextFields/icon/readOnly': 'Icono de un campo de solo lectura.',
   'TextFields/icon/disabled': 'Icono de un campo deshabilitado.',
   'TextFields/placeholder/default': 'Etiqueta dentro del campo vacío.',
   'TextFields/placeholder/active': 'Etiqueta flotante cuando el campo está en uso.',
-  'TextFields/placeholder/error': 'Etiqueta de un campo con error.',
   'TextFields/placeholder/readOnly': 'Etiqueta de un campo de solo lectura.',
   'TextFields/placeholder/disabled': 'Etiqueta de un campo deshabilitado.',
   'TextFields/surface/default': 'Fondo del campo editable.',
@@ -214,9 +213,11 @@ export const usos: Record<string, string> = {
   'TextFields/surface/disabled': 'Fondo de un campo deshabilitado.',
   'TextFields/text/active': 'Valor que escribe la persona.',
   'TextFields/text/helper': 'Texto de ayuda bajo el campo.',
-  'TextFields/text/error': 'Mensaje de error: explica cómo corregirlo.',
   'TextFields/text/readOnly': 'Valor de un campo de solo lectura.',
   'TextFields/text/disabled': 'Valor de un campo deshabilitado.',
+
+  'TextFields/error': 'Borde, icono, etiqueta y mensaje de un campo con error. Siempre con mensaje escrito.',
+  'TextFields/required': 'Asterisco de campo obligatorio. Cumple 4.5:1 también sobre el fondo de solo lectura.',
 
   'color-focus': 'Contorno de foco de todos los elementos interactivos sobre fondo claro.',
   'color-focusDark': 'Contorno de foco sobre fondo oscuro.',
@@ -224,7 +225,7 @@ export const usos: Record<string, string> = {
 
 /** Primitivos que un componente usa directamente, sin token semántico (ver components.css). */
 export const usosDirectos: Record<string, string> = {
-  'Alerts/Error/600': 'asterisco de campo obligatorio e icono de error del modal',
+  'Alerts/Error/600': 'icono de error del modal',
   'Alerts/Success/600': 'icono de éxito del modal',
   'Brand/Blue SURA/100': 'día del calendario bajo el puntero o con foco',
   'Brand/Blue SURA/600': 'icono de las tarjetas, día actual y columna seleccionada del calendario',

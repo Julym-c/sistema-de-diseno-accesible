@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, InputHTMLAttributes, KeyboardEvent, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { textClass } from '../tokens/names.js';
@@ -168,6 +168,100 @@ export function ListBox({ options, label, defaultValue, onChange }: { options: O
   );
 }
 
+export type TooltipPosition = 'Top' | 'Bottom' | 'Left' | 'Right';
+const opposite: Record<TooltipPosition, TooltipPosition> = { Top: 'Bottom', Bottom: 'Top', Left: 'Right', Right: 'Left' };
+
+/** `true` mientras el texto del elemento no cabe en su ancho (se ve cortado con puntos suspensivos). */
+function useTruncated(ref: React.RefObject<HTMLElement | null>, text: string | undefined) {
+  const [truncated, setTruncated] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setTruncated(el.scrollWidth > el.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    void document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, [ref, text]);
+  return truncated;
+}
+
+/**
+ * `Tooltip` de Figma: repite completo un texto que se ve cortado. Sale con el puntero, con el foco o al tocar,
+ * y se cierra con `Escape` sin mover el foco (WCAG 1.4.13). Va con `aria-hidden`: el texto completo ya lo lee
+ * el lector de pantalla en el propio elemento, así que no debe llevar información nueva.
+ */
+export function Tooltip({ text, position = 'Top', enabled = true, children }: {
+  /** Propiedad `Text` de Figma */
+  text: string;
+  /** Propiedad `Position` de Figma: lado preferido. Si ahí no cabe en la ventana, pasa a otro */
+  position?: TooltipPosition;
+  /** `false`: no se muestra (por ejemplo, si el texto cabe) */
+  enabled?: boolean;
+  /** El elemento del que sale */
+  children: ReactNode;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const bubble = useRef<HTMLDivElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const [side, setSide] = useState(position);
+  const visible = enabled && !dismissed && (hovered || focused || touched);
+
+  useEffect(() => {
+    if (!visible) return;
+    // En captura: cierra el tooltip antes que nadie y evita que ese mismo Escape cierre un `<dialog>`.
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      setDismissed(true);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setTouched(false);
+    };
+    document.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onPointer, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('pointerdown', onPointer, true);
+    };
+  }, [visible]);
+
+  useLayoutEffect(() => {
+    const el = bubble.current;
+    if (!visible || !el) return;
+    // Se prueba cada lado sobre el propio elemento, antes de pintar, y se queda en el primero que cabe.
+    const order = [...new Set<TooltipPosition>([position, opposite[position], 'Top', 'Bottom'])];
+    const fits = order.find((candidate) => {
+      el.dataset.position = candidate;
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.left >= 0 && r.bottom <= window.innerHeight && r.right <= document.documentElement.clientWidth;
+    }) ?? position;
+    el.dataset.position = fits;
+    setSide(fits);
+  }, [visible, position, text]);
+
+  return (
+    <div ref={root} className="ds-tooltip-anchor"
+      onPointerEnter={(e) => { if (e.pointerType !== 'touch') { setDismissed(false); setHovered(true); } }}
+      onPointerLeave={(e) => { if (e.pointerType !== 'touch') setHovered(false); }}
+      onPointerDown={(e) => { if (e.pointerType === 'touch') { setDismissed(false); setTouched(true); } }}
+      onFocus={() => { if (!focused) { setDismissed(false); setFocused(true); } }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) { setFocused(false); setTouched(false); } }}>
+      {children}
+      {visible && (
+        <div ref={bubble} className="ds-tooltip" data-position={side} aria-hidden="true" onClick={(e) => e.stopPropagation()} onMouseDown={(e) => e.preventDefault()}>
+          <span className={cx('ds-tooltip__container', p14)}>{text}</span>
+          <span className="ds-tooltip__arrow" />
+        </div>
+      )}
+    </div>
+  );
+}
+
 type SelectProps = {
   label: string;
   options: Option[];
@@ -183,6 +277,8 @@ type SelectProps = {
   /** Nombre del campo al enviar un formulario */
   name?: string;
   id?: string;
+  /** Lado preferido del `Tooltip` que muestra completo un valor cortado */
+  tooltipPosition?: TooltipPosition;
   /** Solo para documentación: abre la lista al montar (variantes `Open=True` de Figma) */
   defaultOpen?: boolean;
 } & Forced;
@@ -191,7 +287,7 @@ type SelectProps = {
  * `Select` de Figma: combobox de solo selección (patrón APG «Select-Only Combobox»).
  * El foco del DOM se queda en el campo; la opción activa se comunica con `aria-activedescendant`.
  */
-export function Select({ label, options, value, defaultValue, onChange, helperText, errorText, required, disabled, readOnly, name, id, defaultOpen, 'data-state': dataState }: SelectProps) {
+export function Select({ label, options, value, defaultValue, onChange, helperText, errorText, required, disabled, readOnly, name, id, tooltipPosition, defaultOpen, 'data-state': dataState }: SelectProps) {
   const auto = useId();
   const base = id ?? auto;
   const [own, setOwn] = useState(defaultValue);
@@ -201,6 +297,9 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
   const [open, setOpen] = useState(!!defaultOpen && !disabled && !readOnly);
   const [active, setActive] = useState(selectedIndex >= 0 ? selectedIndex : firstEnabled);
   const typed = useRef({ text: '', time: 0 });
+  const control = useRef<HTMLDivElement>(null);
+  const selectedLabel = options[selectedIndex]?.label;
+  const truncated = useTruncated(control, selectedLabel);
   const enabled = options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
   const locked = disabled || readOnly;
 
@@ -235,7 +334,7 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (locked) return;
     const { key, altKey } = e;
-    if (key.length === 1 && key !== ' ' && !e.ctrlKey && !e.metaKey) {
+    if (key.length === 1 && key !== ' ' && !altKey && !e.ctrlKey && !e.metaKey) {
       const to = match(key);
       if (to !== undefined) show(to);
       else if (!open) show();
@@ -253,7 +352,8 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
     const close = (commit: boolean) => { if (commit) choose(active); setOpen(false); };
     switch (key) {
       case 'Enter': case ' ': e.preventDefault(); close(true); break;
-      // Tab: sin preventDefault; el foco sale y `onBlur` elige la opción activa (APG)
+      // Tab elige la opción activa (APG), sin preventDefault para que el foco salga. Es la única salida que elige.
+      case 'Tab': if (!altKey && !e.ctrlKey && !e.metaKey) close(true); break;
       case 'Escape': e.preventDefault(); close(false); break;
       case 'ArrowDown': e.preventDefault(); setActive(move(active, 1)); break;
       case 'ArrowUp': e.preventDefault(); if (altKey) close(true); else setActive(move(active, -1)); break;
@@ -268,18 +368,25 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
   return (
     <div className="ds ds-field ds-select">
       <div className="ds-select__anchor">
-        <div className="ds-field__box" data-state={dataState} onClick={() => {
+        <Tooltip text={selectedLabel ?? ''} position={tooltipPosition} enabled={truncated && !open}>
+        <div className="ds-field__box" data-state={dataState} onMouseDown={(e) => {
+          // La flecha y el borde no son enfocables: sin esto, pulsarlos le quita el foco al campo antes del clic.
+          if (!(e.target as Element).closest('[role="combobox"]')) e.preventDefault();
+        }} onClick={() => {
           if (disabled) return;
           document.getElementById(base)?.focus();
           if (!readOnly) { if (open) setOpen(false); else show(); }
         }}>
-          <div role="combobox" id={base} tabIndex={disabled ? -1 : 0} className={cx('ds-select__control', p16)}
+          <div ref={control} role="combobox" id={base} tabIndex={disabled ? -1 : 0} className={cx('ds-select__control', p16)}
             aria-labelledby={`${base}-label`} aria-controls={`${base}-listbox`} aria-expanded={open}
             aria-activedescendant={open && active >= 0 ? `${base}-option-${active}` : undefined}
             aria-describedby={describedBy} aria-invalid={errorText ? true : undefined} aria-required={required || undefined}
             aria-disabled={disabled || undefined} aria-readonly={readOnly || undefined} data-filled={selectedIndex >= 0 || undefined}
-            onKeyDown={onKey} onBlur={() => { if (open) { choose(active); setOpen(false); } }}>
-            {options[selectedIndex]?.label ?? ''}
+            onKeyDown={onKey} onBlur={(e) => {
+              // Clic fuera: cierra sin elegir. Si solo perdió el foco la ventana, el campo sigue activo y la lista se queda.
+              if (document.activeElement !== e.currentTarget) setOpen(false);
+            }}>
+            {selectedLabel ?? ''}
           </div>
           <span id={`${base}-label`} className={cx('ds-field__label', p16)}>
             {label}
@@ -287,11 +394,12 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
           </span>
           <Icon name={open ? 'Arrow Up' : 'Arrow down'} />
         </div>
-        <ul role="listbox" id={`${base}-listbox`} aria-labelledby={`${base}-label`} className="ds-select__list" hidden={!open}>
+        </Tooltip>
+        <ul role="listbox" id={`${base}-listbox`} aria-labelledby={`${base}-label`} className="ds-select__list" hidden={!open} onMouseDown={(e) => e.preventDefault()}>
           {options.map((o, index) => (
-            <li key={o.value} id={`${base}-option-${index}`} role="option" aria-selected={index === selectedIndex} aria-disabled={o.disabled || undefined}
+            <li key={o.value} id={`${base}-option-${index}`} role="option" aria-selected={index === (open ? active : selectedIndex)} data-selected={index === selectedIndex || undefined} aria-disabled={o.disabled || undefined}
               data-active={open && index === active ? true : undefined} className={cx('ds-option', p16)}
-              onMouseDown={(e) => e.preventDefault()} onClick={() => { if (!o.disabled) { choose(index); setOpen(false); } }}>
+              onClick={() => { if (!o.disabled) { choose(index); setOpen(false); } }}>
               {index === selectedIndex && <Icon name="Check" />}
               {o.label}
             </li>
@@ -300,7 +408,10 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
       </div>
       {name && <input type="hidden" name={name} value={current ?? ''} />}
       {helperText && <p id={`${base}-help`} className={cx('ds-field__message', p14)}>{helperText}</p>}
-      {errorText && <p id={`${base}-error`} className={cx('ds-field__message ds-field__message--error', p14)}><Icon name="Warning" />{errorText}</p>}
+      {/* La región existe antes que el mensaje: así el lector anuncia un error que aparece después de cargar. */}
+      <div role="alert">
+        {errorText && <p id={`${base}-error`} className={cx('ds-field__message ds-field__message--error', p14)}><Icon name="Warning" />{errorText}</p>}
+      </div>
     </div>
   );
 }
