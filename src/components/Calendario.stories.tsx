@@ -1,5 +1,5 @@
 import preview from '../../.storybook/preview';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { AppointmentCalendar, ArrowButton, CalendarDay } from '.';
 import { cerrarAsignacion, ConAsignacion } from './asignacion';
 import { a11y, States } from './docs';
@@ -40,13 +40,13 @@ const meta = preview.meta({
       'Consulta de los días disponibles para agendar una cita y de los horarios de la fecha seleccionada. También `Arrow icons` y `Numbers calendar`.',
       '**Estructura:** navegación de días (flecha anterior, `Subtab` por día, flecha siguiente) y listado de horarios (contador y `Card agenda` con hora, atención, profesional, sede y «Agendar cita»).',
       '### Comportamiento',
-      '- Los días van en orden cronológico. Los días sin disponibilidad siguen visibles, pero no se pueden seleccionar.\n- Las flechas laterales desplazan el rango por bloques y **no cambian la fecha seleccionada**. Se deshabilitan en el primer y último bloque, y permanecen visibles.\n- Al navegar con el teclado hasta un día fuera del rango visible, el calendario se desplaza solo.\n- Los horarios cambian únicamente al confirmar una fecha (`Enter`, `Espacio` o clic).',
+      '- Los días van en orden cronológico. Los días sin disponibilidad siguen visibles, pero no se pueden seleccionar.\n- Se muestran **hasta 7 días**: cuántos caben depende del ancho del contenedor. No se aprietan ni bajan de línea; los que no caben pasan al bloque siguiente, y las flechas avanzan de a los que se ven.\n- Todos los días miden lo mismo. Un último bloque incompleto conserva ese ancho y la línea de abajo sigue hasta la flecha.\n- Si cambia el ancho (ventana, giro del celular o zoom), se recalcula sin perder la fecha seleccionada.\n- Las flechas laterales desplazan el rango por bloques y **no cambian la fecha seleccionada**. Se deshabilitan en el primer y último bloque, y permanecen visibles.\n- Al navegar con el teclado hasta un día fuera del rango visible, el calendario se desplaza solo.\n- Los horarios cambian únicamente al confirmar una fecha (`Enter`, `Espacio` o clic).',
       '| Estado del listado | Qué se ve |\n|---|---|\n| Disponible | Contador y tarjetas con su botón de agendamiento |\n| Actualización | Aviso de que los horarios se están actualizando |\n| Sin disponibilidad | Solo los días, sin listado |\n| Error | Mensaje y botón para intentar nuevamente |',
     ].join('\n\n'),
     teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente. `Home` y `End` van al primer y último día habilitado del rango visible. `Enter` o `Espacio` seleccionan. `↓` baja del día a la primera tarjeta; `↑` `↓` pasan entre tarjetas, `Home` y `End` van a la primera y la última, y `↑` en la primera vuelve a la fecha seleccionada. `Tab` también recorre las tarjetas. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, botones «Agendar cita». `Enter` o `Espacio` en «Agendar cita» abren `Modal` `Type=Yes`; al cerrarlo, el foco vuelve al botón.',
     lector: 'Pestañas con `aria-selected` y `aria-disabled="true"`. Flechas «Ver días anteriores» y «Ver días siguientes», con `disabled` nativo e icono oculto. Cada «Agendar cita» tiene aspecto de enlace, pero es un botón (abre un diálogo, `aria-haspopup="dialog"`) y se llama «Agendar cita a las <hora> con <profesional>». Una región `role="status"` anuncia los cambios de horarios solo después de confirmar una fecha.',
     wcag: '1.1.1 (A) · 2.1.1 (A) · 2.1.2 (A) · 2.4.3 (A) · 4.1.2 (A) · 2.4.6 (AA) · 2.4.7 (AA) · 2.4.11 (AA) · 2.5.8 (AA)',
-    extra: '**Decisiones de implementación (no están escritas en Figma):** las flechas del teclado no dan la vuelta al llegar al primer o último día, ni en la primera o última tarjeta; la navegación con `↑` `↓` hacia y entre las tarjetas; los textos de actualización y error son propuestos; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
+    extra: '**Decisiones de implementación (no están escritas en Figma):** las flechas del teclado no dan la vuelta al llegar al primer o último día, ni en la primera o última tarjeta; la navegación con `↑` `↓` hacia y entre las tarjetas; los textos de actualización y error son propuestos; la cantidad de días según el ancho y el último bloque incompleto; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
   }),
 });
 
@@ -80,16 +80,19 @@ export const Completo = meta.story({
 export const Teclado = meta.story({
   name: 'Desplazamiento automático',
   play: async ({ canvas, userEvent, step }) => {
+    const primerBloque = canvas.getAllByRole('tab');
     await step('Fin va al último día disponible del bloque', async () => {
       await userEvent.tab();
       await userEvent.keyboard('{End}');
-      await expect(canvas.getByRole('tab', { name: /lunes\s+9/i })).toHaveFocus();
+      await expect(primerBloque.filter((t) => !t.hasAttribute('aria-disabled')).at(-1)).toHaveFocus();
     });
-    await step('Flecha derecha salta el día sin horarios y muestra el bloque siguiente', async () => {
+    await step('Flecha derecha salta los días sin horarios y muestra el bloque siguiente', async () => {
       await userEvent.keyboard('{ArrowRight}');
-      await expect(canvas.getByRole('tab', { name: /miércoles\s+11/i })).toHaveFocus();
+      const enfocado = document.activeElement as HTMLElement;
+      await expect(primerBloque).not.toContain(enfocado);
+      await expect(canvas.getAllByRole('tab')).toContain(enfocado);
+      await expect(enfocado).not.toHaveAttribute('aria-disabled');
       await expect(canvas.getByRole('button', { name: 'Ver días anteriores' })).not.toBeDisabled();
-      await expect(canvas.getByRole('button', { name: 'Ver días siguientes' })).toBeDisabled();
     });
     await step('La fecha seleccionada se conserva', async () => {
       await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Horarios disponibles: 2');
@@ -128,7 +131,7 @@ export const TecladoPatron = meta.story({
     });
     await step('Fin e Inicio van al último y al primer día disponible del bloque', async () => {
       await userEvent.keyboard('{End}');
-      await expect(tab(/lunes\s+9/i)).toHaveFocus();
+      await expect(canvas.getAllByRole('tab').filter((t) => !t.hasAttribute('aria-disabled')).at(-1)).toHaveFocus();
       await userEvent.keyboard('{Home}');
       await expect(miercoles()).toHaveFocus();
     });
@@ -189,14 +192,67 @@ export const TecladoTarjetas = meta.story({
 export const Flechas = meta.story({
   name: 'Cambio de rango',
   play: async ({ canvas, userEvent, args, step }) => {
-    await step('«Ver días siguientes» cambia el bloque sin cambiar la fecha', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Ver días siguientes' }));
-      await expect(canvas.getByRole('tab', { name: /miércoles\s+11/i })).toHaveFocus();
+    const boton = (name: string) => canvas.getByRole<HTMLButtonElement>('button', { name });
+    await step('«Ver días siguientes» llega hasta el último bloque sin cambiar la fecha', async () => {
+      while (!boton('Ver días siguientes').disabled) await userEvent.click(boton('Ver días siguientes'));
+      await expect(canvas.getByRole('tab', { name: /jueves\s+12/i })).toBeVisible();
       await expect(args.onSelectDay).not.toHaveBeenCalled();
     });
+    await step('Al quedar deshabilitada la flecha, el foco pasa a un día del bloque', async () => {
+      await expect(canvas.getAllByRole('tab')).toContain(document.activeElement);
+    });
     await step('«Ver días anteriores» vuelve y la selección sigue ahí', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Ver días anteriores' }));
+      while (!boton('Ver días anteriores').disabled) await userEvent.click(boton('Ver días anteriores'));
       await expect(canvas.getByRole('tab', { name: /miércoles\s+4 de/i })).toHaveAttribute('aria-selected', 'true');
+    });
+  },
+});
+/** Hasta 7 días: se muestran los que caben enteros en el contenedor, todos del mismo ancho. */
+export const Ancho = meta.story({
+  name: 'Se ajusta al contenedor',
+  decorators: [(Story) => <div data-testid="contenedor"><Story /></div>],
+  play: async ({ canvas, userEvent, step }) => {
+    const contenedor = canvas.getByTestId('contenedor');
+    const fila = canvas.getByRole('tablist');
+    const anchos = () => canvas.getAllByRole('tab').map((t) => Math.round(t.getBoundingClientRect().width));
+    const medir = async (cientos: number) => {
+      contenedor.style.width = `calc(var(--size-size-100) * ${cientos})`;
+      // Espera a que el ResizeObserver recalcule: los días llenan la fila sin salirse ni cortarse.
+      await waitFor(() => {
+        const tabs = canvas.getAllByRole('tab');
+        expect(tabs.length).toBeLessThanOrEqual(7);
+        expect(new Set(anchos()).size).toBe(1);
+        expect(Math.abs(anchos()[0] * tabs.length - fila.clientWidth)).toBeLessThan(tabs.length + 1);
+        for (const t of tabs) expect(t.scrollWidth).toBeLessThanOrEqual(t.clientWidth + 1);
+      });
+      return canvas.getAllByRole('tab').length;
+    };
+    let grande = 0, mediano = 0;
+    await step('En un contenedor grande caben varios días, todos iguales', async () => {
+      grande = await medir(9);
+      await expect(grande).toBeGreaterThan(1);
+    });
+    await step('Un último bloque incompleto no se estira', async () => {
+      const ancho = anchos()[0];
+      const siguiente = canvas.getByRole<HTMLButtonElement>('button', { name: 'Ver días siguientes' });
+      while (!siguiente.disabled) await userEvent.click(siguiente);
+      for (const w of anchos()) await expect(Math.abs(w - ancho)).toBeLessThanOrEqual(1);
+      const anterior = canvas.getByRole<HTMLButtonElement>('button', { name: 'Ver días anteriores' });
+      while (!anterior.disabled) await userEvent.click(anterior);
+    });
+    await step('En uno mediano caben menos', async () => {
+      mediano = await medir(6);
+      await expect(mediano).toBeLessThan(grande);
+    });
+    await step('En celular cabe uno, y la fecha seleccionada sigue a la vista', async () => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      await expect(await medir(3.2)).toBe(1);
+      await expect(canvas.getByRole('tab')).toHaveAttribute('aria-selected', 'true');
+    });
+    await step('Al volver a crecer, vuelven a verse más', async () => {
+      contenedor.style.width = 'calc(var(--size-size-100) * 9)';
+      // Con un solo día la fila ya «cuadra» antes de recalcular: se espera a la cantidad.
+      await waitFor(() => expect(canvas.getAllByRole('tab')).toHaveLength(grande));
     });
   },
 });
