@@ -2,6 +2,7 @@ import { useState, type ComponentProps } from 'react';
 import preview from '../../.storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
 import { Button, DateField, Modal, TextField } from '.';
+import { esperarFoco } from './pruebas';
 import { a11y } from './docs';
 
 /** La modal arranca cerrada: en *Docs* una modal abierta taparía toda la página. */
@@ -204,6 +205,7 @@ export const Destructiva = meta.story({
       await userEvent.keyboard('{Enter}');
       await canvas.findByRole('dialog', { name: '¿Eliminar tu cita?' });
       await waitFor(() => expect(canvas.getByRole('button', { name: 'Cancelar' })).toHaveFocus());
+      await esperarFoco('button, Cancelar');
     });
     await step('Enter por reflejo cierra sin eliminar', async () => {
       await userEvent.keyboard('{Enter}');

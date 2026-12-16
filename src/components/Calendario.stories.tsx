@@ -3,7 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { AppointmentCalendar, ArrowButton, CalendarDay } from '.';
 import { cerrarAsignacion, ConAsignacion } from './asignacion';
 import { a11y, States } from './docs';
-import { recorrerConTab } from './pruebas';
+import { esperarAviso, recorrerConTab } from './pruebas';
 
 const onArrow = fn();
 
@@ -215,6 +215,7 @@ export const Actualizacion = meta.story({
     await step('Al elegir otra fecha se anuncia que se está actualizando', async () => {
       await userEvent.keyboard('{ArrowRight}{Enter}');
       await expect(canvas.getByRole('status')).toHaveTextContent('Actualizando los horarios del jueves 5 de noviembre');
+      await esperarAviso('Actualizando los horarios del jueves 5 de noviembre', 'polite');
     });
   },
 });

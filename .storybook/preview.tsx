@@ -4,9 +4,10 @@ import addonDocs from '@storybook/addon-docs';
 import '../src/tokens/tokens.css';
 import './preview.css';
 import { DocsFrame } from './DocsFrame';
+import lector from './lector';
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs()],
+  addons: [addonA11y(), addonDocs(), lector()],
   // La vista de una story usa la misma columna centrada que las páginas Docs.
   // Los componentes se centran además en alto; Fundamentos se lee de arriba abajo.
   // En las páginas Docs, todos los ejemplos llevan aire (16px) y crecen al desplegar listas.

@@ -1,6 +1,7 @@
 import preview from '../../.storybook/preview';
 import { expect } from 'storybook/test';
 import { Tabs } from '.';
+import { esperarFoco } from './pruebas';
 import { a11y } from './docs';
 
 const meta = preview.meta({
@@ -35,6 +36,7 @@ export const Base = meta.story({
       await userEvent.keyboard('{ArrowRight}');
       await expect(canvas.getByRole('tab', { name: 'Cancelación' })).toHaveAttribute('aria-selected', 'true');
       await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Contenido de cancelación');
+      await esperarFoco(/^tab, Cancelación, selected, /);
     });
   },
 });

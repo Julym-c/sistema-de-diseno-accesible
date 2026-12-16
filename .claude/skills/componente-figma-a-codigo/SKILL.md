@@ -13,6 +13,7 @@ Segundo paso después de `crear-componente-figma`: esa skill escribe en Figma y 
 - Figma es la fuente de verdad: nombres de props, estados y tokens se copian tal cual.
 - Si Figma, el inventario aprobado (`auditoria/inventario-design-system.md`) y el código no coinciden: **parar y consultar** a July.
 - Sin valores sueltos: todo con `var(--…)` de `tokens.css` (`npm run tokens -- --check` lo comprueba).
+- Toda componente interactiva se prueba también con el **lector de pantalla simulado** (`references/pruebas-lector.md`): el plan lo incluye y July lo aprueba con el resto.
 - Siguen valiendo los pasos de Storybook de `AGENTS.md`: `/component-docs` y `/write-stories` antes de editar, `npx storybook tools test run`, y avisar de `/ui-review`.
 - Responder en español.
 
@@ -57,6 +58,13 @@ Presentar a July, en una tabla:
 - **Estados** y cómo se consigue cada uno (`:hover`, `:focus-visible`, `:disabled`, `aria-invalid`, `aria-expanded`…).
 - **Elemento HTML y patrón ARIA** (`references/accesibilidad.md`): nativo cuando sirve; si no, el patrón de la APG.
 - **Tokens** de cada parte y estado (de las tablas de la ficha).
+- **Lector de pantalla** (`references/pruebas-lector.md`), en otra tabla:
+
+  | Situación | Debe oírse (rol, nombre, estado) | Aserción | Manual con NVDA |
+  |---|---|---|---|
+  | `Tab` llega; cada tecla que cambia el estado; avisos dinámicos; lo que no debe oírse (iconos decorativos, el fondo de un modal) | frase esperada, con el formato `rol, nombre, estado` | `esperarFoco`, `esperarAviso` o `esperarLectura` | lo que queda para probar a mano |
+
+  La tabla sale de los roles, estados y propiedades del patrón APG elegido (su fila en `references/pruebas-lector.md`) y de la «Guía de accesibilidad» de la ficha. Incluir las regiones en vivo con su prioridad (`polite` o `assertive`) y marcar lo que la simulación no cubre.
 - **Stories** previstas (`references/stories.md`).
 - Decisiones abiertas (p. ej. en Select: `<select>` nativo con estilo o lista dibujada).
 
@@ -74,15 +82,29 @@ Con `/write-stories` (ejecuta `npx storybook skills write-stories` antes) y `ref
 
 Las pruebas de interacción siguen `references/pruebas-apg.md`: todas las filas de la tabla del patrón, un `step()` por comportamiento. Si la componente no cumple alguna, parar y consultar.
 
+**Lector de pantalla.** Con la tabla aprobada en la fase 2, cada `step()` donde cambia el foco o el estado termina con su `esperarFoco`, `esperarAviso` o `esperarLectura` (`src/components/pruebas.ts`), según las buenas prácticas de `references/pruebas-lector.md`: fijar rol, nombre y estado (con expresión regular si la frase lleva relleno de la librería), no la lectura entera. La frase real se lee en el panel *Lector de pantalla* de la story. Si la frase no lleva el nombre, el estado o el error que pide el patrón, es un fallo de la componente: parar y consultar, no ajustar la prueba.
+
 ### 5 · Verificar
 
 1. `npx storybook tools test run --changed` (incluye el addon de a11y). Repasar la tabla de `references/pruebas-apg.md`: cada fila tiene su paso o está anotada como prueba manual.
 2. `npm run tokens -- --check`, `npm run build` y tipos.
-3. Comparación visual: captura de la story (preview de Storybook, `.claude/launch.json` → `storybook`) junto a la ficha de Figma (`figma_capture_screenshot`). Corregir diferencias o consultarlas.
+3. **Lector de pantalla.** Abrir cada story en el panel *Lector de pantalla* y revisar: ninguna frase dice «(sin frase…)»; el nombre sale de la etiqueta y no se repite; lo decorativo no aparece; los avisos llevan la prioridad prevista; el orden de lectura es el del diseño. Todas las filas de la tabla del plan tienen su aserción o están anotadas como manual.
+4. Comparación visual: captura de la story (preview de Storybook, `.claude/launch.json` → `storybook`) junto a la ficha de Figma (`figma_capture_screenshot`). Corregir diferencias o consultarlas.
 
-### 6 · Cerrar
+### 6 · Auditoría independiente
 
-- `memory.md`: lo hecho, decisiones y avisos (`a11y: todo` si queda alguno, con motivo).
+Quien construye no decide que cumple. Cuando la fase 5 está en verde:
+
+1. Encender Storybook (`.claude/launch.json` → `storybook`, puerto 6006).
+2. Lanzar el subagente `auditor-accesibilidad` (`.claude/agents/`) como **agente nuevo, nunca `fork`**. El mensaje lleva **solo** el nombre de la componente, sus archivos y sus stories: ni resumen de lo hecho, ni decisiones, ni resultados de las pruebas, ni qué se espera que encuentre.
+3. Mostrar a July el informe **tal cual**, sin quitar ni suavizar hallazgos. July decide qué se corrige. El auditor no corrige nada.
+4. Si se corrige algo, repetir la fase 5 y auditar otra vez con **otro agente nuevo**, sin pasarle el informe anterior.
+
+La componente no se da por terminada con hallazgos bloqueantes abiertos. Si la herramienta en uso no tiene subagentes o no encuentra `auditor-accesibilidad`, decirle a July que la auditoría queda pendiente; no la hace el propio constructor.
+
+### 7 · Cerrar
+
+- `memory.md`: lo hecho, decisiones y avisos (`a11y: todo` si queda alguno, con motivo), y la prueba manual con NVDA como **pendiente** de la componente (lo que no cubre la simulación, según `references/pruebas-lector.md`).
 - Inventario solo si cambió algo de Figma.
 - Avisar a July: «Usa la skill /ui-review para ver los componentes cambiados en Storybook».
 
