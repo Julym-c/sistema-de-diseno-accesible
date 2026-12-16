@@ -26,7 +26,7 @@ const meta = preview.meta({
 export const Estados = meta.story({
   render: () => (
     <>
-      <States title="Checkbox + text" states={[{ name: 'Unchecked' }, { name: 'Checked' }, { name: 'Disabled', disabled: true }, { name: 'Disabled · Checked', disabled: true }]}
+      <States title="Checkbox + text" ancho={1.9} states={[{ name: 'Unchecked' }, { name: 'Checked' }, { name: 'Disabled', disabled: true }, { name: 'Disabled · Checked', disabled: true }]}
         render={(s) => <Checkbox label="Acepto" defaultChecked={s.name.endsWith('Checked') && s.name !== 'Unchecked'} disabled={s.disabled} />} />
       {[false, true].map((marcada) => (
         <States key={String(marcada)} title={marcada ? 'Checkbox · Active' : 'Checkbox · Inactive'}

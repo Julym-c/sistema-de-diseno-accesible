@@ -9,6 +9,8 @@ const meta = preview.meta({
   component: TextField,
   tags: ['autodocs'],
   args: { label: 'Número de documento', required: true },
+  // Ancho del campo en Figma (474 px), con tokens
+  decorators: [(Story) => <div style={{ width: 'calc(var(--size-size-100) * 4.74)', maxWidth: '100%' }}><Story /></div>],
   parameters: a11y({
     figma: '2162-722',
     uso: [

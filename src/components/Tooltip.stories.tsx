@@ -1,20 +1,31 @@
 import type { StoryContext } from '@storybook/react-vite';
 import preview from '../../.storybook/preview';
 import { expect, waitFor } from 'storybook/test';
-import { Button, Tooltip } from '.';
+import { Select, Tooltip } from '.';
 import type { TooltipPosition } from '.';
 import { a11y } from './docs';
-import { esperarFoco } from './pruebas';
+import { esperarFoco, esperarLectura } from './pruebas';
 
 const texto = 'Permiso por protección temporal para personas migrantes venezolanas';
+
+// El campo se arrima al lado contrario de donde sale el tooltip, para dejarle sitio.
+const alinear = { Top: 'center', Bottom: 'center', Left: 'flex-end', Right: 'flex-start' };
 
 const meta = preview.meta({
   title: 'Componentes/Contenedores/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
-  args: { text: texto, children: <Button variant="outline">Permiso por…</Button> },
-  // Aire alrededor para que quepa en el lado pedido
-  render: (args) => <div style={{ display: 'flex', justifyContent: 'center', padding: 'calc(var(--size-size-100) + var(--size-size-20)) var(--size-size-0)' }}><Tooltip {...args} /></div>,
+  args: { text: texto, children: null },
+  argTypes: { children: { control: false }, enabled: { control: false } },
+  // El caso real: un `Select` con un valor elegido que no cabe. El `Select` ya trae su `Tooltip`.
+  render: ({ text, position = 'Top' }) => (
+    <div style={{ display: 'flex', justifyContent: alinear[position], padding: 'calc(var(--size-size-100) + var(--size-size-20)) var(--size-size-0)' }}>
+      {/* Ancho del Select en Figma (452 px), con tokens */}
+      <div style={{ width: 'calc(var(--size-size-100) * 4 + var(--size-size-52))', maxWidth: '100%' }}>
+        <Select key={text} label="Tipo de documento" helperText="Pasa el puntero o llega con Tab para ver el valor completo" tooltipPosition={position} defaultValue="largo" options={[{ value: 'largo', label: text }, { value: 'pa', label: 'Pasaporte' }]} />
+      </div>
+    </div>
+  ),
   parameters: {
     layout: 'fullscreen',
     ...a11y({
@@ -33,28 +44,31 @@ const meta = preview.meta({
 });
 
 const probar = (hacia: string) => async ({ canvas, canvasElement, userEvent, step }: Pick<StoryContext, 'canvas' | 'canvasElement' | 'userEvent' | 'step'>) => {
-    const boton = canvas.getByRole('button');
+    const campo = canvas.getByRole('combobox', { name: 'Tipo de documento' });
+    const elemento = campo.closest<HTMLElement>('.ds-field__box')!;
     const caja = () => canvasElement.querySelector<HTMLElement>('.ds-tooltip');
-    await step('Arranca oculto', async () => {
+    await step('El valor elegido no cabe en el campo y el tooltip arranca oculto', async () => {
+      await expect(campo.scrollWidth).toBeGreaterThan(campo.clientWidth);
       await expect(caja()).toBeNull();
     });
     await step(`Con el foco sale ${hacia}`, async () => {
       await userEvent.tab();
       await waitFor(() => expect(caja()).toHaveTextContent(texto));
       const t = caja()!.getBoundingClientRect();
-      const b = boton.getBoundingClientRect();
+      const b = elemento.getBoundingClientRect();
       const lados = { Top: t.bottom <= b.top, Bottom: t.top >= b.bottom, Left: t.right <= b.left, Right: t.left >= b.right };
       const elegido = caja()!.dataset.position as TooltipPosition;
       await expect(lados[elegido], 'no tapa el elemento').toBe(true);
     });
-    await step('El lector oye el elemento, no el tooltip', async () => {
-      await esperarFoco('button, Permiso por…');
+    await step('El lector oye el campo con su valor completo, no el tooltip', async () => {
+      await esperarFoco(/^combobox, Tipo de documento/);
+      await esperarLectura(texto);
       await expect(caja()).toHaveAttribute('aria-hidden', 'true');
     });
     await step('Escape lo cierra y el foco no se mueve', async () => {
       await userEvent.keyboard('{Escape}');
       await waitFor(() => expect(caja()).toBeNull());
-      await expect(boton).toHaveFocus();
+      await expect(campo).toHaveFocus();
     });
 };
 

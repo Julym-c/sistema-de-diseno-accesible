@@ -3,7 +3,7 @@ import { Button, CardAgenda, Checkbox, IconButton, Link, LinkMenu, ListBox, Sele
 import { cssName, textClass } from '../tokens/names.js';
 import { Datos, Page, Section } from './comunes';
 import { byName, contrast, primitive, resolve, semantic } from './datos';
-import { lectores, paresNoTexto, paresTexto, pendientes, teclado, verificacion, type Par } from './descripciones-accesibilidad';
+import { estados, lectores, paresNoTexto, paresTexto, pendientes, teclado, verificacion, type Par } from './descripciones-accesibilidad';
 
 const hexOf = (name: string) => resolve(byName.get(name)!);
 const ratioOf = (color: string, fondo: string) => contrast(hexOf(color), hexOf(fondo));
@@ -125,6 +125,19 @@ export function FocoTeclado() {
           <LinkMenu mode="Dark" href="#inicio" onClick={(e) => e.preventDefault()}>Inicio</LinkMenu>
           <LinkMenu mode="Dark" href="#citas" onClick={(e) => e.preventDefault()}>Mis citas</LinkMenu>
         </div>
+      </Section>
+      <Section title="Ver los estados sin ratón ni teclado" intro="Abre cualquier componente y usa el botón de pseudoestados de la barra superior de Storybook. Marca el estado que quieres ver:">
+        <table className="fx-keys" aria-label="Qué marcar para ver cada estado">
+          <tbody>
+            {estados.map(([opcion, uso]) => (
+              <tr key={opcion}>
+                <th scope="row"><code>{opcion}</code></th>
+                <td>{uso}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="fx-note">Pinta el estado en todos los elementos a la vez, así que sirve para revisar cómo se ve. No comprueba que se llegue con el teclado ni el orden del foco: eso se prueba con Tab. El Tooltip no cambia, porque se abre con JavaScript. Para volver, usa «Reset pseudo states».</p>
       </Section>
       <Section title="El indicador de foco" intro="Es el mismo en todos los componentes. No lo quites ni lo cambies por solo un cambio de color. WCAG 2.4.7, 2.4.11 y 2.4.13.">
         <div className="fx-grid">

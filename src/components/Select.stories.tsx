@@ -86,7 +86,7 @@ const estados: { name: string; force?: VisualState; props?: Record<string, unkno
 export const Estados = meta.story({
   name: 'Estados (cerrado)',
   render: (args) => (
-    <States title="Select" states={estados.map((e) => ({ name: e.name }))}
+    <States title="Select" ancho={4.8} states={estados.map((e) => ({ name: e.name }))}
       render={(s) => {
         const e = estados.find((x) => x.name === s.name)!;
         return <div style={ancho}><Select {...args} id={`estado-${e.name}`} data-state={e.force} {...e.props} /></div>;
@@ -594,7 +594,7 @@ export const ValorLargo = meta.story({
   name: 'Valor largo',
   args: conValorLargo,
   decorators: [estrecho],
-  render: (args) => <div style={{ width: 'calc(var(--size-size-100) * 3)', maxWidth: '100%' }}><Select {...args} /></div>,
+  render: (args) => <div style={ancho}><Select {...args} /></div>,
   play: async ({ canvas, canvasElement, userEvent, step }) => {
     const campo = canvas.getByRole('combobox');
     await step('El valor ocupa una línea y se corta con puntos suspensivos', async () => {
