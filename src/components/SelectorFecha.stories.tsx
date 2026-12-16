@@ -1,7 +1,8 @@
 import preview from '../../.storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
-import { Calendar, DateField } from '.';
-import { a11y } from './docs';
+import { Calendar, CalendarDay, DateField } from '.';
+import { a11y, States } from './docs';
+import { recorrerConTab } from './pruebas';
 
 const today = new Date(2026, 10, 4);
 const sunday = (d: Date) => d.getDay() === 0;
@@ -204,6 +205,24 @@ export const CalendarioMensual = meta.story({
       await userEvent.click(month());
       await userEvent.keyboard('{ArrowDown}{Enter}');
       await expect(canvas.getByRole('grid', { name: 'Diciembre 2026' })).toBeVisible();
+    });
+  },
+});
+export const Numbers = meta.story({
+  name: 'Numbers calendar',
+  render: () => (
+    <States title="Numbers calendar" states={['Default', 'Here', 'Hovered', 'Focused', 'Disabled', 'Selected'].map((name) => ({ name, force: name === 'Hovered' || name === 'Focused' ? name : undefined, disabled: name === 'Disabled' }) as const)}
+      render={(s) => <CalendarDay day={4} label={`4 de noviembre, ${s.name}`} data-state={s.force} disabled={s.disabled} today={s.name === 'Here'} selected={s.name === 'Selected'} />} />
+  ),
+  play: async ({ canvas, userEvent, step }) => {
+    const day = (state: string) => canvas.getByRole('button', { name: `4 de noviembre, ${state}` });
+    await step('Hoy y la fecha elegida se anuncian, no solo se ven', async () => {
+      await expect(day('Here')).toHaveAttribute('aria-current', 'date');
+      await expect(day('Selected')).toHaveAttribute('aria-pressed', 'true');
+    });
+    await step('Tab recorre los días habilitados y salta el deshabilitado', async () => {
+      await expect(day('Disabled')).toBeDisabled();
+      await recorrerConTab(userEvent, ['Default', 'Here', 'Hovered', 'Focused', 'Selected'].map(day));
     });
   },
 });

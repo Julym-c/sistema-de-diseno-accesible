@@ -1,6 +1,6 @@
 import preview from '../../.storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
-import { AppointmentCalendar, ArrowButton, CalendarDay } from '.';
+import { AppointmentCalendar, ArrowButton } from '.';
 import { cerrarAsignacion, ConAsignacion } from './asignacion';
 import { a11y, States } from './docs';
 import { esperarAviso, recorrerConTab } from './pruebas';
@@ -37,7 +37,7 @@ const meta = preview.meta({
   parameters: a11y({
     figma: '2320-5021',
     uso: [
-      'Consulta de los días disponibles para agendar una cita y de los horarios de la fecha seleccionada. También `Arrow icons` y `Numbers calendar`.',
+      'Consulta de los días disponibles para agendar una cita y de los horarios de la fecha seleccionada. También `Arrow icons`.',
       '**Estructura:** navegación de días (flecha anterior, `Subtab` por día, flecha siguiente) y listado de horarios (contador y `Card agenda` con hora, atención, profesional, sede y «Agendar cita»).',
       '### Comportamiento',
       '- Los días van en orden cronológico. Los días sin disponibilidad siguen visibles, pero no se pueden seleccionar.\n- Se muestran **hasta 7 días**: cuántos caben depende del ancho del contenedor. No se aprietan ni bajan de línea; los que no caben pasan al bloque siguiente, y las flechas avanzan de a los que se ven.\n- Todos los días miden lo mismo. Un último bloque incompleto conserva ese ancho y la línea de abajo sigue hasta la flecha.\n- Si cambia el ancho (ventana, giro del celular o zoom), se recalcula sin perder la fecha seleccionada.\n- Las flechas laterales desplazan el rango por bloques y **no cambian la fecha seleccionada**. Se deshabilitan en el primer y último bloque, y permanecen visibles.\n- Al navegar con el teclado hasta un día fuera del rango visible, el calendario se desplaza solo.\n- Los horarios cambian únicamente al confirmar una fecha (`Enter`, `Espacio` o clic).',
@@ -325,24 +325,6 @@ export const Arrows = meta.story({
     });
     await step('Una flecha deshabilitada no responde', async () => {
       await expect(canvas.getByRole('button', { name: 'Left Disabled' })).toBeDisabled();
-    });
-  },
-});
-export const Numbers = meta.story({
-  name: 'Numbers calendar',
-  render: () => (
-    <States title="Numbers calendar" states={['Default', 'Here', 'Hovered', 'Focused', 'Disabled', 'Selected'].map((name) => ({ name, force: name === 'Hovered' || name === 'Focused' ? name : undefined, disabled: name === 'Disabled' }) as const)}
-      render={(s) => <CalendarDay day={4} label={`4 de noviembre, ${s.name}`} data-state={s.force} disabled={s.disabled} today={s.name === 'Here'} selected={s.name === 'Selected'} />} />
-  ),
-  play: async ({ canvas, userEvent, step }) => {
-    const day = (state: string) => canvas.getByRole('button', { name: `4 de noviembre, ${state}` });
-    await step('Hoy y la fecha elegida se anuncian, no solo se ven', async () => {
-      await expect(day('Here')).toHaveAttribute('aria-current', 'date');
-      await expect(day('Selected')).toHaveAttribute('aria-pressed', 'true');
-    });
-    await step('Tab recorre los días habilitados y salta el deshabilitado', async () => {
-      await expect(day('Disabled')).toBeDisabled();
-      await recorrerConTab(userEvent, ['Default', 'Here', 'Hovered', 'Focused', 'Selected'].map(day));
     });
   },
 });

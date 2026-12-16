@@ -28,11 +28,11 @@ export function a11y(d: { figma: string; uso: string; teclado: string; lector: s
 type State = { name: string; force?: VisualState; disabled?: boolean };
 const STATES: State[] = [{ name: 'Enabled' }, { name: 'Hovered', force: 'Hovered' }, { name: 'Focused', force: 'Focused' }, { name: 'Pressed', force: 'Pressed' }, { name: 'Disabled', disabled: true }];
 
-/** Un estado por tarjeta. `ancho` es el de la tarjeta, en múltiplos de `Size/100`. */
+/** Un estado por tarjeta, repartidas a lo ancho. `ancho` es el mínimo de la tarjeta, en múltiplos de `Size/100`. */
 export function States({ title, render, states = STATES, ancho = 1.6 }: { title: string; render: (s: State) => ReactNode; states?: State[]; ancho?: number }) {
   return (
     <section className="sb-states" style={{ '--_ancho': ancho } as React.CSSProperties}>
-      <h3 className={textClass('Headings/H - 18')}>{title}</h3>
+      <h3>{title}</h3>
       <div className="sb-states__grid">
         {states.map((s) => (
           <figure key={s.name} className="sb-states__card">
