@@ -41,6 +41,14 @@ export const paresNoTexto: Par[] = [
   { donde: 'Barra de desplazamiento del Select', color: 'Select/scrollbar/color', fondo: 'Select/list/surface' },
 ];
 
+/** Opciones del botón de pseudoestados de Storybook y para qué sirve cada una. */
+export const estados: [string, string][] = [
+  [':hover', 'El puntero encima: botones, enlaces, pestañas, opciones de lista, tarjetas.'],
+  [':focus-visible', 'El foco del teclado: botones, enlaces, pestañas, casillas, opciones de lista.'],
+  [':focus-within', 'El foco dentro de un campo: campo de texto y Select.'],
+  [':active', 'Mientras se presiona: botones, enlaces y flechas.'],
+];
+
 /** Teclas por componente. Cada fila: teclas (se muestran como teclas) y qué hacen. */
 export const teclado: { componente: string; teclas: [string[], string][] }[] = [
   { componente: 'Botón', teclas: [[['Tab'], 'Lleva el foco al botón.'], [['Enter', 'Espacio'], 'Lo activa.']] },

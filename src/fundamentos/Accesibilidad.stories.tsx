@@ -56,6 +56,10 @@ export const FocoYTeclado = meta.story({
       await expect(canvas.getByRole('checkbox', { name: 'Acepto' })).toBeChecked();
       await userEvent.keyboard(' ');
     });
+    await step('Explica cómo ver cada estado desde Storybook', async () => {
+      const tabla = canvas.getByRole('table', { name: 'Qué marcar para ver cada estado' });
+      for (const opcion of [':hover', ':focus-visible', ':focus-within', ':active']) await expect(tabla).toHaveTextContent(opcion);
+    });
     await step('Las tablas explican las teclas de cada componente', async () => {
       await expect(canvas.getByRole('table', { name: 'Teclas de Modal' })).toHaveTextContent('Escape');
       await expect(canvas.getByRole('table', { name: 'Teclas de Select' })).toHaveTextContent('Cierra sin cambiar el valor');
