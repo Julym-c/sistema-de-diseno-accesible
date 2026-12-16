@@ -86,8 +86,8 @@ Las pruebas de interacción siguen `references/pruebas-apg.md`: todas las filas 
 
 ### 5 · Verificar
 
-1. `npx storybook tools test run --changed` (incluye el addon de a11y). Repasar la tabla de `references/pruebas-apg.md`: cada fila tiene su paso o está anotada como prueba manual.
-2. `npm run tokens -- --check`, `npm run build` y tipos.
+1. Con la edición terminada, lanzar el subagente `verificador` (`.claude/agents/`) indicándole solo el alcance (`--changed`): corre `npm run check`, las pruebas de stories (incluye el addon de a11y), tipos y build, y devuelve un resumen. No editar mientras corre. Si hay fallos, corregir y volver a llamarlo. Si la herramienta en uso no tiene subagentes o no encuentra `verificador`, ejecutar aquí `npm run check`, `npx storybook tools test run --changed` y `npm run build`.
+2. Repasar la tabla de `references/pruebas-apg.md`: cada fila tiene su paso o está anotada como prueba manual. Esto no se delega.
 3. **Lector de pantalla.** Abrir cada story en el panel *Lector de pantalla* y revisar: ninguna frase dice «(sin frase…)»; el nombre sale de la etiqueta y no se repite; lo decorativo no aparece; los avisos llevan la prioridad prevista; el orden de lectura es el del diseño. Todas las filas de la tabla del plan tienen su aserción o están anotadas como manual.
 4. Comparación visual: captura de la story (preview de Storybook, `.claude/launch.json` → `storybook`) junto a la ficha de Figma (`figma_capture_screenshot`). Corregir diferencias o consultarlas.
 
