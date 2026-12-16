@@ -514,10 +514,11 @@ export type Day = { id: string; label: string; slots: Slot[] };
  * Las flechas del teclado solo mueven el foco; `Enter`, `Espacio` o clic seleccionan la fecha.
  * `↓` baja del día a los horarios y `↑` `↓` recorren las tarjetas.
  * Los días sin horarios quedan visibles pero deshabilitados.
+ * Cada bloque muestra los días que caben enteros en el contenedor, hasta `pageSize`, todos del mismo ancho.
  */
 export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSelectDay, onRetry, onSchedule }: {
   days: Day[];
-  /** Cantidad de días visibles en cada bloque */
+  /** Máximo de días visibles en cada bloque; si el contenedor es estrecho se muestran menos */
   pageSize?: number;
   /** Estado de la consulta de horarios de la fecha seleccionada */
   status?: 'ready' | 'loading' | 'error';
@@ -533,14 +534,52 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
   const [focused, setFocused] = useState(firstEnabled);
   const [page, setPage] = useState(() => Math.max(0, Math.floor(firstEnabled / pageSize)));
   const [confirmed, setConfirmed] = useState(false);
+  const [fit, setFit] = useState(pageSize);
+  const perPage = Math.max(1, Math.min(pageSize, fit));
+  const current = useRef({ page, perPage, focused, selected, pageSize });
+  useLayoutEffect(() => { current.current = { page, perPage, focused, selected, pageSize }; });
+
+  /* Cuántos días caben: el ancho de la fila entre el del día más ancho. Se recalcula si cambia el contenedor o la fuente. */
+  useLayoutEffect(() => {
+    const row = tablist.current;
+    if (!row) return;
+    const measure = () => {
+      if (!row.clientWidth) return;
+      const widest = Math.max(1, ...(Array.from(row.children) as HTMLElement[]).map((tab) => {
+        const { hidden } = tab;
+        tab.hidden = false;
+        tab.style.flex = 'none';
+        const width = tab.getBoundingClientRect().width;
+        tab.style.flex = '';
+        tab.hidden = hidden;
+        return width;
+      }));
+      const now = current.current;
+      const next = Math.max(1, Math.min(now.pageSize, Math.floor(row.clientWidth / Math.ceil(widest))));
+      if (next === now.perPage) return;
+      /* El bloque nuevo es el que contiene el día con foco o, si no, la fecha seleccionada o el primer día que se veía. */
+      const onPage = (index: number) => Math.floor(index / now.perPage) === now.page;
+      const anchor = row.contains(document.activeElement) ? now.focused : onPage(now.selected) ? now.selected : now.page * now.perPage;
+      setFit(next);
+      setPage(Math.max(0, Math.floor(anchor / next)));
+    };
+    measure();
+    const observer = new ResizeObserver(() => requestAnimationFrame(measure));
+    observer.observe(row);
+    document.fonts.addEventListener('loadingdone', measure);
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener('loadingdone', measure);
+    };
+  }, [days, pageSize]);
 
   const day = days[selected];
-  const lastPage = Math.max(0, Math.ceil(days.length / pageSize) - 1);
-  const pageOf = (index: number) => Math.floor(index / pageSize);
+  const lastPage = Math.max(0, Math.ceil(days.length / perPage) - 1);
+  const pageOf = (index: number) => Math.floor(index / perPage);
   const enabled = days.map((_, i) => i).filter((i) => days[i].slots.length > 0);
   const visible = enabled.filter((i) => pageOf(i) === page);
   /* Única pestaña alcanzable con Tab: la enfocada, la seleccionada o la primera habilitada del bloque. */
-  const tabbable = [focused, selected].find((i) => visible.includes(i)) ?? visible[0];
+  const tabbable = [focused, selected].find((i) => visible.includes(i)) ?? visible[0] ?? page * perPage;
 
   const focusTab = (index: number) => (tablist.current?.children[index] as HTMLElement | undefined)?.focus();
 
@@ -613,7 +652,7 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
     <div className="ds ds-appointments">
       <div className="ds-appointments__nav">
         <ArrowButton direction="Left" label="Ver días anteriores" disabled={page === 0} onClick={() => move(-1)} />
-        <div ref={tablist} role="tablist" aria-label="Días de atención" className="ds-tablist ds-appointments__days"
+        <div ref={tablist} role="tablist" aria-label="Días de atención" className="ds-tablist ds-appointments__days" style={{ '--_columnas': perPage } as React.CSSProperties}
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(selected); }}>
           {days.map((d, index) => (
             <button key={d.id} type="button" role="tab" id={`${base}-${d.id}`} aria-controls={`${base}-panel`}
