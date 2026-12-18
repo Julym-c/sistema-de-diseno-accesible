@@ -26,7 +26,7 @@ export const paresTexto: Par[] = [
   { donde: 'Opción bajo el puntero', color: 'ListItem/text/enabled', fondo: 'ListItem/enabled/hover' },
   { donde: 'Opción elegida', color: 'ListItem/text/selected', fondo: 'ListItem/selected/default' },
   { donde: 'Descripción en la tarjeta de agenda', color: 'CalendarCard/text/description', fondo: 'CalendarCard/surface' },
-  { donde: 'Inicial de un día sin atención (calendario mensual)', color: 'Brand/Dark gray/400', fondo: 'Brand/Light gray/0', nota: 'Viene así de Figma. La prueba automática no lo detecta.' },
+  { donde: 'Inicial de un día sin atención (calendario mensual)', color: 'DatePicker/weekday/text/unavailable', fondo: 'DatePicker/surface' },
 ];
 
 /** Bordes, iconos e indicadores: WCAG 1.4.11 pide 3:1. */

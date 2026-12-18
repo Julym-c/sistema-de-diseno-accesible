@@ -1,0 +1,8 @@
+/* Páginas de Introducción. Solo variables del sistema; el resto lo pone fundamentos.css. */
+.intro-comparacion { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-size-100) * 4)), 1fr)); gap: var(--size-size-24); align-items: start; }
+.intro-captura { display: flex; flex-direction: column; gap: var(--size-size-8); margin: var(--size-size-0); }
+.intro-captura img { display: block; box-sizing: border-box; width: 100%; max-width: calc(var(--size-size-100) * 12); height: auto; border: var(--size-size-1) solid var(--brand-light-gray-200); border-radius: var(--size-size-8); background: var(--brand-light-gray-0); }
+.intro-cita { margin: var(--size-size-0); padding: var(--size-size-16); border-left: var(--size-size-4) solid var(--brand-blue-sura-900); border-radius: var(--size-size-4); background: var(--brand-blue-sura-50); color: var(--brand-blue-sura-950); }
+.intro-puntos { display: flex; flex-direction: column; }
+.intro-puntos > li { display: flex; flex-direction: column; gap: var(--size-size-8); padding: var(--size-size-16) var(--size-size-0); border-bottom: var(--size-size-1) solid var(--brand-light-gray-200); }
+.intro-enlaces { display: flex; flex-wrap: wrap; gap: var(--size-size-8) var(--size-size-24); margin: var(--size-size-0); padding: var(--size-size-0); list-style: none; }

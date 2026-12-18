@@ -17,7 +17,7 @@ export const familias = [
     figma: 'Icons',
     uso: 'Acciones y ayudas dentro de los componentes. Toman el color del texto que los rodea.',
     prefijo: '',
-    iconos: ['Add', 'Arrow Up', 'Arrow down', 'Arrow left', 'Arrow right', 'arrow_right_alt', 'Calendar', 'Check', 'Checkbox blank', 'Checkbox fill', 'Clock', 'Close', 'Drop down', 'Drop up', 'Profile', 'Visibility', 'Visibility_off', 'Warning'],
+    iconos: ['Add', 'Arrow Up', 'Arrow down', 'Arrow left', 'Arrow right', 'arrow_right_alt', 'Calendar', 'Check', 'Checkbox blank', 'Checkbox fill', 'Clock', 'Close', 'Drop down', 'Drop up', 'indeterminate_check_box', 'indeterminate_check_box_fill', 'Profile', 'Visibility', 'Visibility_off', 'Warning'],
   },
   {
     titulo: 'Estado',

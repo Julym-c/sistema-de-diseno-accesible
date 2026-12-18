@@ -189,14 +189,21 @@
 .ds-checkbox__box { position: relative; flex: none; width: var(--size-size-24); height: var(--size-size-24); }
 .ds-checkbox input { appearance: none; position: absolute; inset: var(--size-size-0); width: 100%; height: 100%; margin: var(--size-size-0); cursor: inherit; }
 .ds-checkbox input:is(:focus-visible, [data-state='Focused']) { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-2); border-radius: var(--focus-radius); }
-.ds-checkbox__blank, .ds-checkbox__fill { position: absolute; inset: var(--size-size-0); display: flex; pointer-events: none; color: var(--checkbox-unselected-icon-default); }
-.ds-checkbox__fill { color: var(--checkbox-selected-icon-default); }
-.ds-checkbox input:not(:checked) ~ .ds-checkbox__fill, .ds-checkbox input:checked ~ .ds-checkbox__blank { display: none; }
-.ds-checkbox:hover input ~ .ds-checkbox__blank, .ds-checkbox input:is([data-state='Hovered'], :focus-visible, [data-state='Focused']) ~ .ds-checkbox__blank { color: var(--checkbox-unselected-icon-hover); }
-.ds-checkbox:hover input ~ .ds-checkbox__fill, .ds-checkbox input:is([data-state='Hovered'], :focus-visible, [data-state='Focused']) ~ .ds-checkbox__fill { color: var(--checkbox-selected-icon-hover); }
-.ds-checkbox input:disabled ~ .ds-checkbox__blank { color: var(--checkbox-unselected-icon-disabled); }
-.ds-checkbox input:disabled ~ .ds-checkbox__fill { color: var(--checkbox-selected-icon-disabled); }
-.ds-checkbox__box:has(input:disabled:not(:checked))::before { content: ''; position: absolute; inset: var(--size-size-4); background: var(--checkbox-unselected-surface-disabled); }
+.ds-checkbox__blank, .ds-checkbox__fill, .ds-checkbox__mixed, .ds-checkbox__mixed-fill { position: absolute; inset: var(--size-size-0); display: flex; pointer-events: none; }
+.ds-checkbox__blank { color: var(--checkbox-unselected-border); }
+.ds-checkbox__fill { color: var(--checkbox-selected-default); }
+.ds-checkbox__mixed, .ds-checkbox__mixed-fill { color: var(--checkbox-indeterminate-default); }
+.ds-checkbox__fill, .ds-checkbox__mixed, .ds-checkbox__mixed-fill { display: none; }
+/* Mixta: en Figma, Default es el dibujo con borde; hover, foco y deshabilitada, el relleno. */
+.ds-checkbox input:checked:not(:indeterminate) ~ .ds-checkbox__fill, .ds-checkbox input:indeterminate ~ .ds-checkbox__mixed { display: flex; }
+.ds-checkbox:hover input:indeterminate ~ .ds-checkbox__mixed, .ds-checkbox input:indeterminate:is(:disabled, :focus-visible, [data-state='Hovered'], [data-state='Focused']) ~ .ds-checkbox__mixed { display: none; }
+.ds-checkbox:hover input:indeterminate ~ .ds-checkbox__mixed-fill, .ds-checkbox input:indeterminate:is(:disabled, :focus-visible, [data-state='Hovered'], [data-state='Focused']) ~ .ds-checkbox__mixed-fill { display: flex; }
+.ds-checkbox input:checked ~ .ds-checkbox__blank, .ds-checkbox input:indeterminate ~ .ds-checkbox__blank { display: none; }
+.ds-checkbox:hover input ~ .ds-checkbox__fill, .ds-checkbox input:is([data-state='Hovered'], :focus-visible, [data-state='Focused']) ~ .ds-checkbox__fill { color: var(--checkbox-selected-hover); }
+.ds-checkbox:hover input ~ .ds-checkbox__mixed-fill, .ds-checkbox input:is([data-state='Hovered'], :focus-visible, [data-state='Focused']) ~ .ds-checkbox__mixed-fill { color: var(--checkbox-indeterminate-hover); }
+.ds-checkbox input:disabled ~ .ds-checkbox__fill { color: var(--checkbox-selected-disabled); }
+.ds-checkbox input:disabled ~ .ds-checkbox__mixed-fill { color: var(--checkbox-indeterminate-disabled); }
+.ds-checkbox__box:has(input:disabled:not(:checked, :indeterminate))::before { content: ''; position: absolute; inset: var(--size-size-4); background: var(--checkbox-unselected-surface); }
 
 /* Modal */
 .ds-modal { width: calc(var(--size-size-100) * 5); max-width: 100%; padding: var(--modal-padding); border: 0; border-radius: var(--modal-radius); background: var(--modal-surface); color: var(--modal-text-description); box-shadow: var(--shadow); }
@@ -238,11 +245,11 @@
 .ds-arrow:is(:active, [data-state='Pressed']) { background: var(--arrow-press-surface); color: var(--arrow-press-icon); }
 .ds-arrow:disabled { background: var(--arrow-disabled-surface); color: var(--arrow-disabled-icon); border-color: var(--arrow-disabled-icon); }
 .ds.ds-arrow:focus-visible { border-radius: var(--arrow-radius); }
-.ds-day { width: var(--size-size-32); height: var(--size-size-32); padding: var(--size-size-0); border: var(--size-size-1) solid transparent; border-radius: var(--size-size-40); background: transparent; color: var(--brand-dark-gray-700); }
-.ds-day:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { background: var(--brand-blue-sura-100); }
-.ds-day[aria-current='date'] { border-color: var(--brand-blue-sura-600); }
-.ds-day[aria-pressed='true'] { background: var(--brand-blue-sura-900); color: var(--brand-light-gray-0); }
-.ds-day:is(:disabled, [aria-disabled='true']) { background: transparent; color: var(--brand-dark-gray-400); text-decoration: line-through; }
+.ds-day { width: var(--size-size-32); height: var(--size-size-32); padding: var(--size-size-0) var(--datepicker-day-padding-x); border: var(--datepicker-day-stroke-today) solid transparent; border-radius: var(--datepicker-day-radius); background: transparent; color: var(--datepicker-day-text-default); }
+.ds-day:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { background: var(--datepicker-day-surface-hover); }
+.ds-day[aria-current='date'] { border-color: var(--datepicker-day-stroke-color-today); }
+.ds-day[aria-pressed='true'] { background: var(--datepicker-day-surface-selected); color: var(--datepicker-day-text-selected); }
+.ds-day:is(:disabled, [aria-disabled='true']) { background: transparent; color: var(--datepicker-day-text-disabled); text-decoration: line-through; }
 .ds-appointments { display: flex; flex-direction: column; gap: var(--size-size-16); }
 .ds-appointments__nav { display: flex; align-items: center; gap: var(--size-size-0); padding-top: var(--size-size-12); }
 .ds-appointments__days { flex: 1; min-width: var(--size-size-0); flex-wrap: nowrap; }
@@ -258,19 +265,30 @@
 .ds-link--action { border: 0; background: transparent; }
 
 /* Calendario mensual (Calendario selector) */
-.ds-calendar { display: flex; flex-direction: column; gap: var(--size-size-16); width: calc(var(--size-size-100) * 4 + var(--size-size-52)); max-width: 100%; padding: var(--size-size-16); border-radius: var(--size-size-12); background: var(--brand-light-gray-0); box-shadow: var(--shadow); }
+.ds-calendar { display: flex; flex-direction: column; gap: var(--datepicker-gap); width: calc(var(--size-size-100) * 4 + var(--size-size-52)); max-width: 100%; padding: var(--datepicker-padding); border-radius: var(--datepicker-radius); background: var(--datepicker-surface); box-shadow: var(--shadow); }
 .ds-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--size-size-8); }
 .ds-calendar__month { text-transform: uppercase; }
-.ds-calendar__arrows { display: flex; gap: var(--size-size-8); }
+.ds-calendar__arrows { display: flex; gap: var(--datepicker-actions-gap); }
 .ds-calendar__grid { width: 100%; border-collapse: collapse; text-align: center; }
-.ds-calendar__grid th { position: relative; padding: var(--size-size-0) var(--size-size-0) var(--size-size-8); border-bottom: var(--size-size-1) solid var(--brand-dark-gray-400); color: var(--brand-dark-gray-700); font-weight: inherit; }
-.ds-calendar__grid th[data-unavailable] { color: var(--brand-dark-gray-400); }
-.ds-calendar__grid th[data-selected] { border-bottom: var(--size-size-2) solid var(--brand-blue-sura-600); color: var(--brand-blue-sura-700); }
-.ds-calendar__grid td { padding: var(--size-size-4) var(--size-size-0); }
-.ds-calendar__grid tbody tr:first-child td { padding-top: var(--size-size-16); }
-/* Desplegable bajo el campo (`Calendario desplegado` en Figma): mismo ancho y montado sobre el texto de ayuda */
+.ds-calendar__grid th { position: relative; padding: var(--size-size-0) var(--size-size-0) var(--datepicker-grid-gap); border-bottom: var(--datepicker-weekday-stroke-divider) solid var(--datepicker-weekday-stroke-color-divider); color: var(--datepicker-day-text-default); font-weight: inherit; }
+.ds-calendar__grid th[data-unavailable] { color: var(--datepicker-weekday-text-unavailable); }
+.ds-calendar__grid th[data-unavailable] > [aria-hidden] { text-decoration: line-through; }
+.ds-calendar__grid th[data-selected] { border-bottom: var(--datepicker-weekday-stroke-active) solid var(--datepicker-weekday-stroke-color-active); color: var(--datepicker-weekday-text-active); }
+.ds-calendar__grid td { padding: calc(var(--datepicker-grid-gap) / 2) var(--size-size-0); }
+.ds-calendar__grid tbody tr:first-child td { padding-top: var(--datepicker-gap); }
+/* Desplegable (`Calendario desplegado` en Figma): mismo ancho que el campo, debajo de la ayuda o del error para no taparlos */
 .ds-datefield { position: relative; width: calc(var(--size-size-100) * 4 + var(--size-size-52)); max-width: 100%; }
-.ds-datepicker { position: absolute; z-index: 1; top: 100%; left: var(--size-size-0); right: auto; width: 100%; margin: calc(-1 * var(--size-size-8)) var(--size-size-0) var(--size-size-0); padding: var(--size-size-0); border: 0; border-radius: var(--size-size-12); background: var(--brand-light-gray-0); box-shadow: var(--shadow); }
+.ds-datepicker { position: absolute; z-index: 1; top: 100%; left: var(--size-size-0); right: auto; width: 100%; margin: var(--size-size-4) var(--size-size-0) var(--size-size-0); padding: var(--size-size-0); border: 0; border-radius: var(--datepicker-radius); background: var(--datepicker-surface); box-shadow: var(--shadow); }
+/* La lista de meses no hace crecer el desplegable: se desplaza por dentro y no se sale de la pantalla. */
+.ds-datepicker .ds-listbox { max-height: calc(var(--size-size-100) * 2 + var(--size-size-40)); overflow-y: auto; }
+.ds-datepicker[data-placement='top'] { top: auto; bottom: calc(100% + var(--size-size-12)); margin: var(--size-size-0); }
+@media (forced-colors: active) {
+  .ds-datepicker { outline: var(--size-size-1) solid CanvasText; }
+  .ds-day { border-color: Canvas; }
+  .ds-day[aria-current='date'] { border-color: CanvasText; }
+  .ds-day[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .ds-day:is(:disabled, [aria-disabled='true']) { color: GrayText; }
+}
 /* En un modal el calendario sobresale. Con poca altura (o mucho zoom) no: el modal se desplaza para no cortarlo. */
 @media (min-height: 44em) { .ds-modal:has(.ds-datepicker[open]) { overflow: visible; } }
 .ds-datepicker .ds-calendar { box-shadow: none; }

@@ -18,6 +18,8 @@
   min-height: 100vh;
 }
 .sb-page--center > * { max-width: 100%; }
+/* El calendario desplegado flota: mientras está abierto se le reserva sitio, para que el centrado lo cuente. */
+.sb-page--center > .ds-datefield:has(.ds-datepicker[open][data-placement='bottom']) { margin-bottom: calc(var(--size-size-100) * 3 + var(--size-size-60)); }
 /* El calendario de citas necesita todo el ancho para sus siete días. */
 .sb-page--center > .ds-appointments { align-self: stretch; }
 /* Los estados ocupan el ancho disponible. */

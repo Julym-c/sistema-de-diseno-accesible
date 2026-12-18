@@ -40,6 +40,8 @@ Lee antes de construir:
 
 ## Flujo
 
+**Regla: primero se tokeniza, después se hace la ficha.** Ninguna ficha se empieza (ni nueva, ni clonando otra) sin pasar antes `scripts/diagnosticar.js` por cada component set y componente que vaya a documentar. Si salen colores, paddings, gaps, radios o grosores sin token semántico, se sigue `references/tokenizar-existente.md`: tabla a July, su «sí», enlazar, y solo entonces la ficha, con los tokens ya puestos. Que July pida «crea la ficha» no se salta este paso: díselo y tráele la tabla. (Se saltó en `Selector de fecha` el 16 de diciembre de 2026.)
+
 **Si la componente ya está dibujada** y hay que pasarla a tokens, sigue `references/tokenizar-existente.md` (usa `scripts/diagnosticar.js` y `scripts/enlazar.js`) en vez de las fases 1 a 3. Las fases de abajo son para una componente nueva.
 
 **Si la componente ya tiene ficha** y hay que llevarle algo que cambió en Storybook o en código, sigue `references/actualizar-ficha.md` en vez de las fases de abajo.

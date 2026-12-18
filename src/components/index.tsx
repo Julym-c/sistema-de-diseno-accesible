@@ -92,7 +92,10 @@ export function TextField({ label, helperText, errorText, trailingIcon, trailing
         {trailingAction}
       </div>
       {helperText && <p id={`${inputId}-help`} className={cx('ds-field__message', p14)}>{helperText}</p>}
-      {errorText && <p id={`${inputId}-error`} className={cx('ds-field__message ds-field__message--error', p14)}><Icon name="Warning" />{errorText}</p>}
+      {/* La región existe antes que el mensaje: así se anuncia el error que aparece al salir del campo. */}
+      <div role="alert">
+        {errorText && <p id={`${inputId}-error`} className={cx('ds-field__message ds-field__message--error', p14)}><Icon name="Warning" />{errorText}</p>}
+      </div>
     </div>
   );
 }
@@ -417,13 +420,17 @@ export function Select({ label, options, value, defaultValue, onChange, helperTe
 }
 
 /** `Checkbox + text` de Figma; con `hideLabel`, el `Checkbox` solo (la etiqueta pasa a ser su nombre accesible). */
-export function Checkbox({ label, hideLabel, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string; hideLabel?: boolean }) {
+export function Checkbox({ label, hideLabel, indeterminate, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label: string; hideLabel?: boolean; /** `Selection=Indeterminate`: «mixta», cuando la casilla resume opciones y solo algunas están marcadas. La persona la marca o desmarca como cualquier otra. */ indeterminate?: boolean }) {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (ref.current) ref.current.indeterminate = !!indeterminate; });
   return (
     <label className={cx('ds ds-checkbox', textClass('Paragraphs/P - 20'))}>
       <span className="ds-checkbox__box">
-        <input type="checkbox" aria-label={hideLabel ? label : undefined} {...rest} />
+        <input ref={ref} type="checkbox" aria-label={hideLabel ? label : undefined} {...rest} />
         <span className="ds-checkbox__blank"><Icon name="Checkbox blank" /></span>
         <span className="ds-checkbox__fill"><Icon name="Checkbox fill" /></span>
+        <span className="ds-checkbox__mixed"><Icon name="indeterminate_check_box" /></span>
+        <span className="ds-checkbox__mixed-fill"><Icon name="indeterminate_check_box_fill" /></span>
       </span>
       {!hideLabel && label}
     </label>
@@ -763,10 +770,11 @@ export function Calendar({ value, today = new Date(), min, isDisabled, onSelect 
         </button>
         <div className="ds-calendar__arrows">
           <ArrowButton direction="Left" label="Mes anterior" disabled={isFirstMonth} onClick={() => {
-            flushSync(() => setFocused(clamp(addMonths(focused, -1))));
+            // Con la lista de meses abierta no hay cuadrícula a la que devolver el foco: la flecha la cierra.
+            flushSync(() => { setMonths(false); setFocused(clamp(addMonths(focused, -1))); });
             if (min && monthStart(clamp(addMonths(focused, -1))) <= monthStart(min)) find('[tabindex="0"][data-date]');
           }} />
-          <ArrowButton direction="Right" label="Mes siguiente" onClick={() => setFocused(addMonths(focused, 1))} />
+          <ArrowButton direction="Right" label="Mes siguiente" onClick={() => { setMonths(false); setFocused(addMonths(focused, 1)); }} />
         </div>
       </div>
 
@@ -782,13 +790,19 @@ export function Calendar({ value, today = new Date(), min, isDisabled, onSelect 
         <table role="grid" aria-labelledby={`${base}-title`} className={cx('ds-calendar__grid', p16)} onKeyDown={onKey}>
           <thead>
             <tr>
-              {WEEKDAYS.map(([short, long], i) => (
-                <th key={long} scope="col" abbr={long} data-selected={value && monthStart(value).getTime() === view.getTime() && value.getDay() === i ? true : undefined}
-                  data-unavailable={days.filter((d) => d.getDay() === i).every(unavailable) || undefined}>
-                  <span aria-hidden="true">{short}</span>
-                  <span className="ds-sr-only">{long}</span>
-                </th>
-              ))}
+              {WEEKDAYS.map(([short, long], i) => {
+                // Habla del día de la semana: que sus fechas de este mes ya hayan pasado no lo cierra.
+                const closed = days.filter((d) => d.getDay() === i).every((d) => !!isDisabled?.(d));
+                // El tachado no se oye: el nombre de la columna también lo dice.
+                const name = closed ? `${long}, sin atención` : long;
+                return (
+                  <th key={long} scope="col" abbr={name} data-selected={value && monthStart(value).getTime() === view.getTime() && value.getDay() === i ? true : undefined}
+                    data-unavailable={closed || undefined}>
+                    <span aria-hidden="true">{short}</span>
+                    <span className="ds-sr-only">{name}</span>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -834,19 +848,29 @@ export function DateField({ label, helperText = 'Día, mes y año con barras. Po
   const [text, setText] = useState(defaultValue ? formatDate(defaultValue) : '');
   const [error, setError] = useState<string>();
   const [open, setOpen] = useState(false);
+  const [above, setAbove] = useState(false);
   const value = parseDate(text);
 
   const validate = () => {
-    if (!text.trim()) return setError(undefined);
+    // El campo vacío se valida al salir de todo el selector, no al pasar al botón del calendario.
+    if (!text.trim()) return;
     if (!value) return setError('Escribe la fecha como día/mes/año. Por ejemplo, 14/03/2027');
-    const early = !!min && value < min && dateKey(value) !== dateKey(min);
-    setError(early || isDisabled?.(value) ? 'Esa fecha no está disponible. Elige otra' : undefined);
+    if (min && value < min && dateKey(value) !== dateKey(min)) {
+      const now = today ?? new Date();
+      const past = value < new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return setError(`${past ? 'Esa fecha ya pasó. ' : ''}Elige una fecha desde el ${formatDate(min)}`);
+    }
+    setError(isDisabled?.(value) ? 'Ese día no hay atención. Elige otro día' : undefined);
   };
   const opener = () => root.current?.querySelector<HTMLElement>('[aria-haspopup="dialog"]');
   /** El calendario y su botón: salir de ellos cierra el desplegable. */
   const belongs = (node: Node) => !!popup.current?.contains(node) || !!opener()?.contains(node);
   const show = () => {
-    flushSync(() => setOpen(true));
+    flushSync(() => { setAbove(false); setOpen(true); });
+    // Se abre hacia arriba solo si abajo no cabe y arriba sí.
+    const height = popup.current?.getBoundingClientRect();
+    const field = root.current?.getBoundingClientRect();
+    if (height && field && height.bottom > window.innerHeight && field.top >= height.height) flushSync(() => setAbove(true));
     popup.current?.querySelector<HTMLElement>('[data-date][tabindex="0"]')?.focus();
   };
   const close = () => {
@@ -870,11 +894,16 @@ export function DateField({ label, helperText = 'Día, mes y año con barras. Po
         e.stopPropagation();
         close();
       }}
-      onBlur={(e) => { if (open && e.relatedTarget && !belongs(e.relatedTarget)) setOpen(false); }}>
-      <TextField label={label} helperText={helperText} errorText={error} required={required} disabled={disabled} inputMode="numeric" value={text}
+      onBlur={(e) => {
+        const next = e.relatedTarget;
+        if (open && next && !belongs(next)) setOpen(false);
+        const leaving = next ? !root.current?.contains(next) : !open;
+        if (leaving && required && !text.trim()) setError('Escribe la fecha o elígela en el calendario');
+      }}>
+      <TextField label={label} helperText={helperText} errorText={error} required={required} disabled={disabled} value={text}
         onChange={(e) => { setText(e.target.value); setError(undefined); onChange?.(parseDate(e.target.value)); }} onBlur={validate}
         trailingAction={<IconButton label={value ? `Cambiar fecha, ${longDate(value)}` : 'Elegir fecha'} icon="Calendar" aria-haspopup="dialog" aria-expanded={open} aria-controls={popupId} disabled={disabled} onClick={() => (open ? close() : show())} />} />
-      <dialog ref={popup} id={popupId} open={open} tabIndex={-1} className="ds ds-datepicker" aria-label="Elegir fecha">
+      <dialog ref={popup} id={popupId} open={open} tabIndex={-1} className="ds ds-datepicker" data-placement={above ? 'top' : 'bottom'} aria-label="Elegir fecha">
         {open && (
           <>
             <Calendar value={value} today={today} min={min} isDisabled={isDisabled} onSelect={(date) => {

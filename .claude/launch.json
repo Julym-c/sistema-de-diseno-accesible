@@ -6,6 +6,5 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "storybook", "--", "--ci"],
       "port": 6006
-    }
-  ]
+    }  ]
 }

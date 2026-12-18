@@ -1,6 +1,6 @@
 {
   "source": "https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/",
-  "readAt": "2026-12-14",
+  "readAt": "2026-12-16",
   "collections": {
     "Primitive": [
       {
@@ -1661,37 +1661,27 @@
         "alias": "Size/Size/2"
       },
       {
-        "name": "Checkbox/unselected/icon/default",
+        "name": "Checkbox/unselected/border",
         "type": "COLOR",
         "alias": "Brand/Dark gray/400"
       },
       {
-        "name": "Checkbox/unselected/icon/hover",
-        "type": "COLOR",
-        "alias": "Brand/Blue SURA/600"
-      },
-      {
-        "name": "Checkbox/unselected/icon/disabled",
-        "type": "COLOR",
-        "alias": "Brand/Dark gray/400"
-      },
-      {
-        "name": "Checkbox/unselected/surface/disabled",
+        "name": "Checkbox/unselected/surface",
         "type": "COLOR",
         "alias": "Brand/Dark gray/200"
       },
       {
-        "name": "Checkbox/selected/icon/default",
+        "name": "Checkbox/selected/default",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/600"
       },
       {
-        "name": "Checkbox/selected/icon/hover",
+        "name": "Checkbox/selected/hover",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/800"
       },
       {
-        "name": "Checkbox/selected/icon/disabled",
+        "name": "Checkbox/selected/disabled",
         "type": "COLOR",
         "alias": "Brand/Dark gray/400"
       },
@@ -1704,6 +1694,21 @@
         "name": "Checkbox/gap",
         "type": "FLOAT",
         "alias": "Size/Size/8"
+      },
+      {
+        "name": "Checkbox/indeterminate/default",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/600"
+      },
+      {
+        "name": "Checkbox/indeterminate/hover",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/800"
+      },
+      {
+        "name": "Checkbox/indeterminate/disabled",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/400"
       },
       {
         "name": "Card/surface",
@@ -1784,6 +1789,111 @@
         "name": "Tooltip/arrow-height",
         "type": "FLOAT",
         "alias": "Size/Size/6"
+      },
+      {
+        "name": "DatePicker/day/text/default",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/700"
+      },
+      {
+        "name": "DatePicker/day/text/disabled",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/400"
+      },
+      {
+        "name": "DatePicker/day/text/selected",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "DatePicker/day/surface/hover",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/100"
+      },
+      {
+        "name": "DatePicker/day/surface/selected",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/900"
+      },
+      {
+        "name": "DatePicker/day/stroke/color-today",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/600"
+      },
+      {
+        "name": "DatePicker/day/stroke/today",
+        "type": "FLOAT",
+        "alias": "Size/Size/1"
+      },
+      {
+        "name": "DatePicker/day/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/40"
+      },
+      {
+        "name": "DatePicker/day/padding-x",
+        "type": "FLOAT",
+        "alias": "Size/Size/4"
+      },
+      {
+        "name": "DatePicker/surface",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/0"
+      },
+      {
+        "name": "DatePicker/padding",
+        "type": "FLOAT",
+        "alias": "Size/Size/16"
+      },
+      {
+        "name": "DatePicker/gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/16"
+      },
+      {
+        "name": "DatePicker/radius",
+        "type": "FLOAT",
+        "alias": "Size/Size/12"
+      },
+      {
+        "name": "DatePicker/actions-gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "DatePicker/grid-gap",
+        "type": "FLOAT",
+        "alias": "Size/Size/8"
+      },
+      {
+        "name": "DatePicker/weekday/stroke/color-divider",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/400"
+      },
+      {
+        "name": "DatePicker/weekday/stroke/divider",
+        "type": "FLOAT",
+        "alias": "Size/Size/1"
+      },
+      {
+        "name": "DatePicker/weekday/stroke/color-active",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/600"
+      },
+      {
+        "name": "DatePicker/weekday/stroke/active",
+        "type": "FLOAT",
+        "alias": "Size/Size/2"
+      },
+      {
+        "name": "DatePicker/weekday/text/active",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/700"
+      },
+      {
+        "name": "DatePicker/weekday/text/unavailable",
+        "type": "COLOR",
+        "alias": "Brand/Dark gray/500"
       }
     ]
   },

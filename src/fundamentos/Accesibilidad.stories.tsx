@@ -5,7 +5,7 @@ import { byName, contrast, resolve } from './datos';
 import { lectores, paresNoTexto, paresTexto, verificacion } from './descripciones-accesibilidad';
 
 // Combinaciones que no cumplen y se aceptan porque vienen así de Figma. Añadir una es una decisión, no un arreglo.
-const excepcionesContraste = ['Inicial de un día sin atención (calendario mensual)'];
+const excepcionesContraste: string[] = [];
 
 const meta = preview.meta({ title: 'Fundamentos/Accesibilidad', component: Contraste, parameters: { controls: { disable: true } } });
 
@@ -20,7 +20,7 @@ export const ContrasteStory = meta.story({
       await expect(canvas.getAllByRole('article')).toHaveLength(paresTexto.length + paresNoTexto.length);
       await expect(canvas.getByRole('article', { name: 'Botón principal' })).toHaveTextContent('Cumple');
       await expect(canvas.getByRole('article', { name: 'Enlace de menú presionado en fondo oscuro' })).toHaveTextContent('Cumple');
-      await expect(canvas.getByRole('article', { name: 'Inicial de un día sin atención (calendario mensual)' })).toHaveTextContent('Por revisar');
+      await expect(canvas.getByRole('article', { name: 'Inicial de un día sin atención (calendario mensual)' })).toHaveTextContent('Cumple');
     });
     await step('Ninguna combinación baja de su mínimo, salvo las excepciones conocidas', async () => {
       const pares = [...paresTexto.map((p) => ({ ...p, min: 4.5 })), ...paresNoTexto.map((p) => ({ ...p, min: 3 }))];

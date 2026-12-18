@@ -495,21 +495,22 @@ Creadas al tokenizar el set `Card agenda`. Ámbito `GAP`. Sincronizadas con `src
 | `CalendarCard/gap/text` | FLOAT | `4` | `Size/Size/4` |
 | `CalendarCard/gap/label` | FLOAT | `2` | `Size/Size/2` |
 
-### Checkbox (9) · añadidas el 14 de diciembre de 2026
+### Checkbox (10) · añadidas el 14 de diciembre de 2026, renombradas el 18 de diciembre de 2026
 
-Creadas al tokenizar `Checkbox` y `Checkbox + text`. Sincronizadas con `src/tokens/figma-tokens.json`.
+Creadas al tokenizar `Checkbox` y `Checkbox + text`. El 18 de diciembre de 2026 July las renombró en Figma (`icon` → `border` o directo) y añadió `indeterminate/*`. Sincronizadas con `src/tokens/figma-tokens.json`.
 
 | Nombre | Tipo | Valor resuelto | Referencia a primitiva |
 |---|---|---|---|
-| `Checkbox/unselected/icon/default` | COLOR | `#878989` | `Brand/Dark gray/400` |
-| `Checkbox/unselected/icon/hover` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
-| `Checkbox/unselected/icon/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
-| `Checkbox/unselected/surface/disabled` | COLOR | `#d0d1d1` | `Brand/Dark gray/200` |
-| `Checkbox/selected/icon/default` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
-| `Checkbox/selected/icon/hover` | COLOR | `#0038d7` | `Brand/Blue SURA/800` |
-| `Checkbox/selected/icon/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `Checkbox/unselected/border` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `Checkbox/unselected/surface` | COLOR | `#d0d1d1` | `Brand/Dark gray/200` |
+| `Checkbox/selected/default` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+| `Checkbox/selected/hover` | COLOR | `#0038d7` | `Brand/Blue SURA/800` |
+| `Checkbox/selected/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
 | `Checkbox/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
 | `Checkbox/gap` | FLOAT | `8` | `Size/Size/8` |
+| `Checkbox/indeterminate/default` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+| `Checkbox/indeterminate/hover` | COLOR | `#0038d7` | `Brand/Blue SURA/800` |
+| `Checkbox/indeterminate/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
 
 ### Card (8) · añadidas el 14 de diciembre de 2026
 
@@ -538,6 +539,34 @@ Creadas al tokenizar `Card`. Sincronizadas con `src/tokens/figma-tokens.json`.
 | `Tooltip/gap` | FLOAT | `8` | `Size/Size/8` |
 | `Tooltip/arrow-width` | FLOAT | `12` | `Size/Size/12` |
 | `Tooltip/arrow-height` | FLOAT | `6` | `Size/Size/6` |
+
+### DatePicker (21) · añadidas el 16 de diciembre de 2026
+
+Enlazadas a `Numbers calendar selector` (`2134:1384`) y `Calendario selector` (`2144:1117`), sin cambios visuales. Ficha: sección `Selector de fecha` (`2463:13260`). Sincronizadas con el código el mismo día.
+
+| Variable | Tipo | Valor | Alias |
+|---|---|---|---|
+| `DatePicker/day/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
+| `DatePicker/day/text/disabled` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `DatePicker/day/text/selected` | COLOR | `#ffffff` | `Brand/Light gray/0` |
+| `DatePicker/day/surface/hover` | COLOR | (el de la primitiva) | `Brand/Blue SURA/100` |
+| `DatePicker/day/surface/selected` | COLOR | (el de la primitiva) | `Brand/Blue SURA/900` |
+| `DatePicker/day/stroke/color-today` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+| `DatePicker/day/stroke/today` | FLOAT | `1` | `Size/Size/1` |
+| `DatePicker/day/radius` | FLOAT | `40` | `Size/Size/40` |
+| `DatePicker/day/padding-x` | FLOAT | `4` | `Size/Size/4` |
+| `DatePicker/surface` | COLOR | `#ffffff` | `Brand/Light gray/0` |
+| `DatePicker/padding` | FLOAT | `16` | `Size/Size/16` |
+| `DatePicker/gap` | FLOAT | `16` | `Size/Size/16` |
+| `DatePicker/radius` | FLOAT | `12` | `Size/Size/12` |
+| `DatePicker/actions-gap` | FLOAT | `8` | `Size/Size/8` |
+| `DatePicker/grid-gap` | FLOAT | `8` | `Size/Size/8` |
+| `DatePicker/weekday/stroke/color-divider` | COLOR | `#878989` | `Brand/Dark gray/400` |
+| `DatePicker/weekday/stroke/divider` | FLOAT | `1` | `Size/Size/1` |
+| `DatePicker/weekday/stroke/color-active` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+| `DatePicker/weekday/stroke/active` | FLOAT | `2` | `Size/Size/2` |
+| `DatePicker/weekday/text/active` | COLOR | (el de la primitiva) | `Brand/Blue SURA/700` |
+| `DatePicker/weekday/text/unavailable` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 
 ## 4. Modos
 
@@ -758,11 +787,11 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Tipo:** conjunto de variantes
 - **Ubicación:** Suelto en la página · nodo [2327:4714](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2327-4714)
 - **Propiedades:** 
-  - `Selection:VARIANT[Active,Inactive] · por defecto: Inactive`
-  - `state:VARIANT[Default,Focused,Disabled,Hovered] · por defecto: Default`
-- **Variantes (8):** `Selection=Inactive, state=Default (24x24)`, `Selection=Inactive, state=Hovered (24x24)`, `Selection=Inactive, state=Disabled (24x24)`, `Selection=Inactive, state=Focused (24x24)`, `Selection=Active, state=Default (24x24)`, `Selection=Active, state=Hovered (24x24)`, `Selection=Active, state=Disabled (24x24)`, `Selection=Active, state=Focused (24x24)`
+  - `Selection:VARIANT[Checked,Unchecked,Indeterminate]`
+  - `State:VARIANT[Default,Focused,Disabled,Hovered] · por defecto: Default`
+- **Variantes (12):** `Selection` (`Checked`, `Unchecked`, `Indeterminate`) × `State` (`Default`, `Focused`, `Disabled`, `Hovered`), todas de 24x24. `Indeterminate` usa `indeterminate_check_box` en Default y `indeterminate_check_box_:fill` en los demás estados.
 - **Variables semánticas:** (global): color-focus, focus-radius, stroke-focus
-- **Primitivas aplicadas directamente:** `Brand/Dark gray/400`, `Brand/Blue  SURA/600`, `Brand/Dark gray/200`, `Brand/Blue  SURA/800`
+- **Primitivas aplicadas directamente:** ninguna (el 18 de diciembre de 2026 todas las capas del estado `Indeterminate` quedaron enlazadas a `Checkbox/indeterminate/*`)
 - **Tokenizado (14 de diciembre de 2026):** colores y separación enlazados a `Checkbox/*`; texto con `Paragraphs/P - 20`, sin tachado. Ficha `Checkbox` ([2411:11618](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2411-11618)), con el set en la columna `Documentation`.
 
 ### `Checkbox + text`
