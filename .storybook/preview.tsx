@@ -21,7 +21,7 @@ export default definePreview({
   parameters: {
     layout: 'fullscreen',
     a11y: { test: 'error' },
-    options: { storySort: { order: ['Fundamentos', 'Componentes'] } },
+    options: { storySort: { order: ['Introducción', ['Por qué se creó', 'Antes y después', 'Por qué un sistema de diseño', 'Alcance y pendientes'], 'Fundamentos', 'Componentes'] } },
     controls: {
       matchers: {
        color: /(background|color)$/i,

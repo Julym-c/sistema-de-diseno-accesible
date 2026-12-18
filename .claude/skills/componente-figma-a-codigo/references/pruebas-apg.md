@@ -72,6 +72,9 @@ https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 | `Tab` llega a la casilla | `toHaveFocus()` |
 | `Espacio` marca y desmarca | `toBeChecked()` / `not.toBeChecked()` |
 | Nombre desde la etiqueta visible | `getByRole('checkbox', { name })` |
+| Casilla mixta (`indeterminate`) | `toBePartiallyChecked()`; `Espacio` la marca y deja de ser parcial |
+| Deshabilitada | `toBeDisabled()` y `Tab` salta a la siguiente casilla enfocable (no basta `not.toHaveFocus()` sobre otra casilla) |
+| Foco visible real | tras `Tab`, `getComputedStyle(...).outlineWidth` es `2px` (los estados forzados con `data-state` no lo prueban) |
 
 ### Tabs · `Tabs` (activación automática), `AppointmentCalendar` (manual)
 
