@@ -183,6 +183,7 @@ export const usos: Record<string, string> = {
   'DatePicker/weekday/stroke/color-divider': 'Línea bajo las iniciales de los días de la semana.',
   'DatePicker/weekday/stroke/color-active': 'Línea bajo el día de la semana de la fecha elegida.',
   'DatePicker/weekday/text/unavailable': 'Inicial de una columna sin atención (va tachada).',
+  'Icon/default': 'Relleno de los iconos de la librería (Icons e Icons state). Cada componente define el color del suyo por estado.',
   'DatePicker/weekday/text/active': 'Inicial del día de la semana de la fecha elegida.',
   'Modal/surface': 'Fondo del modal.',
   'Modal/text/title': 'Título del modal.',

@@ -43,7 +43,12 @@ export const LeadingIcon = meta.story({
   name: 'Leading icon',
   args: { leadingIcon: 'Add', children: 'Agregar' },
   // El icono es decorativo: el nombre accesible sigue siendo solo el texto.
-  play: (context) => probarBoton(context, 'Agregar'),
+  play: async (context) => {
+    await probarBoton(context, 'Agregar');
+    await context.step('El icono mide 26px, como en Figma', async () => {
+      await expect(getComputedStyle(context.canvas.getByRole('button').querySelector('.ds-icon')!).width).toBe('26px');
+    });
+  },
 });
 export const Disabled = meta.story({
   args: { disabled: true },

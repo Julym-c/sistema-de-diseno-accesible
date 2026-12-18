@@ -315,6 +315,9 @@ export const Arrows = meta.story({
       await expect(canvas.getByRole('button', { name: 'Left Enabled' })).toBeVisible();
       await expect(canvas.getByRole('button', { name: 'Right Enabled' })).toBeVisible();
     });
+    await step('El icono de la flecha mide 32px, como en Figma', async () => {
+      await expect(getComputedStyle(enabled[0].querySelector('.ds-icon')!).width).toBe('32px');
+    });
     await step('Tab recorre las habilitadas y salta las deshabilitadas', async () => {
       await recorrerConTab(userEvent, enabled);
     });

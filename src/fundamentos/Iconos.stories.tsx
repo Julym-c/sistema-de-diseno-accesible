@@ -1,9 +1,9 @@
 import preview from '../../.storybook/preview';
 import { expect, waitFor } from 'storybook/test';
-import { Icon, Logo } from '../components';
+import { Icon, IconButton, Logo } from '../components';
 import { textClass } from '../tokens/names.js';
 import { Page, Section } from './comunes';
-import { accesibilidad, ejemplo, familias, intro, logo, tamanos } from './descripciones-iconos';
+import { accesibilidad, conFoco, ejemplo, familias, intro, logo, tamanos } from './descripciones-iconos';
 
 const bold = textClass('Paragraphs/P - 16 Bold');
 const h20 = textClass('Headings/H - 20 Bold');
@@ -21,16 +21,24 @@ function IconosYLogo() {
 
       <Section title="Tamaños">
         <ul className="fx-grid fx-list">
-          {tamanos.map(({ px, icono, uso }) => (
+          {tamanos.map(({ px, icono, uso, codigo }) => (
             <li key={px} className="fx-card">
               <div className={`fx-icon-stage fx-icon-stage--${px}`}><Icon name={icono} /></div>
               <div className="fx-body">
                 <p className={`fx-name ${bold}`}>{px}px</p>
                 <p>{uso}</p>
+                <p>{codigo}</p>
               </div>
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section title={conFoco.titulo} intro={conFoco.uso}>
+        <div className="fx-icon-focus" data-figma={conFoco.figma}>
+          <IconButton label={conFoco.ejemplo.etiqueta} icon={conFoco.ejemplo.icono} data-state="Focused" />
+          <p>{conFoco.nota}</p>
+        </div>
       </Section>
 
       <Section title="Catálogo">
@@ -104,11 +112,16 @@ export const Catalogo = meta.story({
         await expect(canvas.getByRole('list', { name: titulo }).children).toHaveLength(iconos.length);
       }
     });
-    await step('Los dos tamaños se dibujan a su medida', async () => {
+    await step('Los tamaños se dibujan a su medida', async () => {
       for (const { px } of tamanos) {
         const icon = canvasElement.querySelector(`.fx-icon-stage--${px} .ds-icon`)!;
         await expect(getComputedStyle(icon).width).toBe(`${px}px`);
       }
+    });
+    await step('El icono con foco va dentro de un botón con nombre y se dibuja con el contorno de foco', async () => {
+      const boton = canvas.getByRole('button', { name: conFoco.ejemplo.etiqueta });
+      await expect(getComputedStyle(boton).outlineStyle).toBe('solid');
+      await expect(boton.querySelector('.ds-icon')).toHaveAttribute('aria-hidden', 'true');
     });
     await step('El logo se anuncia como «SURA» y la imagen carga', async () => {
       const img = canvas.getByRole('img', { name: 'SURA' }) as HTMLImageElement;

@@ -6,10 +6,22 @@ export const ejemplo = `import { Icon } from '../components';
 
 <Icon name="Calendar" />`;
 
+/** `codigo`: qué componente dibuja cada tamaño. Sin tamaño propio, `Icon` mide 24px. */
 export const tamanos = [
-  { px: 24, icono: 'Calendar', uso: 'Tamaño por defecto: botones, enlaces, campos de texto, listas y calendarios.' },
-  { px: 40, icono: 'check_circle', uso: 'Icono de estado del modal e icono de las tarjetas de servicio.' },
+  { px: 16, icono: 'Warning', uso: 'Icono de aviso dentro del mensaje de error de un campo de texto o de un Select.', codigo: 'Lo dibuja el mensaje de error de los campos.' },
+  { px: 24, icono: 'Calendar', uso: 'Tamaño por defecto: enlaces, campos de texto, listas y calendarios.', codigo: 'Es el tamaño de Icon.' },
+  { px: 26, icono: 'Arrow left', uso: 'Icono dentro de los botones (Primary, Secondary, Outline, Ghost).', codigo: 'Lo dibuja el botón (Button).' },
+  { px: 32, icono: 'Arrow right', uso: 'Icono de las flechas laterales del calendario (Arrow icons).', codigo: 'Lo dibuja la flecha (Arrow).' },
+  { px: 40, icono: 'check_circle', uso: 'Icono de estado del modal e icono de las tarjetas de servicio.', codigo: 'Lo dibuja el modal y la tarjeta (Card).' },
 ] as const;
+
+export const conFoco = {
+  titulo: 'Icono con foco',
+  figma: 'Icons state',
+  uso: 'El icono no recibe foco: lo recibe el control que lo contiene, como el botón de cerrar del modal. Icons state muestra ese contorno alrededor del icono (color-focus, stroke-focus y focus-radius).',
+  ejemplo: { icono: 'Close', etiqueta: 'Cerrar' },
+  nota: 'Con foco de teclado, el botón dibuja este contorno; aquí se fuerza para verlo.',
+} as const;
 
 export const familias = [
   {

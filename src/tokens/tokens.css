@@ -386,6 +386,7 @@
   --datepicker-weekday-stroke-active: var(--size-size-2);
   --datepicker-weekday-text-active: var(--brand-blue-sura-700);
   --datepicker-weekday-text-unavailable: var(--brand-dark-gray-500);
+  --icon-default: var(--brand-blue-sura-600);
   --shadow: 2px 2px 4px #00000040;
   --shadow-number: 0px 2px 6px #0000004d;
   --shadow-list: 0px 4px 8px #00000040, 0px 1px 3px #00000040;

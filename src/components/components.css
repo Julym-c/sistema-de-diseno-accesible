@@ -17,6 +17,10 @@
 .ds-icon--missing { background: none; border: var(--size-size-1) dashed currentColor; }
 
 .ds-icon--original { background: none; }
+/* Tamaños de Figma: 26 en los botones, 16 en el aviso de error y 32 en las flechas del calendario. */
+.ds-button .ds-icon { width: var(--size-size-26); height: var(--size-size-26); }
+.ds-field__message .ds-icon { width: var(--size-size-16); height: var(--size-size-16); }
+.ds-arrow .ds-icon { width: var(--size-size-32); height: var(--size-size-32); }
 /* En contraste forzado el sistema borra los fondos, y el dibujo del icono es un fondo: se pinta con el color del texto que lo rodea. */
 @media (forced-colors: active) {
   .ds-icon:not(.ds-icon--missing, .ds-icon--original) { forced-color-adjust: none; background: CanvasText; }

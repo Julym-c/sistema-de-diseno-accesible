@@ -64,11 +64,15 @@ export const Filled = meta.story({
 export const ErrorState = meta.story({
   name: 'Error',
   args: { defaultValue: 'abc', errorText: 'Ingresa solo números' },
-  play: async ({ canvas, userEvent, step }) => {
+  play: async ({ canvas, canvasElement, userEvent, step }) => {
     const input = canvas.getByRole('textbox');
+    const iconoAviso = () => canvasElement.querySelector('.ds-field__message .ds-icon')!;
     await step('El error se anuncia junto al campo', async () => {
       await expect(input).toHaveAttribute('aria-invalid', 'true');
       await expect(input).toHaveAccessibleDescription('Ingresa solo números');
+    });
+    await step('El icono de aviso del mensaje mide 16px, como en Figma', async () => {
+      await expect(getComputedStyle(iconoAviso()).width).toBe('16px');
     });
     await step('El borde de error se mantiene con texto escrito', async () => {
       // El color se lee del token, para no repetir aquí el valor de Figma
