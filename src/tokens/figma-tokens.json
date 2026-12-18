@@ -1894,6 +1894,11 @@
         "name": "DatePicker/weekday/text/unavailable",
         "type": "COLOR",
         "alias": "Brand/Dark gray/500"
+      },
+      {
+        "name": "Icon/default",
+        "type": "COLOR",
+        "alias": "Brand/Blue SURA/600"
       }
     ]
   },

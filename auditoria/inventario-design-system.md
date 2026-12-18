@@ -568,6 +568,12 @@ Enlazadas a `Numbers calendar selector` (`2134:1384`) y `Calendario selector` (`
 | `DatePicker/weekday/text/active` | COLOR | (el de la primitiva) | `Brand/Blue SURA/700` |
 | `DatePicker/weekday/text/unavailable` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 
+### Icon (1) · añadida el 18 de diciembre de 2026
+
+Enlazada a los 22 rellenos de `Icons` y `Icons state` (antes `Brand/Blue SURA/600` directo), sin cambios visuales. Ficha: sección `Iconos` (`2477:14094`). `Icons Sura` conserva sus colores a mano. Sincronizada con el código el mismo día (379 variables).
+
+| `Icon/default` | COLOR | `#005dff` | `Brand/Blue SURA/600` |
+
 ## 4. Modos
 
 Cada colección tiene un solo modo, `Mode 1`; los valores de las tablas anteriores son los de ese modo. No hay modo oscuro como modo de Figma: se resuelve con nombres (`LinkMenu/dark/...`, `LinkMenu/light/...`, `color-focusDark`) y con la propiedad de variante `Mode` de `Link menu`.
@@ -933,7 +939,8 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Tipo:** conjunto de variantes
 - **Ubicación:** Suelto en la página · nodo [2263:2266](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2263-2266)
 - **Propiedades:** 
-  - `state:VARIANT[focus,enabled] · por defecto: enabled`
+  - `State:VARIANT[Enabled,Focused] · por defecto: Focused` (nombres actuales en Figma)
+- **Variables semánticas:** Icon: default · (global): color-focus, focus-radius, stroke-focus
 - **Variantes (2):** `state=enabled (24x24)`, `state=focus (24x24)`
 
 ### `Icons`
@@ -941,7 +948,9 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Tipo:** conjunto de variantes
 - **Ubicación:** Suelto en la página · nodo [2090:2669](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2090-2669)
 - **Propiedades:** 
-  - `Icon:VARIANT[Arrow Up,Arrow down,Arrow right,Arrow left,Warning,Drop down,Drop up,Profile,Check,Visibility,Visibility_off,Calendar,Clock,Close,Add,arrow_right_alt,Checkbox blank,Checkbox fill] · por defecto: Arrow Up`
+  - `Icon:VARIANT[Arrow Up,Arrow down,Arrow right,Arrow left,Warning,Drop down,Drop up,Profile,Check,Visibility,Visibility_off,Calendar,Clock,Close,Add,arrow_right_alt,Checkbox blank,Checkbox fill,indeterminate_check_box,indeterminate_check_box_:fill] · por defecto: Arrow Up` (20 variantes; actualizado el 18 de diciembre de 2026)
+- **Ubicación actual:** ficha `Iconos`, columna `Documentation` (movido desde la página)
+- **Variables semánticas:** Icon: default
 
 ### `Icons Sura`
 
