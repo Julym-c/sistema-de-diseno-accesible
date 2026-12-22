@@ -258,8 +258,9 @@ export const Ancho = meta.story({
     const contenedor = canvas.getByTestId('contenedor');
     const fila = canvas.getByRole('tablist');
     const anchos = () => canvas.getAllByRole('tab').map((t) => Math.round(t.getBoundingClientRect().width));
-    // Los que caben según el día más ancho. Depende de la fuente: sin FS Joey los anchos cambian.
-    const caben = () => Math.min(7, Math.max(1, Math.floor(fila.clientWidth / Math.ceil(Math.max(...(Array.from(fila.children) as HTMLElement[]).map((t) => {
+    // Ancho del día más largo (depende de la fuente). Se mide una sola vez y fuera de `waitFor`:
+    // cambiar la página dentro de la espera la vuelve a disparar sin fin.
+    const masAncho = Math.ceil(Math.max(...(Array.from(fila.children) as HTMLElement[]).map((t) => {
       const { hidden } = t;
       t.hidden = false;
       t.style.flex = 'none';
@@ -267,7 +268,8 @@ export const Ancho = meta.story({
       t.style.flex = '';
       t.hidden = hidden;
       return ancho;
-    }))))));
+    })));
+    const caben = () => Math.min(7, Math.max(1, Math.floor(fila.clientWidth / masAncho)));
     const medir = async (cientos: number) => {
       contenedor.style.width = `calc(var(--size-size-100) * ${cientos})`;
       // Espera a que el ResizeObserver recalcule: los días llenan la fila sin salirse ni cortarse.
