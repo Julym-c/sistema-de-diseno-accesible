@@ -482,12 +482,14 @@ export function Card({ text, icon = 'Medico', href, ...rest }: Anchor & { text: 
 }
 
 export function CardAgenda({ hora, acceso, profesional, sede, onSchedule }: { hora: string; acceso: string; profesional: string; sede: string; onSchedule?: () => void }) {
+  const id = useId();
   return (
     <article className="ds ds-agenda">
       <div className="ds-agenda__main">
-        <div className={cx('ds-agenda__time', h20)}><Icon name="Clock" />{hora}</div>
+        <div id={`${id}-hora`} className={cx('ds-agenda__time', h20)}><Icon name="Clock" />{hora}</div>
         <div className="ds-agenda__info">
-          <h3 className={h20}>{acceso}</h3>
+          {/* El nombre del encabezado incluye la hora: es lo que distingue una tarjeta de otra. */}
+          <h3 id={`${id}-acceso`} aria-labelledby={`${id}-hora ${id}-acceso`} className={h20}>{acceso}</h3>
           <p className={p16}><span className={p16b}>Profesional:</span> {profesional}</p>
           <p className={p16}><span className={p16b}>Sede:</span> {sede}</p>
         </div>
@@ -506,10 +508,16 @@ export function ArrowButton({ direction, label, ...rest }: Native & { direction:
 }
 
 export function CalendarDay({ day, label, selected, today, ...rest }: Native & { day: number; label: string; selected?: boolean; today?: boolean }) {
+  const id = useId();
+  /* Elegir una fecha no es activar y desactivar un botón, así que no usa `aria-pressed`. La celda lleva
+     `aria-selected`; como el foco está en el botón, la elección va además en su descripción. */
   return (
-    <button type="button" aria-label={label} aria-pressed={!!selected} aria-current={today ? 'date' : undefined} className={cx('ds ds-day', p16)} {...rest}>
-      {day}
-    </button>
+    <>
+      <button type="button" aria-label={label} data-selected={selected || undefined} aria-describedby={selected ? id : undefined} aria-current={today ? 'date' : undefined} className={cx('ds ds-day', p16)} {...rest}>
+        {day}
+      </button>
+      {selected && <span id={id} hidden>Fecha elegida</span>}
+    </>
   );
 }
 
@@ -519,28 +527,44 @@ export type Day = { id: string; label: string; slots: Slot[] };
 /**
  * Navegación de días + lista de agenda (patrón ARIA Tabs con activación manual).
  * Las flechas del teclado solo mueven el foco; `Enter`, `Espacio` o clic seleccionan la fecha.
- * `↓` baja del día a los horarios y `↑` `↓` recorren las tarjetas.
+ * Las flechas dan la vuelta; `↓` baja de la fecha seleccionada a los horarios y `↑` `↓` recorren las tarjetas.
+ * Sin horarios para la fecha, el listado lo dice y ofrece «Ver citas disponibles».
  * Los días sin horarios quedan visibles pero deshabilitados.
  * Cada bloque muestra los días que caben enteros en el contenedor, hasta `pageSize`, todos del mismo ancho.
  */
-export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSelectDay, onRetry, onSchedule }: {
+export function AppointmentCalendar({ days, initialDayId, pageSize = 7, status = 'ready', onSelectDay, onRetry, onSchedule, onShowAvailable }: {
   days: Day[];
+  /** Fecha elegida de entrada (por ejemplo, desde el filtro); sin ella, la primera con horarios */
+  initialDayId?: string;
   /** Máximo de días visibles en cada bloque; si el contenedor es estrecho se muestran menos */
   pageSize?: number;
   /** Estado de la consulta de horarios de la fecha seleccionada */
   status?: 'ready' | 'loading' | 'error';
   onSelectDay?: (day: Day) => void;
   onRetry?: () => void;
-  onSchedule?: (slot: Slot) => void;
+  /** Recibe el horario elegido y el día al que pertenece */
+  onSchedule?: (slot: Slot, day: Day) => void;
+  /** «Ver citas disponibles» cuando ninguno de los días tiene horarios: consultar otras fechas */
+  onShowAvailable?: () => void;
 }) {
   const base = useId();
   const tablist = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const firstEnabled = days.findIndex((d) => d.slots.length > 0);
-  const [selected, setSelected] = useState(firstEnabled);
-  const [focused, setFocused] = useState(firstEnabled);
-  const [page, setPage] = useState(() => Math.max(0, Math.floor(firstEnabled / pageSize)));
-  const [confirmed, setConfirmed] = useState(false);
+  const [initial] = useState(() => {
+    const asked = days.findIndex((d) => d.id === initialDayId);
+    return asked < 0 ? firstEnabled : asked;
+  });
+  const [selected, setSelected] = useState(initial);
+  const [focused, setFocused] = useState(initial);
+  const [page, setPage] = useState(() => Math.max(0, Math.floor(initial / pageSize)));
+  /* Qué se anuncia: nada al cargar; después, lo último que cambió (la consulta o el rango de días). */
+  const [notice, setNotice] = useState<'query' | 'range' | null>(null);
+  const [lastStatus, setLastStatus] = useState(status);
+  if (status !== lastStatus) {
+    setLastStatus(status);
+    setNotice('query');
+  }
   const [fit, setFit] = useState(pageSize);
   const perPage = Math.max(1, Math.min(pageSize, fit));
   const current = useRef({ page, perPage, focused, selected, pageSize });
@@ -596,13 +620,15 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
     if (days[index].slots.length === 0) return;
     setSelected(index);
     setFocused(index);
-    setConfirmed(true);
+    setNotice('query');
     onSelectDay?.(days[index]);
   };
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    /* Flecha abajo entra a los horarios; si no hay, la página se desplaza como siempre. */
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    /* Flecha abajo entra a los horarios solo desde la fecha seleccionada, que es de quien son; si no, la página se desplaza. */
     if (e.key === 'ArrowDown') {
+      if (index !== selected) return;
       const [first] = scheduleButtons();
       if (!first) return;
       e.preventDefault();
@@ -610,10 +636,10 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
       return;
     }
     const to = {
-      ArrowRight: enabled.find((i) => i > index),
-      ArrowLeft: [...enabled].reverse().find((i) => i < index),
-      Home: visible[0],
-      End: visible[visible.length - 1],
+      ArrowRight: enabled.find((i) => i > index) ?? enabled[0],
+      ArrowLeft: [...enabled].reverse().find((i) => i < index) ?? enabled[enabled.length - 1],
+      Home: enabled[0],
+      End: enabled[enabled.length - 1],
     }[e.key];
     if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
@@ -641,19 +667,38 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
 
   const move = (step: -1 | 1) => {
     const next = page + step;
-    flushSync(() => setPage(next));
+    flushSync(() => { setPage(next); setNotice('range'); });
     /* El botón queda deshabilitado en el límite: se lleva el foco a un día para no perderlo. */
     if (next === 0 || next === lastPage) {
       tablist.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
     }
   };
 
-  const dayName = day?.label.replace(/\s+/g, ' ').trim().toLowerCase();
-  const announcement = !confirmed ? '' : {
-    ready: `Se actualizaron los horarios disponibles para el ${dayName}`,
-    loading: `Actualizando los horarios del ${dayName}`,
-    error: `No fue posible consultar los horarios del ${dayName}`,
-  }[status];
+  const nameOf = (d?: Day) => d?.label.replace(/\s+/g, ' ').trim().toLowerCase();
+  const dayName = nameOf(day);
+  const empty = !day || day.slots.length === 0;
+  const emptyMessage = `Lo sentimos, no hay citas disponibles ${day ? `para el ${dayName}` : 'en estas fechas'}.`;
+  const forDay = day ? ` del ${dayName}` : '';
+  const onPage = days.slice(page * perPage, (page + 1) * perPage);
+  const announcement = notice === null ? '' : notice === 'range'
+    ? onPage.length === 1 ? `Día visible: ${nameOf(onPage[0])}` : `Días visibles: del ${nameOf(onPage[0])} al ${nameOf(onPage[onPage.length - 1])}`
+    : {
+      ready: empty ? emptyMessage : `Se actualizaron los horarios disponibles para el ${dayName}`,
+      loading: `Actualizando los horarios${forDay}`,
+      error: `No fue posible consultar los horarios${forDay}`,
+    }[status];
+
+  /* Los botones de estos avisos desaparecen al usarlos: antes, el foco pasa al listado. */
+  const retry = () => {
+    panel.current?.focus();
+    onRetry?.();
+  };
+  const showAvailable = () => {
+    panel.current?.focus();
+    if (firstEnabled < 0) { onShowAvailable?.(); return; }
+    setPage(pageOf(firstEnabled));
+    select(firstEnabled);
+  };
 
   return (
     <div className="ds ds-appointments">
@@ -663,7 +708,7 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
           onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(selected); }}>
           {days.map((d, index) => (
             <button key={d.id} type="button" role="tab" id={`${base}-${d.id}`} aria-controls={`${base}-panel`}
-              aria-selected={index === selected} aria-disabled={d.slots.length === 0 || undefined} tabIndex={index === tabbable ? 0 : -1}
+              aria-selected={index === selected} aria-disabled={d.slots.length === 0 || undefined} aria-posinset={index + 1} aria-setsize={days.length} tabIndex={index === tabbable ? 0 : -1}
               hidden={pageOf(index) !== page} className={cx('ds ds-tab ds-tab--subtab', h20)}
               onClick={() => select(index)} onKeyDown={(e) => onKey(e, index)}>
               {d.label}
@@ -673,18 +718,25 @@ export function AppointmentCalendar({ days, pageSize = 7, status = 'ready', onSe
         <ArrowButton direction="Right" label="Ver días siguientes" disabled={page === lastPage} onClick={() => move(1)} />
       </div>
 
-      <div ref={panel} onKeyDown={onPanelKey} role="tabpanel" id={`${base}-panel`} aria-labelledby={day ? `${base}-${day.id}` : undefined} aria-busy={status === 'loading' || undefined} className="ds-appointments__panel">
+      <div ref={panel} onKeyDown={onPanelKey} role="tabpanel" tabIndex={0} id={`${base}-panel`} aria-labelledby={day ? `${base}-${day.id}` : undefined} aria-label={day ? undefined : 'Horarios'} aria-busy={status === 'loading' || undefined} className="ds ds-appointments__panel">
         {status === 'loading' && <p className={cx('ds-appointments__message', p16)}>Actualizando horarios…</p>}
         {status === 'error' && (
           <div className="ds-appointments__error">
             <p className={cx('ds-appointments__message', p16)}><Icon name="Warning" />No fue posible consultar los horarios.</p>
-            <Button variant="outline" onClick={onRetry}>Intentar nuevamente</Button>
+            <Button variant="outline" onClick={retry}>Intentar nuevamente</Button>
           </div>
         )}
-        {status === 'ready' && day && (
+        {status === 'ready' && empty && (
+          <div className="ds-appointments__empty">
+            <Icon name="Calendar" />
+            <p className={h20}>{emptyMessage}</p>
+            {(firstEnabled >= 0 || onShowAvailable) && <Button onClick={showAvailable}>Ver citas disponibles</Button>}
+          </div>
+        )}
+        {status === 'ready' && day && !empty && (
           <>
-            <p className={cx('ds-appointments__count', textClass('Headings/H - 18'))}>Horarios disponibles: <span>{day.slots.length}</span></p>
-            {day.slots.map((s) => <CardAgenda key={`${s.hora}-${s.profesional}`} {...s} onSchedule={() => onSchedule?.(s)} />)}
+            <h2 className={cx('ds-appointments__count', textClass('Headings/H - 18'))}>Horarios del {dayName}: <span>{day.slots.length}</span></h2>
+            {day.slots.map((s) => <CardAgenda key={`${s.hora}-${s.profesional}`} {...s} onSchedule={() => onSchedule?.(s, day)} />)}
           </>
         )}
       </div>

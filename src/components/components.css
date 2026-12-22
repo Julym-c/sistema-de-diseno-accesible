@@ -123,6 +123,9 @@
 .ds-tab--subtab[aria-selected='true'] { color: var(--tab-subtab-selected-default); }
 .ds-tab--subtab[aria-selected='true']:is(:hover, :focus-visible) { color: var(--tab-subtab-selected-hover); }
 .ds-tab--subtab[aria-disabled='true'] { color: var(--tab-subtab-disabled-default); }
+/* La fecha o sección elegida no depende solo del color (WCAG 1.4.1): línea más gruesa. */
+.ds-tab--subtab[aria-selected='true'], .ds-tab--subtab[aria-selected='true']:is(:hover, :focus-visible) { border-bottom-width: var(--tab-subtab-stroke-selected); }
+@media (forced-colors: active) { .ds-tab--subtab[aria-selected='true'] { border-bottom-color: Highlight; } }
 .ds-tabpanel { padding: var(--size-size-16); }
 
 /* Lista de opciones */
@@ -252,7 +255,7 @@
 .ds-day { width: var(--size-size-32); height: var(--size-size-32); padding: var(--size-size-0) var(--datepicker-day-padding-x); border: var(--datepicker-day-stroke-today) solid transparent; border-radius: var(--datepicker-day-radius); background: transparent; color: var(--datepicker-day-text-default); }
 .ds-day:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { background: var(--datepicker-day-surface-hover); }
 .ds-day[aria-current='date'] { border-color: var(--datepicker-day-stroke-color-today); }
-.ds-day[aria-pressed='true'] { background: var(--datepicker-day-surface-selected); color: var(--datepicker-day-text-selected); }
+.ds-day[data-selected] { background: var(--datepicker-day-surface-selected); color: var(--datepicker-day-text-selected); }
 .ds-day:is(:disabled, [aria-disabled='true']) { background: transparent; color: var(--datepicker-day-text-disabled); text-decoration: line-through; }
 .ds-appointments { display: flex; flex-direction: column; gap: var(--size-size-16); }
 .ds-appointments__nav { display: flex; align-items: center; gap: var(--size-size-0); padding-top: var(--size-size-12); }
@@ -262,7 +265,11 @@
 /* Todos los días miden lo mismo: el ancho de la fila entre los que caben (--_columnas). */
 .ds-appointments__days > .ds-tab.ds-tab--subtab[role='tab'] { flex: 0 0 calc(100% / var(--_columnas)); min-width: var(--size-size-0); padding-inline: var(--size-size-8); white-space: pre; }
 .ds-appointments__panel { display: flex; flex-direction: column; gap: var(--size-size-16); padding: var(--size-size-0) var(--size-size-24); }
-.ds-appointments__count, .ds-appointments__message { display: flex; gap: var(--size-size-4); margin: var(--size-size-0); color: var(--brand-dark-gray-500); }
+.ds-appointments__count, .ds-appointments__message, .ds-appointments__empty { display: flex; gap: var(--size-size-4); margin: var(--size-size-0); color: var(--brand-dark-gray-500); }
+.ds-appointments__count { display: block; }
+.ds-appointments__empty { display: flex; flex-direction: column; align-items: center; gap: var(--size-size-16); padding: var(--size-size-24) var(--size-size-0); text-align: center; }
+.ds-appointments__empty p { margin: var(--size-size-0); }
+.ds-appointments__empty .ds-icon { width: var(--size-size-40); height: var(--size-size-40); }
 .ds-appointments__count span { color: var(--brand-blue-sura-600); }
 .ds-appointments__error { display: flex; flex-direction: column; align-items: flex-start; gap: var(--size-size-16); }
 .ds-sr-only { position: absolute; width: var(--size-size-1); height: var(--size-size-1); margin: calc(-1 * var(--size-size-1)); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -290,7 +297,7 @@
   .ds-datepicker { outline: var(--size-size-1) solid CanvasText; }
   .ds-day { border-color: Canvas; }
   .ds-day[aria-current='date'] { border-color: CanvasText; }
-  .ds-day[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .ds-day[data-selected] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .ds-day:is(:disabled, [aria-disabled='true']) { color: GrayText; }
 }
 /* En un modal el calendario sobresale. Con poca altura (o mucho zoom) no: el modal se desplaza para no cortarlo. */

@@ -2,16 +2,16 @@
 
 Design System documentado en **Storybook**, con componentes React y criterios de accesibilidad **WCAG 2.2**. Se creó para el proyecto «Solicitar cita con especialista en SURA» del curso de diseño accesible.
 
-La fuente de verdad es el archivo de Figma [Curso intensivo de diseño accesible - weAAAre](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/) (páginas `-> Brief`, `Fundamentos` y `Librería`). Desde este repositorio no se modifica Figma.
+La fuente de verdad es el archivo de Figma [Curso intensivo de diseño accesible - weAAAre](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/) (páginas `-> Brief`, `Fundamentos` y `Librería`). Figma solo se modifica con la skill `crear-componente-figma` y con aprobación previa.
 
 ## Qué incluye
 
-- **Fundamentos:** colores, tipografía, espaciado y dimensiones, con 311 variables y 12 estilos de texto tomados de Figma, además de iconos y logo.
+- **Fundamentos:** colores, tipografía, espaciado y dimensiones, con 380 variables y 12 estilos de texto tomados de Figma, además de iconos y logo.
 - **Componentes**, con variantes, estados, teclado y lectores de pantalla:
   - Acciones: botones (`primary`, `secondary`, `outline`, `ghost`), botón de icono y botón de enlace.
   - Navegación: enlaces, menú de enlaces y pestañas.
-  - Formularios: campo de texto, selector de fecha, lista de selección y casilla.
-  - Contenedores: modal y tarjetas.
+  - Formularios: campo de texto, selector de fecha, `Select`, lista de selección y casilla.
+  - Contenedores: modal, tarjetas y `Tooltip`.
   - Calendario: calendario de citas y calendario mensual.
 - **Pruebas:** cada story se prueba con Vitest y con las comprobaciones de accesibilidad de Storybook.
 
@@ -52,4 +52,4 @@ El Design System usa **FS Joey**, una fuente comercial. **No está incluida en e
 
 ## Estado
 
-Pendiente: lista desplegable (`Select`, `Combobox`, `Dropdown Menu`), pruebas manuales con lector de pantalla y zoom 200 % y 400 %, y las decisiones abiertas de `memory.md`.
+Pendiente: `Combobox` y `Dropdown Menu`, pruebas manuales con lector de pantalla y zoom 200 % y 400 %, y las decisiones abiertas de `memory.md`.

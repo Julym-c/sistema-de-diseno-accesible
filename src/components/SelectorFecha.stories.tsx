@@ -17,7 +17,7 @@ const meta = preview.meta({
       figma: '2144-1117',
       uso: 'Calendario que abre un campo de texto con opción de fecha (`Calendario selector` + `Numbers calendar selector`). La fecha se puede escribir como día/mes/año o elegir en el calendario. Es distinto del calendario de citas, que muestra la disponibilidad con pestañas y tarjetas.',
       teclado: 'El botón del campo despliega el calendario debajo, con el foco en la fecha seleccionada o en hoy. `←` `→` cambian de día, `↑` `↓` de semana, `Home` y `End` van al inicio y fin de la semana, `RePág` y `AvPág` cambian de mes (con `Shift`, de año). `Enter` o `Espacio` eligen; `Escape` cierra y devuelve el foco. Un clic fuera o salir con `Tab` también lo cierran. El título del mes despliega la lista de meses.',
-      lector: 'El botón anuncia si el calendario está desplegado (`aria-expanded`). Diálogo no modal «Elegir fecha» con una cuadrícula (`role="grid"`) nombrada por el mes. Cada día se lee completo («viernes, 13 de noviembre de 2026»); hoy usa `aria-current="date"` y los días sin atención `aria-disabled="true"`. Flechas «Mes anterior» y «Mes siguiente». La inicial de la columna se tacha y se lee «sin atención» solo si ese día de la semana no se atiende, no porque sus fechas ya hayan pasado. Los errores se anuncian al salir del campo y dicen cómo corregir: «Esa fecha ya pasó. Elige una fecha desde el 04/11/2026», «Ese día no hay atención. Elige otro día» y, si es obligatorio y queda vacío, «Escribe la fecha o elígela en el calendario».',
+      lector: 'El botón anuncia si el calendario está desplegado (`aria-expanded`). Diálogo no modal «Elegir fecha» con una cuadrícula (`role="grid"`) nombrada por el mes. Cada día se lee completo («viernes, 13 de noviembre de 2026»); la celda elegida lleva `aria-selected` y su botón se describe como «Fecha elegida» (no es un botón de alternar, sin `aria-pressed`); hoy usa `aria-current="date"` y los días sin atención `aria-disabled="true"`. Flechas «Mes anterior» y «Mes siguiente». La inicial de la columna se tacha y se lee «sin atención» solo si ese día de la semana no se atiende, no porque sus fechas ya hayan pasado. Los errores se anuncian al salir del campo y dicen cómo corregir: «Esa fecha ya pasó. Elige una fecha desde el 04/11/2026», «Ese día no hay atención. Elige otro día» y, si es obligatorio y queda vacío, «Escribe la fecha o elígela en el calendario».',
       wcag: '1.3.1 (A) · 2.1.1 (A) · 2.4.3 (A) · 3.3.1 (A) · 3.3.2 (A) · 4.1.2 (A) · 2.4.7 (AA) · 2.5.8 (AA) · 3.3.3 (AA)',
       extra: '**Decisiones de implementación (Figma no tiene especificación escrita de este calendario):** patrón de cuadrícula WAI-ARIA, desplegable bajo el campo como `Calendario desplegado` en Figma (no modal, a diferencia del ejemplo de la APG), lista de meses de 12 meses, textos de error y botón «Cerrar calendario» visible al recibir foco.',
     }),
@@ -239,7 +239,10 @@ export const Desplegado = meta.story({
     });
     await step('El foco está en la fecha elegida', async () => {
       await expect(canvas.getByRole('button', { name: /^viernes, 13 de noviembre/i })).toHaveFocus();
-      await esperarFoco(/viernes, 13 de noviembre de 2026.*\bpressed/);
+      await esperarFoco(/viernes, 13 de noviembre de 2026.*Fecha elegida/);
+      const elegida = canvas.getByRole('button', { name: /^viernes, 13 de noviembre/i });
+      await expect(elegida).not.toHaveAttribute('aria-pressed');
+      await expect(elegida.closest('td')).toHaveAttribute('aria-selected', 'true');
     });
   },
 });
@@ -391,7 +394,8 @@ export const Numbers = meta.story({
     const day = (state: string) => canvas.getByRole('button', { name: `4 de noviembre, ${state}` });
     await step('Hoy y la fecha elegida se anuncian, no solo se ven', async () => {
       await expect(day('Here')).toHaveAttribute('aria-current', 'date');
-      await expect(day('Selected')).toHaveAttribute('aria-pressed', 'true');
+      await expect(day('Selected')).toHaveAccessibleDescription('Fecha elegida');
+      await expect(day('Selected')).not.toHaveAttribute('aria-pressed');
     });
     await step('Tab recorre los días habilitados y salta el deshabilitado', async () => {
       await expect(day('Disabled')).toBeDisabled();

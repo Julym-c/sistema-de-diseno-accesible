@@ -1376,6 +1376,11 @@
         "alias": "Size/Size/1"
       },
       {
+        "name": "Tab/subtab/stroke-selected",
+        "type": "FLOAT",
+        "alias": "Size/Size/4"
+      },
+      {
         "name": "ListItem/text/enabled",
         "type": "COLOR",
         "alias": "Brand/Dark gray/700"

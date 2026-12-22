@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { expect, waitFor } from 'storybook/test';
 import { Modal } from '.';
 
-type Cita = { hora: string; acceso: string; profesional: string; sede: string };
+type Cita = { hora: string; acceso: string; profesional: string; sede: string; fecha?: string };
 
 /** Ejemplo para stories: «Agendar cita» abre `Modal` `Type=Yes` con los datos de la cita. */
 export function ConAsignacion({ children }: { children: (agendar: (cita: Cita) => void) => ReactNode }) {
@@ -19,6 +19,7 @@ export function ConAsignacion({ children }: { children: (agendar: (cita: Cita) =
           <>
             <p>Estos son los detalles de tu cita:</p>
             <ul>
+              {cita.fecha && <li><strong>Fecha:</strong> {cita.fecha}</li>}
               <li><strong>Hora:</strong> {cita.hora}</li>
               <li><strong>Servicio:</strong> {cita.acceso}</li>
               <li><strong>Profesional:</strong> {cita.profesional}</li>
