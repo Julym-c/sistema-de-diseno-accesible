@@ -282,6 +282,7 @@
   --tab-subtab-unselected-hover: var(--brand-blue-sura-600);
   --tab-subtab-disabled-default: var(--brand-dark-gray-400);
   --tab-subtab-stroke: var(--size-size-1);
+  --tab-subtab-stroke-selected: var(--size-size-4);
   --listitem-text-enabled: var(--brand-dark-gray-700);
   --listitem-text-selected: var(--brand-dark-gray-800);
   --listitem-text-disabled: var(--brand-dark-gray-500);

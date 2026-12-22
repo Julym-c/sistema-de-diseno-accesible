@@ -411,6 +411,7 @@ No hay una colección aparte: las 187 variables de componente viven en `Semantic
 | `Tab/subtab/selected/default` | COLOR | `#0033a0` | `Brand/Blue  SURA/900` |
 | `Tab/subtab/selected/hover` | COLOR | `#062265` | `Brand/Blue  SURA/950` |
 | `Tab/subtab/stroke` | FLOAT | `1` | `Size/Size/1` |
+| `Tab/subtab/stroke-selected` | FLOAT | `4` | `Size/Size/4` |
 | `Tab/subtab/unselected/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
 | `Tab/subtab/unselected/hover` | COLOR | `#005dff` | `Brand/Blue  SURA/600` |
 

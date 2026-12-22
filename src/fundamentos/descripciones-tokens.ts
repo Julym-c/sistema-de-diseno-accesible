@@ -6,7 +6,7 @@ export const tipografia: Record<string, { muestra: string; uso: string; donde: s
   'Headings/H - 32': { muestra: 'Iniciar sesión', uso: 'El título principal de una pantalla de ingreso.', donde: 'Pantallas «Iniciar sesión» del brief.', aviso: 'Tiene interlineado 100%: en dos líneas queda muy apretado. Comprueba que nada se recorte al subirlo a 1.5 (WCAG 1.4.12).' },
   'Headings/H - 28': { muestra: 'Servicios a un clic', uso: 'El título de una página dentro del sitio.', donde: 'Pantalla «Servicios a un clic» del brief.', aviso: 'Tiene interlineado 100%: en dos líneas queda muy apretado. Comprueba que nada se recorte al subirlo a 1.5 (WCAG 1.4.12).' },
   'Headings/H - 20 Bold': { muestra: 'Miércoles 4 de noviembre', uso: 'Subtítulos y datos que se buscan de un vistazo: fechas, horas y título de un modal.', donde: 'Pestañas de días, tarjeta de agenda, calendario de citas y modal.' },
-  'Headings/H - 18': { muestra: 'Horarios disponibles: 4', uso: 'El encabezado de un listado o de un resumen.', donde: 'Lista de agenda del calendario de citas.' },
+  'Headings/H - 18': { muestra: 'Horarios del miércoles 4 de noviembre: 3', uso: 'El encabezado de un listado o de un resumen.', donde: 'Lista de agenda del calendario de citas.' },
   'Paragraphs/P - 20': { muestra: 'EPS SURA', uso: 'Texto corto destacado que identifica la marca o el servicio.', donde: 'Cabecera «EPS SURA» del brief.' },
   'Paragraphs/P - 18': { muestra: 'Agendar cita', uso: 'La etiqueta de los botones y de las pestañas.', donde: 'Los cuatro botones, las pestañas y el modal.' },
   'Paragraphs/P - 16': { muestra: 'Filtra tus citas por profesional o por fecha de atención.', uso: 'El texto base: párrafos, valores de campos y opciones de una lista.', donde: 'Campos de texto, Select, opciones de lista, calendario y modal.' },
@@ -96,6 +96,7 @@ export const medidas: Record<string, string> = {
   'Tab/base/radius-up': 'Redondea solo las esquinas superiores de la pestaña.',
   'Tab/base/stroke': 'Grosor del contorno de la pestaña.',
   'Tab/subtab/stroke': 'Grosor de la línea bajo una subpestaña.',
+  'Tab/subtab/stroke-selected': 'Línea más gruesa bajo la subpestaña seleccionada: se distingue sin depender del color.',
 
   'TextFields/padding-x': 'Espacio interior a los lados del campo.',
   'TextFields/padding-y': 'Espacio interior arriba y abajo del campo.',

@@ -17,7 +17,7 @@ const meta = preview.meta({
     figma: '2199-1919',
     uso: '`Card` es un enlace con icono; `Card agenda` muestra un horario disponible y el botón para agendarlo: «Agendar cita» tiene aspecto de enlace, pero es un botón porque abre `Modal` `Type=Yes`.',
     teclado: '`Tab` llega a cada tarjeta; `Enter` abre el enlace. En `Card agenda`, `Enter` o `Espacio` agendan y abren el modal; al cerrarlo, el foco vuelve a «Agendar cita».',
-    lector: 'El icono es decorativo. `Card agenda` tiene encabezado y su botón se llama «Agendar cita a las <hora> con <profesional>» y avisa que abre un diálogo (`aria-haspopup="dialog"`).',
+    lector: 'El icono es decorativo. `Card agenda` tiene un encabezado que dice hora y tipo de atención, y su botón se llama «Agendar cita a las <hora> con <profesional>» y avisa que abre un diálogo (`aria-haspopup="dialog"`).',
     wcag: '2.4.4 Propósito de los enlaces (A) · 2.4.7 Foco visible (AA) · 4.1.2 (A)',
   }),
 });
@@ -53,8 +53,8 @@ export const Agenda = meta.story({
   ),
   play: async ({ canvas, userEvent, step }) => {
     onSchedule.mockClear();
-    await step('La tarjeta tiene encabezado con el tipo de atención', async () => {
-      await expect(canvas.getByRole('heading', { name: 'Acceso directo Dermatólogo' })).toBeVisible();
+    await step('La tarjeta tiene encabezado con la hora y el tipo de atención', async () => {
+      await expect(canvas.getByRole('heading', { name: '6:20 am Acceso directo Dermatólogo' })).toBeVisible();
     });
     await step('Tab llega a «Agendar cita», que dice hora y profesional', async () => {
       await userEvent.tab();

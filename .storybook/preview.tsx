@@ -7,6 +7,7 @@ import './preview.css';
 import './pseudoEstados';
 import { DocsFrame } from './DocsFrame';
 import lector from './lector';
+import tema from './tema';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonPseudoStates(), lector()],
@@ -21,6 +22,7 @@ export default definePreview({
   parameters: {
     layout: 'fullscreen',
     a11y: { test: 'error' },
+    docs: { theme: tema },
     options: { storySort: { order: ['Introducción', ['Por qué se creó', 'Antes y después', 'Por qué un sistema de diseño', 'Alcance y pendientes'], 'Fundamentos', 'Componentes'] } },
     controls: {
       matchers: {

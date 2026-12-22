@@ -1,36 +1,22 @@
 import preview from '../../.storybook/preview';
 import { expect, fn, waitFor } from 'storybook/test';
+import { useState, type ComponentProps } from 'react';
 import { AppointmentCalendar, ArrowButton } from '.';
 import { cerrarAsignacion, ConAsignacion } from './asignacion';
+import { dias as days } from './citas-ejemplo';
 import { a11y, States } from './docs';
-import { esperarAviso, recorrerConTab } from './pruebas';
+import { esperarAviso, esperarFoco, esperarLectura, recorrerConTab } from './pruebas';
 
 const onArrow = fn();
-
-const leidy = { acceso: 'Acceso directo Dermatólogo', profesional: 'Leidy Marcela Buitrago Perez', sede: 'Ips Sura los Molinos' };
-const alejandra = { ...leidy, profesional: 'Alejandra María Cárdenas López' };
-const slots = [{ ...leidy, hora: '6:20 am' }, { ...alejandra, hora: '6:40 am' }, { ...leidy, hora: '7:20 am' }, { ...leidy, hora: '8:40 am' }];
-const day = (id: string, label: string, available: typeof slots = []) => ({ id, label, slots: available });
-const days = [
-  day('04', 'Miércoles\n4 de noviembre', slots.slice(0, 2)),
-  day('05', 'Jueves\n5 de noviembre', slots),
-  day('06', 'Viernes\n6 de noviembre'),
-  day('07', 'Sábado\n7 de noviembre', slots.slice(0, 1)),
-  day('08', 'Domingo\n8 de noviembre'),
-  day('09', 'Lunes\n9 de noviembre', slots.slice(1, 3)),
-  day('10', 'Martes\n10 de noviembre'),
-  day('11', 'Miércoles\n11 de noviembre', slots.slice(2)),
-  day('12', 'Jueves\n12 de noviembre', slots.slice(0, 1)),
-];
 
 const meta = preview.meta({
   title: 'Componentes/Calendario/Calendario de citas',
   component: AppointmentCalendar,
   tags: ['autodocs'],
-  args: { days, onSchedule: fn(), onSelectDay: fn(), onRetry: fn() },
+  args: { days, onSchedule: fn(), onSelectDay: fn(), onRetry: fn(), onShowAvailable: fn() },
   render: (args) => (
     <ConAsignacion>
-      {(agendar) => <AppointmentCalendar {...args} onSchedule={(cita) => { args.onSchedule?.(cita); agendar(cita); }} />}
+      {(agendar) => <AppointmentCalendar {...args} onSchedule={(cita, dia) => { args.onSchedule?.(cita, dia); agendar({ ...cita, fecha: dia.label.replace('\n', ' ') }); }} />}
     </ConAsignacion>
   ),
   argTypes: { status: { control: 'inline-radio', options: ['ready', 'loading', 'error'] } },
@@ -38,25 +24,37 @@ const meta = preview.meta({
     figma: '2320-5021',
     uso: [
       'Consulta de los días disponibles para agendar una cita y de los horarios de la fecha seleccionada. También `Arrow icons`.',
-      '**Estructura:** navegación de días (flecha anterior, `Subtab` por día, flecha siguiente) y listado de horarios (contador y `Card agenda` con hora, atención, profesional, sede y «Agendar cita»).',
+      '**Estructura:** navegación de días (flecha anterior, `Subtab` por día, flecha siguiente) y listado de horarios (encabezado con la fecha y el número de horarios, y `Card agenda` con hora, atención, profesional, sede y «Agendar cita»).',
       '### Comportamiento',
       '- Los días van en orden cronológico. Los días sin disponibilidad siguen visibles, pero no se pueden seleccionar.\n- Se muestran **hasta 7 días**: cuántos caben depende del ancho del contenedor. No se aprietan ni bajan de línea; los que no caben pasan al bloque siguiente, y las flechas avanzan de a los que se ven.\n- Todos los días miden lo mismo. Un último bloque incompleto conserva ese ancho y la línea de abajo sigue hasta la flecha.\n- Si cambia el ancho (ventana, giro del celular o zoom), se recalcula sin perder la fecha seleccionada.\n- Las flechas laterales desplazan el rango por bloques y **no cambian la fecha seleccionada**. Se deshabilitan en el primer y último bloque, y permanecen visibles.\n- Al navegar con el teclado hasta un día fuera del rango visible, el calendario se desplaza solo.\n- Los horarios cambian únicamente al confirmar una fecha (`Enter`, `Espacio` o clic).',
-      '| Estado del listado | Qué se ve |\n|---|---|\n| Disponible | Contador y tarjetas con su botón de agendamiento |\n| Actualización | Aviso de que los horarios se están actualizando |\n| Sin disponibilidad | Solo los días, sin listado |\n| Error | Mensaje y botón para intentar nuevamente |',
+      '| Estado del listado | Qué se ve |\n|---|---|\n| Disponible | «Horarios del <día>: <cantidad>» y tarjetas con su botón de agendamiento |\n| Actualización | Aviso de que los horarios se están actualizando |\n| Sin citas en la fecha | «Lo sentimos, no hay citas disponibles para el <día>.» y «Ver citas disponibles», que lleva a la primera fecha con horarios |\n| Error | Mensaje y botón para intentar nuevamente |',
     ].join('\n\n'),
-    teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente. `Home` y `End` van al primer y último día habilitado del rango visible. `Enter` o `Espacio` seleccionan. `↓` baja del día a la primera tarjeta; `↑` `↓` pasan entre tarjetas, `Home` y `End` van a la primera y la última, y `↑` en la primera vuelve a la fecha seleccionada. `Tab` también recorre las tarjetas. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, botones «Agendar cita». `Enter` o `Espacio` en «Agendar cita» abren `Modal` `Type=Yes`; al cerrarlo, el foco vuelve al botón.',
-    lector: 'Pestañas con `aria-selected` y `aria-disabled="true"`. Flechas «Ver días anteriores» y «Ver días siguientes», con `disabled` nativo e icono oculto. Cada «Agendar cita» tiene aspecto de enlace, pero es un botón (abre un diálogo, `aria-haspopup="dialog"`) y se llama «Agendar cita a las <hora> con <profesional>». Una región `role="status"` anuncia los cambios de horarios solo después de confirmar una fecha.',
+    teclado: '`Tab` entra al grupo de días por la fecha seleccionada y sale hacia el listado. `←` `→` mueven el foco al día habilitado anterior o siguiente y dan la vuelta. `Home` y `End` van al primer y último día habilitado. `Enter` o `Espacio` seleccionan. `↓` baja de la fecha seleccionada a la primera tarjeta; `↑` `↓` pasan entre tarjetas, `Home` y `End` van a la primera y la última, y `↑` en la primera vuelve a la fecha seleccionada. `Tab` también recorre las tarjetas. Orden de foco: flecha anterior (si está habilitada), días, flecha siguiente, listado de horarios, botones «Agendar cita». `Enter` o `Espacio` en «Agendar cita» abren `Modal` `Type=Yes`; al cerrarlo, el foco vuelve al botón.',
+    lector: 'Pestañas con `aria-selected` y `aria-disabled="true"`. Flechas «Ver días anteriores» y «Ver días siguientes», con `disabled` nativo e icono oculto. Cada «Agendar cita» tiene aspecto de enlace, pero es un botón (abre un diálogo, `aria-haspopup="dialog"`) y se llama «Agendar cita a las <hora> con <profesional>». El listado empieza diciendo de qué día son los horarios, y la confirmación de la cita repite la fecha. Una región `role="status"` anuncia los cambios de la consulta y, al usar las flechas, los días que quedan a la vista. El encabezado de cada tarjeta incluye la hora.',
     wcag: '1.1.1 (A) · 2.1.1 (A) · 2.1.2 (A) · 2.4.3 (A) · 4.1.2 (A) · 2.4.6 (AA) · 2.4.7 (AA) · 2.4.11 (AA) · 2.5.8 (AA)',
-    extra: '**Decisiones de implementación (no están escritas en Figma):** las flechas del teclado no dan la vuelta al llegar al primer o último día, ni en la primera o última tarjeta; la navegación con `↑` `↓` hacia y entre las tarjetas; los textos de actualización y error son propuestos; la cantidad de días según el ancho y el último bloque incompleto; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
+    extra: '**Decisiones de implementación (no están escritas en Figma):** las tarjetas no dan la vuelta; la navegación con `↑` `↓` hacia y entre las tarjetas; los textos de actualización y error son propuestos; la cantidad de días según el ancho y el último bloque incompleto; si una flecha lateral queda deshabilitada al pulsarla, el foco pasa a un día del nuevo bloque.',
   }),
 });
 
 export const Completo = meta.story({
   play: async ({ canvas, userEvent, args, step }) => {
     const tab = (name: RegExp) => canvas.getByRole('tab', { name });
+    // El recorrido usa dos días a la vista; en un celular solo cabe uno y se prueba en «Fecha de los horarios».
+    if (canvas.getAllByRole('tab').length < 2) return;
+    await step('El grupo, el panel y los botones se relacionan y se nombran', async () => {
+      const panel = canvas.getByRole('tabpanel', { name: /miércoles\s+4 de/i });
+      await expect(canvas.getByRole('tablist', { name: 'Días de atención' })).toBeVisible();
+      await expect(tab(/miércoles\s+4 de/i)).toHaveAttribute('aria-controls', panel.id);
+      await expect(canvas.getByRole('heading', { level: 2, name: 'Horarios del miércoles 4 de noviembre: 3' })).toBeVisible();
+      await expect(canvas.getByRole('heading', { level: 3, name: '6:20 am Acceso directo Dermatólogo' })).toBeVisible();
+      for (const boton of canvas.getAllByRole('button', { name: /^agendar cita/i })) await expect(boton).toHaveAttribute('aria-haspopup', 'dialog');
+      await esperarLectura(/heading, Horarios del miércoles 4 de noviembre: 3/);
+    });
     await step('Tab entra por la fecha seleccionada (la flecha anterior está deshabilitada)', async () => {
       await expect(canvas.getByRole('button', { name: 'Ver días anteriores' })).toBeDisabled();
       await userEvent.tab();
       await expect(tab(/miércoles\s+4 de/i)).toHaveFocus();
+      await esperarFoco(/^tab, Miércoles 4 de noviembre.*selected/);
     });
     await step('Flecha derecha mueve el foco sin seleccionar', async () => {
       await userEvent.keyboard('{ArrowRight}');
@@ -70,21 +68,27 @@ export const Completo = meta.story({
       await expect(canvas.getByRole('status')).toHaveTextContent('Se actualizaron los horarios disponibles para el jueves 5 de noviembre');
     });
     await step('«Agendar cita» dice hora y profesional', async () => {
-      const boton = canvas.getByRole('button', { name: 'Agendar cita a las 6:40 am con Alejandra María Cárdenas López' });
+      const boton = canvas.getByRole('button', { name: 'Agendar cita a las 6:40 am con Carolina Zapata Henao' });
+      boton.focus();
+      await esperarFoco(/button, Agendar cita a las 6:40 am con Carolina Zapata Henao/);
       await userEvent.click(boton);
       await expect(args.onSchedule).toHaveBeenCalled();
+      await expect(await canvas.findByRole('dialog')).toHaveTextContent('Fecha: Jueves 5 de noviembre');
       await cerrarAsignacion(canvas, userEvent, boton);
     });
   },
 });
 export const Teclado = meta.story({
   name: 'Desplazamiento automático',
+  decorators: [(Story) => <div style={{ width: 'calc(var(--size-size-100) * 6)' }}><Story /></div>],
   play: async ({ canvas, userEvent, step }) => {
+    await waitFor(() => expect(canvas.getAllByRole('tab').length).toBeLessThan(7));
     const primerBloque = canvas.getAllByRole('tab');
-    await step('Fin va al último día disponible del bloque', async () => {
+    const ultimo = primerBloque.filter((t) => !t.hasAttribute('aria-disabled')).at(-1)!;
+    await step('El foco llega al último día disponible del bloque', async () => {
       await userEvent.tab();
-      await userEvent.keyboard('{End}');
-      await expect(primerBloque.filter((t) => !t.hasAttribute('aria-disabled')).at(-1)).toHaveFocus();
+      for (let i = 1; i < primerBloque.filter((t) => !t.hasAttribute('aria-disabled')).length; i++) await userEvent.keyboard('{ArrowRight}');
+      await expect(ultimo).toHaveFocus();
     });
     await step('Flecha derecha salta los días sin horarios y muestra el bloque siguiente', async () => {
       await userEvent.keyboard('{ArrowRight}');
@@ -95,13 +99,12 @@ export const Teclado = meta.story({
       await expect(canvas.getByRole('button', { name: 'Ver días anteriores' })).not.toBeDisabled();
     });
     await step('La fecha seleccionada se conserva', async () => {
-      await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Horarios disponibles: 2');
+      await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Horarios del miércoles 4 de noviembre: 3');
     });
   },
 });
 /**
  * Patrón APG «Tabs» con activación manual.
- * Pendiente de decidir: la APG pide que las flechas den la vuelta y aquí no la dan, así que ese caso no se prueba.
  */
 export const TecladoPatron = meta.story({
   name: 'Teclado · patrón Tabs manual',
@@ -129,15 +132,23 @@ export const TecladoPatron = meta.story({
       await expect(miercoles()).toHaveFocus();
       await expect(jueves()).toHaveAttribute('aria-selected', 'true');
     });
-    await step('Fin e Inicio van al último y al primer día disponible del bloque', async () => {
+    await step('Fin e Inicio van al último y al primer día disponible', async () => {
       await userEvent.keyboard('{End}');
-      await expect(canvas.getAllByRole('tab').filter((t) => !t.hasAttribute('aria-disabled')).at(-1)).toHaveFocus();
+      await expect(tab(/lunes\s+16/i)).toHaveFocus();
       await userEvent.keyboard('{Home}');
+      await expect(miercoles()).toHaveFocus();
+    });
+    await step('Las flechas dan la vuelta', async () => {
+      await userEvent.keyboard('{ArrowLeft}');
+      await expect(tab(/lunes\s+16/i)).toHaveFocus();
+      await userEvent.keyboard('{ArrowRight}');
       await expect(miercoles()).toHaveFocus();
     });
     await step('Tab sale del grupo de días hacia la flecha siguiente y los horarios', async () => {
       await userEvent.tab();
       await expect(canvas.getByRole('button', { name: 'Ver días siguientes' })).toHaveFocus();
+      await userEvent.tab();
+      await expect(canvas.getByRole('tabpanel')).toHaveFocus();
       await userEvent.tab();
       await expect(canvas.getAllByRole('button', { name: /^agendar cita/i })[0]).toHaveFocus();
     });
@@ -150,9 +161,13 @@ export const TecladoTarjetas = meta.story({
     const jueves = () => tab(/jueves\s+5/i);
     const cards = () => canvas.getAllByRole('button', { name: /^agendar cita/i });
 
-    await step('Tab, flecha derecha y Enter eligen el jueves', async () => {
+    await step('Desde un día sin seleccionar, flecha abajo no entra a los horarios de otra fecha', async () => {
       await userEvent.tab();
-      await userEvent.keyboard('{ArrowRight}{Enter}');
+      await userEvent.keyboard('{ArrowRight}{ArrowDown}');
+      await expect(jueves()).toHaveFocus();
+    });
+    await step('Enter elige el jueves', async () => {
+      await userEvent.keyboard('{Enter}');
       await expect(jueves()).toHaveAttribute('aria-selected', 'true');
     });
     await step('Flecha abajo entra a la primera tarjeta', async () => {
@@ -167,7 +182,7 @@ export const TecladoTarjetas = meta.story({
     });
     await step('Fin e Inicio van a la última y a la primera; en la última, flecha abajo se queda', async () => {
       await userEvent.keyboard('{End}{ArrowDown}');
-      await expect(cards()[3]).toHaveFocus();
+      await expect(cards().at(-1)).toHaveFocus();
       await userEvent.keyboard('{Home}');
       await expect(cards()[0]).toHaveFocus();
     });
@@ -183,6 +198,7 @@ export const TecladoTarjetas = meta.story({
     await step('Tab también recorre las tarjetas', async () => {
       await userEvent.tab();
       await userEvent.tab();
+      await userEvent.tab();
       await expect(cards()[0]).toHaveFocus();
       await userEvent.tab();
       await expect(cards()[1]).toHaveFocus();
@@ -191,11 +207,19 @@ export const TecladoTarjetas = meta.story({
 });
 export const Flechas = meta.story({
   name: 'Cambio de rango',
+  decorators: [(Story) => <div style={{ width: 'calc(var(--size-size-100) * 6)' }}><Story /></div>],
   play: async ({ canvas, userEvent, args, step }) => {
     const boton = (name: string) => canvas.getByRole<HTMLButtonElement>('button', { name });
+    await waitFor(() => expect(canvas.getAllByRole('tab').length).toBeLessThan(7));
+    await step('Al cambiar de bloque se anuncian los días que quedan a la vista', async () => {
+      await userEvent.click(boton('Ver días siguientes'));
+      await expect(canvas.getByRole('status')).toHaveTextContent(/^Días visibles: del .+ al .+ de noviembre$/);
+      await esperarAviso(/^Días visibles: del /, 'polite');
+      await userEvent.click(boton('Ver días anteriores'));
+    });
     await step('«Ver días siguientes» llega hasta el último bloque sin cambiar la fecha', async () => {
       while (!boton('Ver días siguientes').disabled) await userEvent.click(boton('Ver días siguientes'));
-      await expect(canvas.getByRole('tab', { name: /jueves\s+12/i })).toBeVisible();
+      await expect(canvas.getByRole('tab', { name: /lunes\s+16/i })).toBeVisible();
       await expect(args.onSelectDay).not.toHaveBeenCalled();
     });
     await step('Al quedar deshabilitada la flecha, el foco pasa a un día del bloque', async () => {
@@ -204,6 +228,25 @@ export const Flechas = meta.story({
     await step('«Ver días anteriores» vuelve y la selección sigue ahí', async () => {
       while (!boton('Ver días anteriores').disabled) await userEvent.click(boton('Ver días anteriores'));
       await expect(canvas.getByRole('tab', { name: /miércoles\s+4 de/i })).toHaveAttribute('aria-selected', 'true');
+    });
+  },
+});
+/** Pasar de bloque no cambia la fecha: el listado dice de qué día son los horarios que se ven. */
+export const FechaDeLosHorarios = meta.story({
+  name: 'Fecha de los horarios al cambiar de bloque',
+  decorators: [(Story) => <div data-testid="contenedor" style={{ width: 'calc(var(--size-size-100) * 3.2)' }}><Story /></div>],
+  play: async ({ canvas, userEvent, step }) => {
+    const panel = () => canvas.getByRole('tabpanel');
+    await step('En celular se ve un día y sus horarios dicen la fecha', async () => {
+      await waitFor(() => expect(canvas.getAllByRole('tab')).toHaveLength(1));
+      await expect(panel()).toHaveTextContent('Horarios del miércoles 4 de noviembre: 3');
+    });
+    await step('Dos bloques después se ve el viernes, y los horarios siguen diciendo miércoles 4', async () => {
+      const siguiente = canvas.getByRole('button', { name: 'Ver días siguientes' });
+      await userEvent.click(siguiente);
+      await userEvent.click(siguiente);
+      await expect(canvas.getByRole('tab', { name: /viernes\s+6/i })).toBeVisible();
+      await expect(panel()).toHaveTextContent('Horarios del miércoles 4 de noviembre: 3');
     });
   },
 });
@@ -282,9 +325,12 @@ export const ErrorState = meta.story({
     const retry = canvas.getByRole('button', { name: 'Intentar nuevamente' });
     await step('El error se explica en texto', async () => {
       await expect(canvas.getByRole('tabpanel')).toHaveTextContent('No fue posible consultar los horarios');
+      await esperarLectura('No fue posible consultar los horarios.');
     });
-    await step('«Intentar nuevamente» funciona con Enter', async () => {
-      retry.focus();
+    await step('Tab llega a «Intentar nuevamente», que funciona con Enter', async () => {
+      // Días, flecha siguiente, panel y botón.
+      for (let i = 0; i < 4; i++) await userEvent.tab();
+      await expect(retry).toHaveFocus();
       await userEvent.keyboard('{Enter}');
       await expect(args.onRetry).toHaveBeenCalledTimes(1);
     });
@@ -295,13 +341,65 @@ export const SinDisponibilidad = meta.story({
   args: { days: days.map((d) => ({ ...d, slots: [] })) },
   play: async ({ canvas, userEvent, args, step }) => {
     const tabs = canvas.getAllByRole('tab');
-    await step('Los días se ven, pero están deshabilitados y no hay horarios', async () => {
+    await step('Los días están deshabilitados y el listado explica que no hay citas', async () => {
       for (const tab of tabs) await expect(tab).toHaveAttribute('aria-disabled', 'true');
+      await expect(canvas.getByRole('tabpanel', { name: 'Horarios' })).toHaveTextContent('Lo sentimos, no hay citas disponibles en estas fechas.');
       await expect(canvas.queryByRole('button', { name: /agendar cita/i })).toBeNull();
+      await esperarLectura('Lo sentimos, no hay citas disponibles en estas fechas.');
     });
     await step('Un clic no selecciona un día sin horarios', async () => {
       await userEvent.click(tabs[0]);
       await expect(args.onSelectDay).not.toHaveBeenCalled();
+    });
+    await step('«Ver citas disponibles» pide otras fechas y el foco queda en el listado', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Ver citas disponibles' }));
+      await expect(args.onShowAvailable).toHaveBeenCalledTimes(1);
+      await expect(canvas.getByRole('tabpanel')).toHaveFocus();
+    });
+  },
+});
+/** La fecha pedida (por ejemplo, desde el filtro) no tiene citas: se explica y se ofrece ir a las que sí hay. */
+export const SinCitasEnLaFecha = meta.story({
+  name: 'Sin citas en la fecha',
+  args: { initialDayId: '06' },
+  play: async ({ canvas, userEvent, args, step }) => {
+    await step('El listado dice que ese día no hay citas', async () => {
+      await expect(canvas.getByRole('tab', { name: /viernes\s+6/i })).toHaveAttribute('aria-selected', 'true');
+      await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Lo sentimos, no hay citas disponibles para el viernes 6 de noviembre.');
+    });
+    await step('«Ver citas disponibles» lleva a la primera fecha con horarios, sin perder el foco', async () => {
+      await userEvent.click(canvas.getByRole('button', { name: 'Ver citas disponibles' }));
+      await expect(canvas.getByRole('tab', { name: /miércoles\s+4 de/i })).toHaveAttribute('aria-selected', 'true');
+      await expect(canvas.getByRole('tabpanel')).toHaveFocus();
+      await expect(args.onSelectDay).toHaveBeenCalledTimes(1);
+      await esperarAviso('Se actualizaron los horarios disponibles para el miércoles 4 de noviembre', 'polite');
+    });
+  },
+});
+/** Simula la consulta: el reintento pasa a «actualizando» y luego trae los horarios. */
+function ConReintento(args: ComponentProps<typeof AppointmentCalendar>) {
+  const [status, setStatus] = useState<'ready' | 'loading' | 'error'>('error');
+  return (
+    <AppointmentCalendar {...args} status={status} onRetry={() => {
+      args.onRetry?.();
+      setStatus('loading');
+      setTimeout(() => setStatus('ready'), 300);
+    }} />
+  );
+}
+export const Reintento = meta.story({
+  name: 'Error y reintento',
+  render: (args) => <ConReintento {...args} />,
+  play: async ({ canvas, userEvent, step }) => {
+    await step('Al reintentar el foco pasa al listado y se anuncia sin haber elegido fecha', async () => {
+      for (let i = 0; i < 4; i++) await userEvent.tab();
+      await userEvent.keyboard('{Enter}');
+      await expect(canvas.getByRole('tabpanel')).toHaveFocus();
+      await esperarAviso('Actualizando los horarios del miércoles 4 de noviembre', 'polite');
+    });
+    await step('Cuando llegan los horarios, también se anuncia', async () => {
+      await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Se actualizaron los horarios disponibles para el miércoles 4 de noviembre'));
+      await expect(canvas.getByRole('tabpanel')).toHaveFocus();
     });
   },
 });
@@ -326,7 +424,7 @@ export const Arrows = meta.story({
       await userEvent.keyboard(' ');
       await expect(onArrow).toHaveBeenCalledTimes(2);
     });
-    await step('Una flecha deshabilitada no responde', async () => {
+    await step('La flecha deshabilitada usa `disabled` nativo', async () => {
       await expect(canvas.getByRole('button', { name: 'Left Disabled' })).toBeDisabled();
     });
   },

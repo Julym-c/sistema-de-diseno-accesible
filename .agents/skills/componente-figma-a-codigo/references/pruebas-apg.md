@@ -156,7 +156,7 @@ https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog
 
 Mientras July no decida, no se «arreglan»:
 
-- `AppointmentCalendar`: las flechas no dan la vuelta en el primer y último día. La APG de Tabs sí la pide. Está documentado en la story como decisión de implementación.
+- `AppointmentCalendar`: las flechas sobre los días dan la vuelta (decidido por July el 22 de diciembre de 2026); entre las tarjetas no, y `↓` solo baja desde la fecha seleccionada.
 - `ListBox`: no busca al escribir letras (recomendado, no obligatorio).
 - `Select`: `aria-selected` marca la opción elegida; en el ejemplo de la APG acompaña a la opción activa.
 - `DateField`: el calendario es un desplegable no modal, como en Figma (`2384:6308`, decidido por July); el ejemplo de la APG es modal y retiene el foco.
