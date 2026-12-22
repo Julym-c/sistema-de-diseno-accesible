@@ -258,12 +258,23 @@ export const Ancho = meta.story({
     const contenedor = canvas.getByTestId('contenedor');
     const fila = canvas.getByRole('tablist');
     const anchos = () => canvas.getAllByRole('tab').map((t) => Math.round(t.getBoundingClientRect().width));
+    // Los que caben según el día más ancho. Depende de la fuente: sin FS Joey los anchos cambian.
+    const caben = () => Math.min(7, Math.max(1, Math.floor(fila.clientWidth / Math.ceil(Math.max(...(Array.from(fila.children) as HTMLElement[]).map((t) => {
+      const { hidden } = t;
+      t.hidden = false;
+      t.style.flex = 'none';
+      const ancho = t.getBoundingClientRect().width;
+      t.style.flex = '';
+      t.hidden = hidden;
+      return ancho;
+    }))))));
     const medir = async (cientos: number) => {
       contenedor.style.width = `calc(var(--size-size-100) * ${cientos})`;
       // Espera a que el ResizeObserver recalcule: los días llenan la fila sin salirse ni cortarse.
       await waitFor(() => {
         const tabs = canvas.getAllByRole('tab');
-        expect(tabs.length).toBeLessThanOrEqual(7);
+        // Un bloque lleno ya «cuadra» antes de recalcular: se espera también a la cantidad.
+        expect(tabs).toHaveLength(caben());
         expect(new Set(anchos()).size).toBe(1);
         expect(Math.abs(anchos()[0] * tabs.length - fila.clientWidth)).toBeLessThan(tabs.length + 1);
         for (const t of tabs) expect(t.scrollWidth).toBeLessThanOrEqual(t.clientWidth + 1);
