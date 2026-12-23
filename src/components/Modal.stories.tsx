@@ -43,7 +43,20 @@ const meta = preview.meta({
     teclado: 'al abrir, el foco entra en el diálogo y queda en el botón principal. Si la acción es destructiva, queda en la menos destructiva («Cancelar»). El foco no sale del modal; `Escape` cierra y vuelve al botón que lo abrió.',
     lector: '`<dialog>` nativo con título y descripción enlazados. El icono de estado es decorativo: el título dice lo que pasó, sin depender del color.',
     wcag: '2.1.2 Sin trampas para el foco (A) · 2.4.3 Orden del foco (A) · 3.3.4 Prevención de errores (AA) · 4.1.2 (A) · 2.4.11 (AA)',
-    extra: '**Regla de foco:** en una acción que borra o deshace algo usa `destructive`, para que un `Enter` por reflejo no la ejecute.\n\n**Prueba manual:** `Escape` cierra el modal y `Tab` / `Shift+Tab` no salen de él. Los hace el navegador (`<dialog>` nativo) y la prueba automática no puede simularlos.',
+    extra: [
+      '### Comportamiento de teclado',
+      [
+        '| Tecla | Qué hace |',
+        '|---|---|',
+        '| `Enter` / `Espacio` en el botón que abre | Abre el modal. El foco entra en el botón principal; si la acción es destructiva, en «Cancelar». |',
+        '| `Tab` / `Shift+Tab` | Avanza o retrocede entre los controles del modal. Del último vuelve al primero y al revés. |',
+        '| `Enter` / `Espacio` en un botón | Lo activa. «Cerrar» y la acción secundaria cierran sin ejecutar nada. |',
+        '| `Escape` | Cierra sin ejecutar acciones y el foco vuelve al botón que abrió el modal. |',
+        '| `Escape` con el calendario abierto (`Type=Filter`) | Cierra solo el calendario; el modal sigue abierto. |',
+      ].join('\n'),
+      '**Orden del foco** (`Type=No` y `Yes`): «Cerrar» → acción secundaria → acción principal. En `Type=Filter`: «Cerrar» → campo de profesional → campo de fecha → botón del calendario → «Cancelar» → «Buscar citas». El foco entra en «Buscar citas», así que a los campos se llega con `Shift+Tab` o dando la vuelta con `Tab`.',
+      '**Regla de foco:** en una acción que borra o deshace algo usa `destructive`, para que un `Enter` por reflejo no la ejecute.\n\n**Prueba manual:** `Escape` cierra el modal y `Tab` / `Shift+Tab` no salen de él. Los hace el navegador (`<dialog>` nativo) y la prueba automática no puede simularlos.',
+    ].join('\n\n'),
   }),
 });
 

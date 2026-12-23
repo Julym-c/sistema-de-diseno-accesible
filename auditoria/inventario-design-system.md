@@ -338,37 +338,33 @@ No hay una colección aparte: las 187 variables de componente viven en `Semantic
 | `CalendarCard/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
 | `CalendarCard/text/description` | COLOR | `#5c5e5e` | `Brand/Dark gray/600` |
 
-### Link (14)
+### Link (12)
 
 | Nombre | Tipo | Valor resuelto | Referencia a primitiva |
 |---|---|---|---|
 | `Link/gap` | FLOAT | `8` | `Size/Size/8` |
 | `Link/icon-gap` | FLOAT | `8` | `Size/Size/8` |
 | `Link/icon/default` | COLOR | `#0033a0` | `Brand/Blue  SURA/900` |
-| `Link/icon/disabled` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 | `Link/icon/hover` | COLOR | `#0038d7` | `Brand/Blue  SURA/800` |
 | `Link/icon/press` | COLOR | `#0033a0` | `Brand/Blue  SURA/900` |
 | `Link/icon/visited` | COLOR | `#005dff` | `Brand/Blue  SURA/600` |
 | `Link/padding-x` | FLOAT | `8` | `Size/Size/8` |
 | `Link/padding-y` | FLOAT | `8` | `Size/Size/8` |
 | `Link/text/default` | COLOR | `#0033a0` | `Brand/Blue  SURA/900` |
-| `Link/text/disabled` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 | `Link/text/hover` | COLOR | `#0038d7` | `Brand/Blue  SURA/800` |
 | `Link/text/press` | COLOR | `#0033a0` | `Brand/Blue  SURA/900` |
 | `Link/text/visited` | COLOR | `#005dff` | `Brand/Blue  SURA/600` |
 
-### LinkMenu (11)
+### LinkMenu (9)
 
 | Nombre | Tipo | Valor resuelto | Referencia a primitiva |
 |---|---|---|---|
 | `LinkMenu/dark/border/focus` | COLOR | `#ffffff` | `Brand/Light gray/0` |
 | `LinkMenu/dark/text/default` | COLOR | `#ffffff` | `Brand/Light gray/0` |
-| `LinkMenu/dark/text/disabled` | COLOR | `#e8ecf1` | `Brand/Light gray/100` |
 | `LinkMenu/dark/text/hover` | COLOR | `#aedeff` | `Brand/Blue  SURA/200` |
 | `LinkMenu/dark/text/press` | COLOR | `#35adff` | `Brand/Blue  SURA/400` |
 | `LinkMenu/light/border/focus` | COLOR | `#0038d7` | `Brand/Blue  SURA/800` |
 | `LinkMenu/light/text/default` | COLOR | `#4e4f50` | `Brand/Dark gray/700` |
-| `LinkMenu/light/text/disabled` | COLOR | `#6c6e6e` | `Brand/Dark gray/500` |
 | `LinkMenu/light/text/hover` | COLOR | `#005dff` | `Brand/Blue  SURA/600` |
 | `LinkMenu/light/text/press` | COLOR | `#0033a0` | `Brand/Blue  SURA/900` |
 | `LinkMenu/padding-x` | FLOAT | `6` | `Size/Size/6` |
@@ -698,9 +694,9 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Propiedades:** 
   - `Text:TEXT · por defecto: ¿Has olvidado tu contraseña?`
   - `Leading icon:BOOLEAN · por defecto: false`
-  - `State:VARIANT[Enabled,Hovered,Disabled,Pressed,Visited,Focused] · por defecto: Enabled`
-- **Variantes (6):** `State=Enabled (216x40)`, `State=Hovered (216x40)`, `State=Focused (216x40)`, `State=Pressed (216x40)`, `State=Visited (216x40)`, `State=Disabled (216x40)`
-- **Variables semánticas:** Link: gap, padding-x, padding-y · Link/icon: default · Link/text: default, disabled, hover, press, visited · (global): color-focus, focus-radius, stroke-focus
+  - `State:VARIANT[Enabled,Hovered,Pressed,Visited,Focused] · por defecto: Enabled`
+- **Variantes (5):** `State=Enabled (216x40)`, `State=Hovered (216x40)`, `State=Focused (216x40)`, `State=Pressed (216x40)`, `State=Visited (216x40)`
+- **Variables semánticas:** Link: gap, padding-x, padding-y · Link/icon: default · Link/text: default, hover, press, visited · (global): color-focus, focus-radius, stroke-focus
 - **Primitivas aplicadas directamente:** `Size/Size/16`, `Font/Weight/Bold`, `Font/Family/Family`
 - **Estilos de texto:** `Paragraphs/P - 16 Bold`, `Paragraphs/P - 16 B-Underline`
 
@@ -710,10 +706,10 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 - **Ubicación:** Link · nodo [2109:546](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2109-546)
 - **Propiedades:** 
   - `Text:TEXT · por defecto: Inicio`
-  - `State:VARIANT[Enabled,Hovered,Pressed,Disabled,Enabled-underline,Focused] · por defecto: Enabled`
+  - `State:VARIANT[Enabled,Hovered,Pressed,Enabled-underline,Focused] · por defecto: Enabled`
   - `Mode:VARIANT[Dark,Light] · por defecto: Dark`
-- **Variantes (12):** `State=Enabled, Mode=Dark (31x29)`, `State=Enabled, Mode=Light (31x29)`, `State=Enabled-underline, Mode=Dark (32x29)`, `State=Enabled-underline, Mode=Light (32x29)`, `State=Hovered, Mode=Dark (32x29)`, `State=Focused, Mode=Dark (32x29)`, `State=Hovered, Mode=Light (32x29)`, `State=Focused, Mode=Light (32x29)`, `State=Pressed, Mode=Dark (32x29)`, `State=Pressed, Mode=Light (32x29)`, `State=Disabled, Mode=Dark (31x29)`, `State=Disabled, Mode=Light (31x29)`
-- **Variables semánticas:** LinkMenu: padding-x · LinkMenu/dark: text/default, text/disabled, text/hover, text/press · LinkMenu/light: text/default, text/disabled, text/hover, text/press · (global): color-focus, color-focusDark, focus-radius, stroke-focus
+- **Variantes (10):** `State=Enabled, Mode=Dark (31x29)`, `State=Enabled, Mode=Light (31x29)`, `State=Enabled-underline, Mode=Dark (32x29)`, `State=Enabled-underline, Mode=Light (32x29)`, `State=Hovered, Mode=Dark (32x29)`, `State=Focused, Mode=Dark (32x29)`, `State=Hovered, Mode=Light (32x29)`, `State=Focused, Mode=Light (32x29)`, `State=Pressed, Mode=Dark (32x29)`, `State=Pressed, Mode=Light (32x29)`
+- **Variables semánticas:** LinkMenu: padding-x · LinkMenu/dark: text/default, text/hover, text/press · LinkMenu/light: text/default, text/hover, text/press · (global): color-focus, color-focusDark, focus-radius, stroke-focus
 - **Primitivas aplicadas directamente:** `Size/Size/0`, `Size/Size/14`, `Font/Weight/Medium`, `Font/Family/Family`, `Font/Weight/Bold`
 - **Estilos de texto:** `Paragraphs/P - 14`, `Paragraphs/P - 14 Underline`
 
@@ -1045,7 +1041,6 @@ Ningún componente principal tiene descripción ni enlaces de documentación en 
 
 - La sección `Focus` [2276:3736](https://www.figma.com/design/56LUi2QUIC0NhGhR6J2ZuZ/?node-id=2276-3736) indica contraste **14.74:1** sobre blanco, pero `color-focus` (#0038d7) da **8.25:1**. Sigue siendo un contraste alto, pero la cifra no corresponde.
 - La misma sección indica grosor **1px**, pero `stroke-focus` vale **2**.
-- `LinkMenu/dark/text/disabled` (#e8ecf1) es casi igual a `LinkMenu/dark/text/default` (#ffffff): el estado deshabilitado apenas se distingue por color.
 
 ### Nomenclatura y consistencia
 

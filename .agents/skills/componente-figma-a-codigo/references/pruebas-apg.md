@@ -61,7 +61,8 @@ https://www.w3.org/WAI/ARIA/apg/patterns/link/
 | `Tab` llega al enlace | `toHaveFocus()` |
 | `Enter` activa | `onClick: fn()` llamado (con `preventDefault` para no salir de la story) |
 | Es un enlace con destino | `getByRole('link', { name })` y `href` |
-| Deshabilitado | `aria-disabled="true"`, sin `href`, `Tab` no llega |
+
+Un enlace no tiene estado deshabilitado (HTML no lo contempla): sin destino, no se muestra o va como texto.
 
 ### Checkbox · `Checkbox`
 

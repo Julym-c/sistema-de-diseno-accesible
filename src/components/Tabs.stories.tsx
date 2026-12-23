@@ -22,6 +22,17 @@ const meta = preview.meta({
       'Organizan contenido relacionado en la misma vista y marcan la sección activa. En Figma: `Tabs` y `Subtab`.',
       '| Variante | Cuándo usarla | Apariencia |\n|---|---|---|\n| Base (filled) | Se necesita una jerarquía visual definida | Seleccionada con fondo sólido; las demás con contorno |\n| `Subtab` | Navegación más ligera dentro de una sección | Sin fondo, con línea inferior |',
       'Ambas conservan la misma funcionalidad, semántica y navegación.',
+      '### Grupo de pestañas',
+      'Las pestañas nunca se usan sueltas: forman un grupo con un panel. El grupo tiene cuatro partes: lista de pestañas, pestaña seleccionada, pestañas no seleccionadas y panel.',
+      [
+        '- Sin espacio entre las pestañas de un mismo grupo.',
+        '- Mínimo dos pestañas y siempre una seleccionada.',
+        '- Base para cambiar de sección; `Subtab` para elegir dentro de una sección.',
+        '- Dos niveles: las Base arriba y las `Subtab` dentro de su panel. No se anidan dos grupos del mismo tipo.',
+        '- Nombres cortos y distintos entre sí.',
+        '- En pantallas angostas, las Base pasan a otra línea sin recortar el texto; en el calendario de citas, las `Subtab` muestran los días que caben y las flechas dan acceso al resto.',
+        '- El foco queda a 4px de la pestaña: como van pegadas, monta sobre la vecina y debe verse completo.',
+      ].join('\n'),
     ].join('\n\n'),
     teclado: '`Tab` entra y sale del grupo; flechas izquierda/derecha, `Home` y `End` recorren y activan; las deshabilitadas se omiten. El calendario de citas usa activación manual.',
     lector: '`tablist`, `tab` (`aria-selected`, `aria-controls`) y `tabpanel` (`aria-labelledby`). Cada pestaña tiene una etiqueta descriptiva; no usar botones o enlaces sueltos para este patrón.',
@@ -38,6 +49,9 @@ export const Base = meta.story({
       await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Contenido de cancelación');
       await esperarFoco(/^tab, Cancelación, selected, /);
     });
+    await step('El panel va unido a las pestañas, con borde', async () => {
+      await expect(canvas.getByRole('tabpanel')).toHaveStyle({ borderTopWidth: '1px', borderTopLeftRadius: '0px', borderTopRightRadius: '12px' });
+    });
   },
 });
 export const Subtab = meta.story({
@@ -53,6 +67,9 @@ export const Subtab = meta.story({
       await userEvent.keyboard('{ArrowRight}');
       await expect(tab(/miércoles/i)).toHaveFocus();
       await expect(tab(/viernes/i)).toHaveAttribute('aria-disabled', 'true');
+    });
+    await step('El panel de `Subtab` no lleva borde', async () => {
+      await expect(canvas.getByRole('tabpanel')).toHaveStyle({ borderTopWidth: '0px' });
     });
   },
 });

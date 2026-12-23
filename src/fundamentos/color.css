@@ -11,7 +11,7 @@
 .color-tokens .color-card__name { color: var(--brand-blue-sura-800); }
 .color-card__use { display: flex; flex-direction: column; gap: var(--size-size-4); }
 .color-card__use summary { color: var(--brand-blue-sura-800); cursor: pointer; padding: var(--size-size-4) var(--size-size-0); }
-.color-card__use summary:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-2); }
+.color-card__use summary:focus-visible { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-4); }
 .color-card__use ul { margin: var(--size-size-0); padding-left: var(--size-size-16); }
 .color-card__data { display: grid; grid-template-columns: auto 1fr; gap: var(--size-size-4) var(--size-size-8); margin: var(--size-size-0); margin-top: auto; padding-top: var(--size-size-8); border-top: var(--size-size-1) solid var(--brand-light-gray-200); }
 .color-card__data dt { color: var(--brand-dark-gray-600); }
