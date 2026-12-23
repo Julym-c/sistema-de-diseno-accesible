@@ -95,3 +95,21 @@
 .fx-checklist li { display: flex; flex-direction: column; gap: var(--size-size-4); padding: var(--size-size-12) var(--size-size-0); border-bottom: var(--size-size-1) solid var(--brand-light-gray-200); }
 .fx-checklist p { padding-left: var(--size-size-32); color: var(--brand-dark-gray-600); }
 .fx-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-size-16); }
+
+/* Combinaciones accesibles */
+.fx-combo { margin-bottom: var(--size-size-24); padding: var(--size-size-24); border: var(--size-size-1) solid var(--brand-light-gray-200); border-radius: var(--size-size-8); background: var(--brand-light-gray-0); }
+.fx-combo__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size-size-100) * 2.4)), 1fr)); gap: var(--size-size-12); margin: var(--size-size-0); padding: var(--size-size-0); list-style: none; }
+.fx-combo__list li { display: flex; align-items: center; gap: var(--size-size-12); }
+.fx-sample.fx-combo__sample { flex: none; width: var(--size-size-60); min-height: var(--size-size-48); padding: var(--size-size-4); border: var(--size-size-1) solid var(--brand-light-gray-200); border-radius: var(--size-size-8); }
+.fx-combo h4 { margin: var(--size-size-24) var(--size-size-0) var(--size-size-12); }
+.fx-combo__no { margin-top: var(--size-size-24); padding: var(--size-size-16); border: var(--size-size-1) solid var(--alerts-error-700); border-left-width: var(--size-size-8); border-radius: var(--size-size-8); background: var(--alerts-error-50); color: var(--alerts-error-800); }
+.fx-combo .fx-combo__no h4 { margin: var(--size-size-0) var(--size-size-0) var(--size-size-8); }
+.fx-combo__no p { margin: var(--size-size-0) var(--size-size-0) var(--size-size-12); }
+
+/* Uso en pantallas y foco */
+.fx-screen { display: flex; flex-direction: column; gap: var(--size-size-12); margin: var(--size-size-0); }
+.fx-screen__view { position: relative; border: var(--size-size-1) solid var(--brand-light-gray-200); }
+.fx-screen__view img { display: block; width: 100%; }
+.fx-screen__mark { position: absolute; display: flex; align-items: center; justify-content: center; outline: var(--size-size-1) solid var(--alerts-error-700); background: color-mix(in srgb, var(--alerts-error-600) 25%, transparent); }
+.fx-screen__mark > span { display: flex; flex: none; align-items: center; justify-content: center; width: var(--size-size-20); height: var(--size-size-20); border-radius: 50%; background: var(--alerts-error-700); color: var(--brand-light-gray-0); font-weight: var(--font-weight-bold); }
+.fx-focus-demo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-size-32); padding: var(--size-size-16); }

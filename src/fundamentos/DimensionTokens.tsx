@@ -5,6 +5,8 @@ import { Datos, Page, Section } from './comunes';
 import { primitive, resolve, semantic, type Variable } from './datos';
 import { grupos } from './descripciones-color';
 import { medidas } from './descripciones-tokens';
+import { FocoDemo } from './FocoDemo';
+import { UsoPantallas } from './UsoPantallas';
 
 const list = new Intl.ListFormat('es');
 const groupOf = (name: string) => (name.includes('/') ? name.split('/')[0] : 'Foco');
@@ -78,22 +80,48 @@ function Paso({ variable }: { variable: Variable }) {
   );
 }
 
-/** Escala de tamaños y medidas de componente. */
-export function DimensionTokens() {
-  const scale = primitive.filter((v) => v.type === 'FLOAT').sort((a, b) => Number(a.value) - Number(b.value));
-  const names = [...new Set(dimensions.map((v) => groupOf(v.name)))].sort((a, b) => Number(a === 'Foco') - Number(b === 'Foco') || a.localeCompare(b, 'es'));
+/** Radios y grosores de línea van en su propia página; el resto son espacios. */
+export const esBorde = (name: string) => ['Radio', 'Borde'].includes(kindOf(name));
+
+function Grupos({ variables }: { variables: Variable[] }) {
+  const names = [...new Set(variables.map((v) => groupOf(v.name)))].sort((a, b) => Number(a === 'Foco') - Number(b === 'Foco') || a.localeCompare(b, 'es'));
   return (
-    <Page title="Espaciado y dimensiones" intro="Usa siempre un paso de la escala. En un componente, usa su token propio: así un cambio en Figma llega solo.">
-      <Section title="Escala base" intro="Colección Primitive, grupo Size/Size.">
-        <ul className="fx-scale">{scale.map((v) => <Paso key={v.name} variable={v} />)}</ul>
-      </Section>
+    <>
       {names.map((group) => (
         <Section key={group} title={group} intro={grupos[group]}>
           <div className="fx-grid">
-            {dimensions.filter((v) => groupOf(v.name) === group).sort((a, b) => kindOf(a.name).localeCompare(kindOf(b.name), 'es') || a.name.localeCompare(b.name, 'es')).map((v) => <Medida key={v.name} variable={v} />)}
+            {variables.filter((v) => groupOf(v.name) === group).sort((a, b) => kindOf(a.name).localeCompare(kindOf(b.name), 'es') || a.name.localeCompare(b.name, 'es')).map((v) => <Medida key={v.name} variable={v} />)}
           </div>
         </Section>
       ))}
+    </>
+  );
+}
+
+/** Escala de tamaños, medidas de espaciado y cómo se ven en las pantallas. */
+export function DimensionTokens() {
+  const scale = primitive.filter((v) => v.type === 'FLOAT').sort((a, b) => Number(a.value) - Number(b.value));
+  return (
+    <Page title="Espaciado" intro="Usa siempre un paso de la escala. En un componente, usa su token propio: así un cambio en Figma llega solo. El brief solo tiene pantallas de escritorio (1280px).">
+      <Section title="Escala base" intro="Colección Primitive, grupo Size/Size.">
+        <ul className="fx-scale">{scale.map((v) => <Paso key={v.name} variable={v} />)}</ul>
+      </Section>
+      <Section title="Uso en pantallas" intro="Medidas señaladas sobre dos pantallas del brief.">
+        <UsoPantallas />
+      </Section>
+      <Grupos variables={dimensions.filter((v) => !esBorde(v.name))} />
+    </Page>
+  );
+}
+
+/** Radios, grosores de línea y foco. */
+export function BordesTokens() {
+  return (
+    <Page title="Radios, stroke y foco" intro="El radio redondea las esquinas. Un borde más grueso avisa un estado sin depender solo del color. El foco indica dónde está el teclado y nunca se oculta.">
+      <Section title="Foco" intro="Contorno separado 4px del componente (las opciones de lista lo llevan por dentro). Usa color-focus sobre fondo claro y color-focusDark sobre oscuro.">
+        <FocoDemo />
+      </Section>
+      <Grupos variables={dimensions.filter((v) => esBorde(v.name))} />
     </Page>
   );
 }

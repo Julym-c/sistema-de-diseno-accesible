@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import data from '../tokens/figma-tokens.json';
+import { Link } from '../components';
 import { cssName, textClass } from '../tokens/names.js';
 import { Datos, Page, Section } from './comunes';
 import { degradado, rejilla, sombras } from './descripciones-tokens';
@@ -25,7 +26,7 @@ function Recurso({ name, preview, uso, donde, datos }: { name: string; preview: 
 /** Sombras, degradado y rejilla (estilos locales de Figma). */
 export function RecursosTokens() {
   return (
-    <Page title="Sombras, degradado y rejilla" intro="Recursos que dan profundidad, identidad y orden. Ninguno debe ser la única forma de comunicar algo.">
+    <Page title="Sombras, degradado, rejilla e iconos" intro="Recursos que dan profundidad, identidad y orden. Ninguno debe ser la única forma de comunicar algo.">
       <Section title="Sombras" intro="Indican que un elemento está por encima del fondo. Acompáñalas de borde o espacio: en modo de alto contraste no se ven.">
         <div className="fx-grid">
           {data.effectStyles.map((e) => (
@@ -66,6 +67,9 @@ export function RecursosTokens() {
               ]} />
           ))}
         </div>
+      </Section>
+      <Section title="Iconos" intro="Los iconos y el logo tienen su propia página.">
+        <p><Link href="?path=/story/fundamentos-iconos-y-logo--catalogo" target="_top">Ver iconos y logo</Link></p>
       </Section>
     </Page>
   );

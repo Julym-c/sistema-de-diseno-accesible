@@ -3,9 +3,10 @@ import preview from '../../.storybook/preview';
 import data from '../tokens/figma-tokens.json';
 import { ColorTokens } from './ColorTokens';
 import { primitive, semantic } from './datos';
-import { DimensionTokens } from './DimensionTokens';
+import { BordesTokens, DimensionTokens, esBorde } from './DimensionTokens';
 import { RecursosTokens } from './RecursosTokens';
 import { TipografiaTokens } from './TipografiaTokens';
+import { pantallas } from './UsoPantallas';
 
 function Page({ children }: { children: React.ReactNode }) {
   return <div style={{ fontFamily: 'var(--font-family-family)', color: 'var(--brand-dark-gray-950)' }}>{children}</div>;
@@ -76,12 +77,12 @@ export const Tipografia = meta.story({
 });
 
 export const Dimensiones = meta.story({
-  name: 'Espaciado y dimensiones',
+  name: 'Espaciado',
   args: { children: <DimensionTokens /> },
   play: async ({ canvas, step }) => {
     const cards = canvas.getAllByRole('article');
-    await step('Están todas las dimensiones, cada una con su uso', async () => {
-      await expect(cards).toHaveLength(semantic.filter((v) => v.type === 'FLOAT').length);
+    await step('Están todos los espacios, cada uno con su uso', async () => {
+      await expect(cards).toHaveLength(semantic.filter((v) => v.type === 'FLOAT' && !esBorde(v.name)).length);
       await expect(withoutUse(cards, '.fx-use')).toEqual([]);
     });
     await step('Cada token dice su valor y su variable CSS', async () => {
@@ -89,11 +90,34 @@ export const Dimensiones = meta.story({
       await expect(card).toHaveTextContent('Size/Size/24 → 24px');
       await expect(card).toHaveTextContent('--button-padding-x');
     });
+    await step('Cada medida señalada en una pantalla se lee también como lista, con su token', async () => {
+      for (const p of pantallas) {
+        const lista = canvas.getByRole('list', { name: `Medidas de ${p.nombre}` });
+        await expect(lista.children).toHaveLength(p.marcas.length);
+      }
+      await expect(canvas.getByRole('list', { name: 'Medidas de Calendario de citas' })).toHaveTextContent('Tab/padding-x · 24px');
+    });
+  },
+});
+
+export const Bordes = meta.story({
+  name: 'Radios, stroke y foco',
+  args: { children: <BordesTokens /> },
+  parameters: { pseudo: { focusVisible: ['.fx-focus-demo button', '.fx-focus-demo a', '.fx-focus-demo input'], focusWithin: ['.fx-focus-demo .ds-field__box'] } },
+  play: async ({ canvas, step }) => {
+    const cards = canvas.getAllByRole('article');
+    await step('Están todos los radios y grosores, cada uno con su uso', async () => {
+      await expect(cards).toHaveLength(semantic.filter((v) => v.type === 'FLOAT' && esBorde(v.name)).length);
+      await expect(withoutUse(cards, '.fx-use')).toEqual([]);
+    });
+    await step('El foco tiene sus propios tokens', async () => {
+      await expect(canvas.getByRole('article', { name: 'stroke-focus' })).toHaveTextContent('--stroke-focus');
+    });
   },
 });
 
 export const Recursos = meta.story({
-  name: 'Sombras, degradado y rejilla',
+  name: 'Sombras, degradado, rejilla e iconos',
   args: { children: <RecursosTokens /> },
   play: async ({ canvas, step }) => {
     const cards = canvas.getAllByRole('article');
