@@ -1,6 +1,8 @@
 import { expect } from 'storybook/test';
 import preview from '../../.storybook/preview';
 import { Contraste, FocoTeclado, LectoresPantalla, Verificacion } from './Accesibilidad';
+import { CombinacionesAccesibles } from './Combinaciones';
+import { combinaciones } from './combinaciones-datos';
 import { byName, contrast, resolve } from './datos';
 import { lectores, paresNoTexto, paresTexto, verificacion } from './descripciones-accesibilidad';
 
@@ -36,6 +38,27 @@ export const ContrasteStory = meta.story({
       await expect(result).toHaveTextContent('10.60:1');
       await expect(result).toHaveTextContent('Sirve Texto normal (AA, 4.5:1)');
       await userEvent.selectOptions(color, 'Brand/Dark gray/400');
+    });
+  },
+});
+
+export const Combinaciones = meta.story({
+  name: 'Combinaciones accesibles',
+  render: () => <CombinacionesAccesibles />,
+  parameters: { a11y: { context: { exclude: ['.fx-sample'] } } },
+  play: async ({ canvas, step }) => {
+    const blanco = canvas.getByRole('article', { name: 'Sobre blanco' });
+    const nivel = (id: string) => blanco.querySelector(`[data-nivel="${id}"]`)!;
+    await step('Hay una ficha por cada fondo del sistema', async () => {
+      await expect(canvas.getAllByRole('article')).toHaveLength(combinaciones.length);
+    });
+    await step('Cada color queda en el nivel que le da su contraste', async () => {
+      await expect(nivel('texto')).toHaveTextContent('Brand/Blue SURA/90010.60:1');
+      await expect(nivel('grande')).toHaveTextContent('Brand/Dark gray/4003.52:1');
+      await expect(nivel('no')).toHaveTextContent('Brand/Light gray/50');
+    });
+    await step('Lo que no se debe usar va en una nota destacada, con texto y no solo con color', async () => {
+      await expect(canvas.getByRole('note', { name: '✕ No usar sobre blanco' })).toHaveTextContent('no llegan a 3:1');
     });
   },
 });
