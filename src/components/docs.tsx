@@ -16,7 +16,7 @@ export function a11y(d: { figma: string; uso: string; teclado: string; lector: s
           '### Accesibilidad',
           `**Teclado:** ${d.teclado}`,
           `**Lectores de pantalla:** ${d.lector}`,
-          '**Foco:** indicador global `color-focus`, `stroke-focus` (2px), separación 2px. Contraste 8.25:1 sobre blanco.',
+          '**Foco:** indicador global `color-focus`, `stroke-focus` (2px), separación 4px por cada lado. Contraste 8.25:1 sobre blanco.',
           `**WCAG 2.2:** ${d.wcag}`,
           d.extra ?? '',
         ].join('\n\n'),

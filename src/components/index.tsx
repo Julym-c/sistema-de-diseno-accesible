@@ -56,21 +56,21 @@ export function ButtonLink({ icon, children, ...rest }: Native & { icon?: string
   );
 }
 
-type Anchor = AnchorHTMLAttributes<HTMLAnchorElement> & Forced & { disabled?: boolean };
-const disabledLink = (disabled?: boolean) => (disabled ? { role: 'link', 'aria-disabled': true, href: undefined } : {});
+// Un enlace no se deshabilita (HTML no lo contempla): sin destino, no se muestra o va como texto.
+type Anchor = AnchorHTMLAttributes<HTMLAnchorElement> & Forced;
 
-export function Link({ leadingIcon, disabled, children, ...rest }: Anchor & { leadingIcon?: string }) {
+export function Link({ leadingIcon, children, ...rest }: Anchor & { leadingIcon?: string }) {
   return (
-    <a className={cx('ds ds-link', p16b)} {...rest} {...disabledLink(disabled)}>
+    <a className={cx('ds ds-link', p16b)} {...rest}>
       {leadingIcon && <Icon name={leadingIcon} />}
       {children}
     </a>
   );
 }
 
-export function LinkMenu({ mode = 'Light', underline, current, disabled, children, ...rest }: Anchor & { mode?: 'Light' | 'Dark'; /** `Enabled-underline`: enlaces dentro del contenido. Sin él, para cabecera y navegación */ underline?: boolean; /** Marca la página actual para lectores de pantalla */ current?: boolean }) {
+export function LinkMenu({ mode = 'Light', underline, current, children, ...rest }: Anchor & { mode?: 'Light' | 'Dark'; /** `Enabled-underline`: enlaces dentro del contenido. Sin él, para cabecera y navegación */ underline?: boolean; /** Marca la página actual para lectores de pantalla */ current?: boolean }) {
   return (
-    <a className={cx('ds ds-link-menu', `ds-link-menu--${mode.toLowerCase()}`, underline && 'ds-link-menu--underline', p14)} aria-current={current ? 'page' : undefined} {...rest} {...disabledLink(disabled)}>
+    <a className={cx('ds ds-link-menu', `ds-link-menu--${mode.toLowerCase()}`, underline && 'ds-link-menu--underline', p14)} aria-current={current ? 'page' : undefined} {...rest}>
       {children}
     </a>
   );
@@ -135,7 +135,7 @@ export function Tabs({ items, label, variant = 'base', value, onChange }: { item
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-${selected}`} tabIndex={0} className={cx('ds-tabpanel', p16)}>
+      <div role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-${selected}`} tabIndex={0} className={cx('ds-tabpanel', variant === 'base' && 'ds-tabpanel--base', p16)}>
         {items.find((i) => i.id === selected)?.content}
       </div>
     </div>

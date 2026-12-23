@@ -16,7 +16,7 @@ const meta = preview.meta({
       'Ejecutan acciones, inician procesos o confirman decisiones. Sus variantes marcan la jerarquía de cada acción.',
       '| Variante (Figma) | Cuándo usarla | Ejemplos |\n|---|---|---|\n| `Primary button` | La tarea principal de la pantalla o sección | Guardar, iniciar sesión, continuar, confirmar, enviar |\n| `Secondary button` | Complementa la acción principal, con menor prioridad | Guardar borrador, agregar otro elemento |\n| `Outline Button` | Acción alternativa, con contorno | Cancelar, volver, editar |\n| `Ghost button` | Baja prioridad; sin fondo ni contorno en reposo | Opciones de tablas, herramientas, controles secundarios |\n| `Button Icon` | Solo icono, para funciones frecuentes | Editar, eliminar, cerrar, buscar, desplegar |\n| `Button Link` | Apariencia de enlace de texto | Ver más, consultar detalles |',
       '`Button Icon` y `Button Link` que despliegan contenido comunican su estado con `aria-expanded`.',
-      '**Área de interacción:** el tamaño del botón, más 4px del indicador de foco (2px por lado), más 1px adicional alrededor.',
+      '**Área de interacción:** el tamaño del botón. El indicador de foco va por fuera y no la amplía: contorno de 2px a 4px del botón por cada lado.',
     ].join('\n\n'),
     teclado: '`Tab` mueve el foco; `Enter` y `Espacio` activan. El foco debe verse y no quedar oculto.',
     lector: '`<button>` nativo para ejecutar acciones y `<a>` para navegar; sin `role="button"`, `div` ni `span`. El texto visible es el nombre accesible. Los iconos que lo acompañan son decorativos (`aria-hidden`); si el icono es el único contenido, el botón necesita un nombre accesible.',

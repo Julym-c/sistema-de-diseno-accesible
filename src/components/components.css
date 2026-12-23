@@ -8,7 +8,7 @@
 .ds:is(:focus-visible, [data-state='Focused']),
 .ds :is(button, a, input, [tabindex]):focus-visible {
   outline: var(--stroke-focus) solid var(--color-focus);
-  outline-offset: var(--size-size-2);
+  outline-offset: var(--size-size-4);
   border-radius: var(--focus-radius);
 }
 
@@ -70,23 +70,20 @@
 
 /* Enlaces */
 .ds-link { display: inline-flex; align-items: center; gap: var(--link-gap); padding: var(--link-padding-y) var(--link-padding-x); color: var(--link-text-default); text-decoration: none; }
-.ds-link:is(:hover, :active, :focus-visible, [data-state='Hovered'], [data-state='Pressed'], [data-state='Focused'], [data-state='Visited']):not([aria-disabled='true']) { text-decoration: underline; }
+.ds-link:is(:hover, :active, :focus-visible, [data-state='Hovered'], [data-state='Pressed'], [data-state='Focused'], [data-state='Visited']) { text-decoration: underline; }
 .ds-link:visited, .ds-link[data-state='Visited'] { color: var(--link-text-visited); }
 .ds-link:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { color: var(--link-text-hover); }
 .ds-link:is(:active, [data-state='Pressed']) { color: var(--link-text-press); }
-.ds-link[aria-disabled='true'] { color: var(--link-text-disabled); }
 
 .ds-link-menu { display: inline-block; padding: var(--size-size-6) var(--size-size-0); text-decoration: none; }
 .ds-link-menu--underline,
-.ds-link-menu:is(:hover, :active, :focus-visible, [data-state='Hovered'], [data-state='Pressed'], [data-state='Focused']):not([aria-disabled='true']) { text-decoration: underline; font-weight: var(--font-weight-bold); }
+.ds-link-menu:is(:hover, :active, :focus-visible, [data-state='Hovered'], [data-state='Pressed'], [data-state='Focused']) { text-decoration: underline; font-weight: var(--font-weight-bold); }
 .ds-link-menu--light { color: var(--linkmenu-light-text-default); }
 .ds-link-menu--light:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { color: var(--linkmenu-light-text-hover); }
 .ds-link-menu--light:is(:active, [data-state='Pressed']) { color: var(--linkmenu-light-text-press); }
-.ds-link-menu--light[aria-disabled='true'] { color: var(--linkmenu-light-text-disabled); }
 .ds-link-menu--dark { color: var(--linkmenu-dark-text-default); }
 .ds-link-menu--dark:is(:hover, [data-state='Hovered'], :focus-visible, [data-state='Focused']) { color: var(--linkmenu-dark-text-hover); }
 .ds-link-menu--dark:is(:active, [data-state='Pressed']) { color: var(--linkmenu-dark-text-press); }
-.ds-link-menu--dark[aria-disabled='true'] { color: var(--linkmenu-dark-text-disabled); }
 .ds.ds-link-menu--dark:is(:focus-visible, [data-state='Focused']) { outline-color: var(--color-focusdark); }
 
 /* Campo de texto */
@@ -127,6 +124,8 @@
 .ds-tab--subtab[aria-selected='true'], .ds-tab--subtab[aria-selected='true']:is(:hover, :focus-visible) { border-bottom-width: var(--tab-subtab-stroke-selected); }
 @media (forced-colors: active) { .ds-tab--subtab[aria-selected='true'] { border-bottom-color: Highlight; } }
 .ds-tabpanel { padding: var(--size-size-16); }
+/* El panel de las pestañas Base va unido a ellas; el de `Subtab` no lleva borde. */
+.ds-tabpanel--base { border: var(--tab-base-stroke) solid var(--tab-panel-stroke); border-radius: var(--size-size-0) var(--size-size-12) var(--size-size-12) var(--size-size-12); }
 
 /* Lista de opciones */
 .ds-listbox { width: calc(var(--size-size-100) * 3); max-width: 100%; margin: var(--size-size-0); padding: var(--size-size-0); list-style: none; }
@@ -195,7 +194,7 @@
 .ds-checkbox:has(input:disabled) { cursor: not-allowed; }
 .ds-checkbox__box { position: relative; flex: none; width: var(--size-size-24); height: var(--size-size-24); }
 .ds-checkbox input { appearance: none; position: absolute; inset: var(--size-size-0); width: 100%; height: 100%; margin: var(--size-size-0); cursor: inherit; }
-.ds-checkbox input:is(:focus-visible, [data-state='Focused']) { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-2); border-radius: var(--focus-radius); }
+.ds-checkbox input:is(:focus-visible, [data-state='Focused']) { outline: var(--stroke-focus) solid var(--color-focus); outline-offset: var(--size-size-4); border-radius: var(--focus-radius); }
 .ds-checkbox__blank, .ds-checkbox__fill, .ds-checkbox__mixed, .ds-checkbox__mixed-fill { position: absolute; inset: var(--size-size-0); display: flex; pointer-events: none; }
 .ds-checkbox__blank { color: var(--checkbox-unselected-border); }
 .ds-checkbox__fill { color: var(--checkbox-selected-default); }

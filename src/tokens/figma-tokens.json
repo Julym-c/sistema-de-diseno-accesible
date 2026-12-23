@@ -726,11 +726,6 @@
         "alias": "Brand/Blue SURA/800"
       },
       {
-        "name": "Link/text/disabled",
-        "type": "COLOR",
-        "alias": "Brand/Dark gray/500"
-      },
-      {
         "name": "Link/text/press",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/900"
@@ -749,11 +744,6 @@
         "name": "Link/icon/hover",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/800"
-      },
-      {
-        "name": "Link/icon/disabled",
-        "type": "COLOR",
-        "alias": "Brand/Dark gray/500"
       },
       {
         "name": "Link/icon/press",
@@ -776,11 +766,6 @@
         "alias": "Brand/Blue SURA/200"
       },
       {
-        "name": "LinkMenu/dark/text/disabled",
-        "type": "COLOR",
-        "alias": "Brand/Light gray/100"
-      },
-      {
         "name": "LinkMenu/dark/text/press",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/300"
@@ -794,11 +779,6 @@
         "name": "LinkMenu/light/text/hover",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/600"
-      },
-      {
-        "name": "LinkMenu/light/text/disabled",
-        "type": "COLOR",
-        "alias": "Brand/Dark gray/500"
       },
       {
         "name": "LinkMenu/light/text/press",
@@ -1904,6 +1884,11 @@
         "name": "Icon/default",
         "type": "COLOR",
         "alias": "Brand/Blue SURA/600"
+      },
+      {
+        "name": "Tab/panel/stroke",
+        "type": "COLOR",
+        "alias": "Brand/Light gray/300"
       }
     ]
   },
